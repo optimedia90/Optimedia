@@ -193,7 +193,7 @@ export default function Footer() {
                 { icon: <FacebookIcon />, href: "https://www.facebook.com/optimediasolutions" },
                 { icon: <LinkedinIcon />, href: "https://www.linkedin.com/company/optimedia-solutions90/home/?viewAsMember=true" },
                 { icon: <TwitterIcon />, href: "#" },
-                { icon: <YoutubeIcon />, href: "#" }
+                { icon: <YoutubeIcon />, href: "https://www.youtube.com/@OptiMediaSolutions" }
               ].map((social, i) => (
                 <a 
                   key={i} 
