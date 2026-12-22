@@ -190,7 +190,7 @@ export default function Footer() {
             {/* Premium Circular Boxed White Platform Action Icons */}
             <div className="flex items-center gap-3 pt-2">
               {[
-                { icon: <FacebookIcon />, href: "#" },
+                { icon: <FacebookIcon />, href: "https://www.facebook.com/optimediasolutions" },
                 { icon: <LinkedinIcon />, href: "#" },
                 { icon: <TwitterIcon />, href: "#" },
                 { icon: <YoutubeIcon />, href: "#" }
