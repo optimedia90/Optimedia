@@ -1,3 +1,4 @@
+import Admin from "./Admin";
 import { Routes, Route } from "react-router-dom";
 
 import Home from "./Home";
@@ -20,6 +21,7 @@ function App() {
       <ScrollToTop />
 
       <Routes>
+        <Route path="/admin" element={<Admin />} />
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/contect" element={<Contact />} />

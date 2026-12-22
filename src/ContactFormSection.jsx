@@ -1,40 +1,28 @@
+import { api } from "./api";
 import { Mail, Phone, MapPin, Clock, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { useSearchParams } from "react-router-dom";
-import { useRef } from "react";
-import emailjs from "@emailjs/browser";
-
+import { useState } from "react";
 export default function ContactFormSection() {
-  const formRef = useRef(null);
+  const [busy,setBusy]=useState(false);
+  const [notice,setNotice]=useState("");
   const [searchParams] = useSearchParams();
   const selectedService = searchParams.get("service");
 
   const sendEmail = async (e) => {
     e.preventDefault();
 
+    if (busy) return;
+    const form=e.currentTarget;
+    setBusy(true);
+    setNotice("");
     try {
-      // Owner Email
-      await emailjs.sendForm(
-        "service_m5wqj63",       // your EmailJS Service ID
-        "template_4e3bfif",      // template for you (owner)
-        formRef.current,
-        "uoMXFx2A1kiXq2VOz"      // your EmailJS Public Key
-      );
-
-      // Auto Reply to User
-      await emailjs.sendForm(
-        "service_m5wqj63",       // ⚠️ same Service ID (not a public key)
-        "template_6mr7r15",      // auto-reply template
-        formRef.current,
-        "uoMXFx2A1kiXq2VOz"      // same Public Key
-      );
-
-      alert("Message sent successfully!");
-      formRef.current.reset();
-    } catch (error) {
-      console.error(error);
-      alert("Failed to send message.");
-    }
+      await api("contact",Object.fromEntries(new FormData(form)));
+      form.reset();
+      setNotice("Thank you! We received your enquiry.");
+    } catch (err) {
+      setNotice(err.status===429 ? "Please wait before trying again." : "Unable to save your enquiry. Please check your details or contact us by phone.");
+    } finally {setBusy(false)}
   };
 
   return (
@@ -129,12 +117,12 @@ export default function ContactFormSection() {
             transition={{ duration: 0.8 }}
             className="lg:col-span-3 bg-white rounded-[30px] p-10 shadow-xl"
           >
-            <form ref={formRef} onSubmit={sendEmail} className="space-y-6">
+            <form onSubmit={sendEmail} className="space-y-6">
               <div className="grid md:grid-cols-2 gap-6">
                 <input
                   type="text"
                   placeholder="Your Name"
-                  name="user_name"
+                  name="user_name" maxLength={100}
                   required
                   className="w-full rounded-xl border border-gray-200 px-5 py-4 outline-none focus:border-[#008751]"
                 />
@@ -142,7 +130,7 @@ export default function ContactFormSection() {
                 <input
                   type="email"
                   placeholder="Email Address"
-                  name="user_email"
+                  name="user_email" maxLength={254}
                   required
                   className="w-full rounded-xl border border-gray-200 px-5 py-4 outline-none focus:border-[#008751]"
                 />
@@ -152,13 +140,13 @@ export default function ContactFormSection() {
                 <input
                   type="tel"
                   placeholder="Phone Number"
-                  name="user_phone"
+                  name="user_phone" maxLength={40}
                   className="w-full rounded-xl border border-gray-200 px-5 py-4 outline-none focus:border-[#008751]"
                 />
 
                 <input
                   type="text"
-                  name="service"
+                  name="service" maxLength={180}
                   defaultValue={selectedService || ""}
                   placeholder="Interested Service"
                   readOnly={!!selectedService}
@@ -172,19 +160,19 @@ export default function ContactFormSection() {
 
               <textarea
                 rows="6"
-                name="message"
+                name="message" maxLength={4000}
                 placeholder="Tell us about your project..."
                 className="w-full rounded-xl border border-gray-200 px-5 py-4 outline-none resize-none focus:border-[#008751]"
               />
 
               <button
-                type="submit"
+                type="submit" disabled={busy}
                 className="inline-flex items-center gap-3 rounded-full bg-[#050865] px-8 py-4 font-semibold text-white transition-all hover:bg-[#008751]"
               >
-                Send Message
+                {busy?"Sending…":"Send Message"}
                 <ArrowRight size={18} />
               </button>
-            </form>
+            <p role="status">{notice}</p></form>
           </motion.div>
         </div>
       </div>

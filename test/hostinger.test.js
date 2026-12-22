@@ -1,0 +1,56 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import mysql from 'mysql2/promise'
+import {readFile} from 'node:fs/promises'
+import {createApp} from '../api.js'
+import {once} from 'node:events'
+
+test('MySQL integration with in-memory mail delivery',async t=>{
+  const uri=process.env.TEST_DATABASE_URL
+  assert.ok(uri && new URL(uri).pathname.endsWith('_test'),'Set TEST_DATABASE_URL to an isolated empty database ending in _test')
+  const db=mysql.createPool(uri)
+  t.after(()=>db.end())
+  for(const s of (await readFile('schema.sql','utf8')).split(';').filter(x=>x.trim()))await db.query(s)
+  const sent=[]
+  const admin='admin@example.org'
+  const app=createApp(async()=>db,{sendMail:async m=>sent.push(m)},{ADMIN_EMAIL:admin,SMTP_USER:'test@example.org'})
+  const server=app.listen(0,'127.0.0.1')
+  await once(server,'listening')
+  t.after(()=>server.close())
+  const base='http://127.0.0.1:'+server.address().port
+  async function request(path,data,cookie='',status=200){
+    const r=await fetch(base+'/api/'+path,{method:data?'POST':'GET',body:JSON.stringify(data),
+      headers:{'Content-Type':'application/json','X-Optimedia':'1',cookie}})
+    assert.equal(r.status,status,path)
+    return {body:await r.json(),cookie:r.headers.getSetCookie().at(-1)?.split(';')[0]}
+  }
+  assert.equal((await fetch(base+'/api/me')).status,403)
+  await request('subscribe',{email:'invalid'},'',400)
+  await request('subscribe',{email:'User@Example.org'})
+  await request('subscribe',{email:'user@example.org'})
+  await request('contact',{user_name:'Customer',user_email:'user@example.org',message:'Interested in SEO'})
+  await request('admin/subscribers',undefined,'',403)
+  async function login(email){
+    const {cookie}=await request('send',{email})
+    const code=sent.at(-1).text.match(/\d{8}/)[0]
+    await request('send',{email},'',429)
+    await request('verify',{email,code:'00000000'},cookie,401)
+    const result=await request('verify',{email,code},cookie)
+    await request('verify',{email,code},cookie,401)
+    assert.equal((await request('me',undefined,result.cookie)).body.user.email,email)
+    return result.cookie
+  }
+  const client=await login('user@example.org')
+  await request('admin/enquiries',undefined,client,403)
+  const owner=await login(admin)
+  assert.equal((await request('admin/subscribers',undefined,owner)).body.rows.length,1)
+  assert.equal((await request('admin/customers',undefined,owner)).body.rows.length,2)
+  const row=(await request('admin/enquiries',undefined,owner)).body.rows[0]
+  assert.equal(row.message,'Interested in SEO')
+  await request('admin/handled',{id:row.id,handled:true},owner)
+  await request('admin/unsubscribe',{email:'user@example.org'},owner)
+  assert.equal((await request('admin/subscribers',undefined,owner)).body.rows[0].active,0)
+  await request('logout',{},owner)
+  await request('admin/subscribers',undefined,owner,403)
+  console.log('Database signup, OTP, resend limit, replay rejection, session, admin, enquiry, opt-out and logout passed')
+})
