@@ -191,7 +191,7 @@ export default function Footer() {
             <div className="flex items-center gap-3 pt-2">
               {[
                 { icon: <FacebookIcon />, href: "https://www.facebook.com/optimediasolutions" },
-                { icon: <LinkedinIcon />, href: "#" },
+                { icon: <LinkedinIcon />, href: "https://www.linkedin.com/company/optimedia-solutions90/home/?viewAsMember=true" },
                 { icon: <TwitterIcon />, href: "#" },
                 { icon: <YoutubeIcon />, href: "#" }
               ].map((social, i) => (
