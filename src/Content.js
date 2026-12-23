@@ -9,7 +9,10 @@ export function compose(items) {
   const out = {}
   for (const [kind, list] of Object.entries(defaults)) {
     const changes = items.filter((i) => i.kind === kind)
-    const known = list.map((base) => {
+    // Prefer admin entries if the same media was already added manually.
+    const known = list.filter(base => kind !== 'instagram' ||
+      !changes.some(x => x.ref !== base.id && x.data.permalink === base.permalink)
+    ).map((base) => {
       const ref = String(base.id),
         saved = changes.find((x) => x.ref === ref)
       return { ...base, ...saved?.data, ref, revision: saved?.revision || 0 }
@@ -129,6 +132,9 @@ const defaults = {
   blog: blogPostsData.map((x) => ({ ...x, body: x.content.join('\n\n') })),
   portfolio: projects,
   featured,
-  instagram: [],
+  instagram: [
+    { id: 'DYluAlQRiyb', permalink: 'https://www.instagram.com/reel/DYluAlQRiyb/' },
+    { id: 'DReGlrAksac', permalink: 'https://www.instagram.com/p/DReGlrAksac/' },
+  ],
   services,
 }
