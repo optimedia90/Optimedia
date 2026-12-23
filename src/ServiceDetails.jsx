@@ -36,7 +36,7 @@ export default function ServiceDetails() {
     <p className="my-6 text-xl">{service.shortDescription}</p>
     {service.image && <img className="w-full rounded-2xl" src={service.image} alt={service.title}/>}
     <p className="my-8 whitespace-pre-line">{service.overview}</p>
-    <Link className="text-emerald-700 underline" to={'/contect?service='+encodeURIComponent(service.title)}>Request a quote</Link>
+    <Link className="text-emerald-700 underline" to={'/contact?service='+encodeURIComponent(service.title)}>Request a quote</Link>
   </main><Footer/></>
   if (!service) {
     return (
