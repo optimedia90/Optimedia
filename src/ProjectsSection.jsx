@@ -8,10 +8,11 @@ import { Navigation, Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 
-import { projects } from "./servicesData";
+import {useSite} from "./Content";
 import ProjectCard from "./ProjectCard";
 
 export default function ProjectsSection() {
+ const {portfolio:projects}=useSite();
   const swiperRef = useRef(null);
 
 

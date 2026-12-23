@@ -5,7 +5,7 @@ import { useEffect } from "react";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 
-import { services } from "./MainServices";
+import {useSite} from "./Content";
 
 import ServiceHero from "./ServiceHero";
 import ServiceOverview from "./ServiceOverview";
@@ -17,6 +17,7 @@ import ServiceTypes from "./ServiceTypes";
 
 
 export default function ServiceDetails() {
+ const {services}=useSite();
   
   const { slug } = useParams();
 
@@ -30,6 +31,13 @@ export default function ServiceDetails() {
 }, [slug]);
 
   // Service Not Found
+  if (service?.custom) return <><Navbar/><main className="mx-auto max-w-4xl px-6 py-24">
+    <h1 className="text-4xl font-bold text-blue-950">{service.title}</h1>
+    <p className="my-6 text-xl">{service.shortDescription}</p>
+    {service.image && <img className="w-full rounded-2xl" src={service.image} alt={service.title}/>}
+    <p className="my-8 whitespace-pre-line">{service.overview}</p>
+    <Link className="text-emerald-700 underline" to={'/contact?service='+encodeURIComponent(service.title)}>Request a quote</Link>
+  </main><Footer/></>
   if (!service) {
     return (
       <>

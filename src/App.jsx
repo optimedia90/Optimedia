@@ -1,4 +1,9 @@
-import Admin from "./Admin";
+import {lazy,Suspense,useState,useEffect} from "react";
+import {OptOut} from "./OptOut";
+import {Content,compose} from "./Content";
+import {api} from "./api";
+import {useLocation} from "react-router-dom";
+const Admin=lazy(()=>import("./Admin"));
 import { Routes, Route } from "react-router-dom";
 
 import Home from "./Home";
@@ -15,16 +20,34 @@ import PrivacyPolicy from "./PrivacyPolicy";
 import TermsOfService from "./TermsOfService";
 
 function App() {
+  const {pathname}=useLocation();
+  const [site,set]=useState(()=>compose([]))
+  useEffect(()=>{
+    let current=true
+    if (!/^\/admin/i.test(pathname)) api("site").then(d=>{if(current)set(compose(d.items))}).catch(()=>{})
+    return ()=>{current=false}
+  },[pathname])
+  useEffect(()=>{
+    const blog=site.blog.find(x=>'/blog/'+x.slug===pathname)
+    const service=site.services.find(x=>'/services/'+x.slug===pathname)
+    const entry=blog||service||site.seo[0]
+    document.title=entry.title
+    let meta=document.querySelector('meta[name="description"]')
+    if(!meta){meta=document.createElement("meta");meta.name="description";document.head.append(meta)}
+    meta.content=entry.description||entry.shortDescription
+  },[site,pathname])
+  if(pathname.match(/^\/admin\/?$/i)) return <Suspense fallback={<p>Loading dashboard…</p>}><Admin/></Suspense>
+  if(pathname==='/unsubscribe') return <OptOut/>
   return (
-    <>
+    <Content.Provider value={site}>
       <LoadingScreen />
       <ScrollToTop />
 
       <Routes>
-        <Route path="/admin" element={<Admin />} />
+
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
-        <Route path="/contect" element={<Contact />} />
+        <Route path="/contact" element={<Contact />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<BlogDetailPage />} />
         <Route path="/services" element={<Services />} />
@@ -58,7 +81,7 @@ function App() {
       </Routes>
 
       <FloatingActions />
-    </>
+    </Content.Provider>
   );
 }
 

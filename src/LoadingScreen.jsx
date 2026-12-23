@@ -26,7 +26,18 @@ export default function LoadingScreen() {
     <div className="optimedia-loader" role="status" aria-label="Loading OptiMedia">
       <div className="optimedia-loader__glow" />
       <div className="optimedia-loader__brand">
-        <span className="optimedia-loader__mark" aria-hidden="true"><span /></span>
+        <img
+  src="/loading-logo.png"
+  alt=""
+  aria-hidden="true"
+  style={{
+    width: "58px",
+    height: "58px",
+    objectFit: "contain",
+    flexShrink: 0,
+    marginRight: "5px"
+  }}
+/>
         <span className="optimedia-loader__word" aria-label="OptiMedia">
           {letters.map((letter, index) => (
             <span
@@ -41,7 +52,17 @@ export default function LoadingScreen() {
         </span>
       </div>
       <div className="optimedia-loader__reflection" aria-hidden="true">
-        <span className="optimedia-loader__reflection-mark" />
+        <img
+  src="/loading-logo.png"
+  alt=""
+  style={{
+    width: "58px",
+    height: "58px",
+    objectFit: "contain",
+    flexShrink: 0,
+    marginRight: "5px"
+  }}
+/>
         <span className="optimedia-loader__reflection-word">OptiMedia</span>
       </div>
       <style>{`

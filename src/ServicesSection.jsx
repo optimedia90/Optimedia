@@ -7,9 +7,10 @@ import { Navigation, Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 
-import { services } from "./servicesData";
+import {useSite} from "./Content";
 
 export default function ServicesSection() {
+ const {featured:services}=useSite();
   const swiperRef = useRef(null);
 
   return (

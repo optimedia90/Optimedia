@@ -1,10 +1,11 @@
 import React from 'react';
 import { CheckCircle2, ArrowRight } from 'lucide-react';
-import heroimg from "./HeroImg.png"
+import {useSite} from "./Content";
 import MouseParallax from "./MouseParallax";
 import { Link } from "react-router-dom";
 
 export default function HeroSection() {
+ const [banner]=useSite().banner;
   return (
     <section className="relative w-full bg-[#f0fdf4] overflow-hidden min-h-[600px] flex items-center py-16 lg:py-3">
       {/* Background soft glow vector details */}
@@ -27,13 +28,13 @@ export default function HeroSection() {
 
             {/* Main Heading */}
             <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-[#050865] leading-[1.15] tracking-tight">
-              Expect Great Things <br />
-              <span className="text-[#050865]">Digital Marketing</span>
+              {banner.title} <br />
+              <span className="text-[#050865]">{banner.subtitle}</span>
             </h1>
 
             {/* Subtext Paragraph */}
             <p className="text-slate-600 text-base sm:text-lg leading-relaxed font-normal">
-              Accelerate your market capture with comprehensive marketing ecosystems built for scale. We design full-funnel strategies that unlock predictable revenue and continuous traction.
+              {banner.description}
             </p>
 
             {/* Checkmark List */}
@@ -90,7 +91,7 @@ export default function HeroSection() {
   {/* Hero Image */}
   <MouseParallax strength={30}>
   <img
-    src={heroimg}
+    src={banner.image}
     alt=" Digital Marketing Illustration"
    className="relative z-10 w-full max-w-[760px] object-contain drop-shadow-2xl lg:scale-110 xl:scale-125"
   />

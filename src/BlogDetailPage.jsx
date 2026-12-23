@@ -2,11 +2,11 @@ import React from "react";
 import { useParams, Link } from "react-router-dom";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
-import { getBlogBySlug } from "./blogsData";
+import {useSite} from "./Content";
 
 export default function BlogDetailPage() {
   const { slug } = useParams();
-  const blog = getBlogBySlug(slug);
+  const blog = useSite().blog.find(b=>b.slug===slug);
 
   if (!blog) {
     return (

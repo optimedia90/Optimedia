@@ -15,14 +15,14 @@ export default function ServiceCTA() {
 
       <div className="absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-white/10 blur-[140px]" />
 
-      <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: .7 }}
-          className="grid lg:grid-cols-2 gap-16 items-center"
+          className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-16 items-center"
         >
 
           {/* LEFT */}
@@ -80,9 +80,9 @@ export default function ServiceCTA() {
 
           {/* RIGHT */}
 
-          <div className="rounded-[35px] bg-white p-10 shadow-2xl">
+          <div className="w-full min-w-0 rounded-3xl sm:rounded-[35px] bg-white p-5 sm:p-10 shadow-2xl">
 
-            <h3 className="text-3xl font-black text-[#050865]">
+            <h3 className="text-2xl sm:text-3xl font-black text-[#050865]">
               Get Your Free Consultation
             </h3>
 
@@ -96,8 +96,8 @@ export default function ServiceCTA() {
             <div className="mt-10 flex flex-col gap-5">
 
               <Link
-                to="/contect"
-                className="flex items-center justify-center gap-3 rounded-full bg-[#050865] px-8 py-4 font-semibold text-white transition hover:bg-[#008751]"
+                to="/contact"
+                className="flex items-center justify-center gap-3 rounded-full bg-[#050865] px-3 sm:px-8 py-4 text-center text-sm sm:text-base font-semibold text-white transition hover:bg-[#008751]"
               >
                 Get Free Consultation
 
@@ -106,7 +106,7 @@ export default function ServiceCTA() {
 
               <a
                 href="tel:+919024040691"
-                className="flex items-center justify-center gap-3 rounded-full border-2 border-[#050865] px-8 py-4 font-semibold text-[#050865] transition hover:bg-[#050865] hover:text-white"
+                className="flex items-center justify-center gap-3 rounded-full border-2 border-[#050865] px-3 sm:px-8 py-4 text-center text-sm sm:text-base font-semibold text-[#050865] transition hover:bg-[#050865] hover:text-white"
               >
                 <Phone size={18} />
 
@@ -121,7 +121,7 @@ export default function ServiceCTA() {
 
             {/* Contact */}
 
-            <div className="space-y-4">
+            <div className="space-y-4 [overflow-wrap:anywhere] text-sm sm:text-base">
 
               <div>
                 <p className="text-sm text-gray-500">

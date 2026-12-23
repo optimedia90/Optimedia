@@ -2,9 +2,10 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 // Importing the blog data from the single-source blogsData file
-import { blogPostsData } from "./blogsData";
+import {useSite} from "./Content";
 
 export default function BlogSection() {
+ const {blog:blogPostsData}=useSite();
   const fadeInUp = {
     hidden: { opacity: 0, y: 30 },
     visible: {
