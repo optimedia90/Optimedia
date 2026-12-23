@@ -84,19 +84,23 @@ export default function Contact() {
       </p>
     </div>
 
-    <div className="overflow-hidden rounded-[30px] shadow-2xl border border-gray-100">
+    <div className="relative w-full overflow-hidden rounded-2xl md:rounded-[30px] shadow-xl border border-gray-100">
 
-      <iframe
-        src="https://www.google.com/maps?q=OptiMedia+Solutions,+Ratangarh,+Rajasthan&output=embed"
-        width="100%"
-        height="550"
-        loading="lazy"
-        allowFullScreen
-        referrerPolicy="no-referrer-when-downgrade"
-        className="w-full"
-      ></iframe>
+  <iframe
+    title="OptiMedia Solutions Office"
+    src="https://www.google.com/maps?q=OptiMedia+Solutions,+Ratangarh,+Rajasthan&output=embed"
+    loading="eager"
+    allowFullScreen
+    referrerPolicy="no-referrer-when-downgrade"
+    className="block w-full h-[300px] sm:h-[400px] lg:h-[550px]"
+    style={{
+      width: "100%",
+      border: 0,
+      display: "block"
+    }}
+  />
 
-    </div>
+</div>
 
   </div>
 </section>
