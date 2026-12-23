@@ -1,3 +1,4 @@
+import { instagramLink } from './instagram.js'
 import { useState, useEffect, useRef } from 'react'
 import {
   LayoutDashboard,
@@ -43,6 +44,7 @@ const nav = {
   templates: FileText,
 }
 const labels = {
+  permalink: 'Instagram post or reel URL',
   overview: 'Overview',
   leads: 'Enquiries',
   banner: 'Home banner',
@@ -276,6 +278,7 @@ function Rows({ kind, list, edit }) {
     campaigns: ['subject', 'status', 'delivery'],
     team: ['name', 'role'],
     portfolio: ['title', 'category'],
+    instagram: ['permalink', 'title'],
     services: ['title', 'slug'],
     blog: ['title', 'author'],
   }[kind] || ['title', 'description']
@@ -488,6 +491,12 @@ function Editor({
     revision = r.revision || 0
   function save(e) {
     e.preventDefault()
+    if (kind === 'instagram') {
+      const url = instagramLink(form.permalink)
+      if (!url) return warn('Paste an Instagram /p/ or /reel/ link from your profile.')
+      if (data.instagram.some(x => x.ref !== ref && x.permalink === url))
+        return warn('This post or reel is already published.')
+    }
     if (
       form.slug &&
       data[kind].some((x) => x.ref !== ref && x.slug === form.slug)
@@ -560,7 +569,12 @@ function Editor({
               ))}
             </div>
           )}
-          {site && (
+          {kind === 'instagram' ? (
+            <small>
+              Copy a public post or reel link from @optimediasolustions_churu.
+              Leave the title empty to use the default label. When the list is empty, the website shows the Instagram profile preview.
+            </small>
+          ) : site && (
             <small>
               Publishing updates the public site. Use HTTPS links for new
               images.
@@ -574,7 +588,7 @@ function Editor({
               disabled: locked,
               required: t.includes('*'),
               maxLength:
-                type === 'long' ? 15000 : type === 'image' ? 2048 : 254,
+                type === 'long' ? 15000 : ['image', 'url'].includes(type) ? 2048 : 254,
               onChange: (e) => change({ ...form, [k]: e.target.value }),
             }
             return (

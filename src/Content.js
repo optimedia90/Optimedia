@@ -129,5 +129,6 @@ const defaults = {
   blog: blogPostsData.map((x) => ({ ...x, body: x.content.join('\n\n') })),
   portfolio: projects,
   featured,
+  instagram: [],
   services,
 }

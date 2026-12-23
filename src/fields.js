@@ -14,8 +14,10 @@ export const publicKinds = [
   'team',
   'portfolio',
   'featured',
+  'instagram',
 ]
 export const fields = {
+  instagram: { permalink: 'url*', title: 'text' },
   leads: { status: stages, followUp: 'date', notes: 'long' },
   customers: { name: 'text', company: 'text', phone: 'tel', notes: 'long' },
   projects: {

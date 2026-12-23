@@ -1,3 +1,4 @@
+import { instagramLink } from './src/instagram.js'
 import { randomBytes } from 'node:crypto'
 import validator from 'validator'
 import { fields, publicKinds } from './src/fields.js'
@@ -35,7 +36,7 @@ function clean(kind, raw, address) {
   for (const [key, type] of Object.entries(fields[kind])) {
     const value = raw[key] ?? ''
     check(typeof value === 'string')
-    const v = value.trim()
+    const v = key === 'permalink' ? instagramLink(value) : value.trim()
     if (Array.isArray(type)) check(type.includes(v))
     else {
       check(!type.endsWith('*') || v)
@@ -170,8 +171,8 @@ export function adminRoutes(api, { address, mailer, env, limit }) {
         doc.published = existing
           ? JSON.parse(existing.payload).published
           : new Date().toISOString().slice(0, 10)
-      if (kind === 'invoices' || doc.slug) {
-        const unique = doc.slug ? 'slug' : 'number'
+      if (kind === 'invoices' || doc.slug || doc.permalink) {
+        const unique = doc.permalink ? 'permalink' : doc.slug ? 'slug' : 'number'
         const others = await rows(
           db,
           'SELECT payload FROM om_workspace WHERE kind=? AND ref<>? FOR UPDATE',
