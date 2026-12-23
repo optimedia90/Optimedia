@@ -74,7 +74,7 @@ export default function Contact() {
         Find Us
       </span>
 
-      <h2 className="mt-3 text-5xl font-extrabold text-[#050865]">
+      <h2 className="mt-3 text-3xl md:text-5xl font-extrabold text-[#050865]">
         Visit Our Office
       </h2>
 
