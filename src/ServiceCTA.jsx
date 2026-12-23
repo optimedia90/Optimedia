@@ -96,7 +96,7 @@ export default function ServiceCTA() {
             <div className="mt-10 flex flex-col gap-5">
 
               <Link
-                to="/contect"
+                to="/contact"
                 className="flex items-center justify-center gap-3 rounded-full bg-[#050865] px-8 py-4 font-semibold text-white transition hover:bg-[#008751]"
               >
                 Get Free Consultation
