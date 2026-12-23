@@ -47,7 +47,9 @@ export default function ContactSection() {
     const id = path.split('/')[1]
     if (!cards.has(id)) cards.set(id, { id, url, image: covers[id], title: 'OptiMedia Instagram ' + (path.startsWith('reel/') ? 'reel' : 'post') })
   }
-  const entries = [...cards.values()]
+  const entries = [...cards.values()].filter(
+  item => Boolean(item.image)
+)
   const repeats = entries.length ? Math.ceil(12 / entries.length) : 0
   return (
     <section className="relative w-full max-w-full overflow-hidden bg-[#F4FBF7] py-14 sm:py-20">
@@ -111,7 +113,7 @@ export default function ContactSection() {
                         if (covers[id] && img.src !== covers[id]) img.src = covers[id]
                         else { img.hidden = true }
                       }}
-                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105" /> : <iframe src={url + "embed/"} title={title} loading="lazy" tabIndex={-1} className="relative h-full w-full border-0 pointer-events-none" /> }
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105" /> : null }
                     <span className="absolute bottom-4 right-4 w-8 h-8 rounded-full bg-white flex items-center justify-center shadow-sm">
                       <InstagramIcon size={14} className="text-pink-600" />
                     </span>
