@@ -11,7 +11,7 @@ const AUTOPLAY_DELAY = 6000;
 const tierIcon = { star: Star, award: Award, crown: Crown };
 
 const contactLink = (serviceName) =>
-  `/contect?service=${encodeURIComponent(serviceName)}#contact-form`;
+  `/contact?service=${encodeURIComponent(serviceName)}#contact-form`;
 
 const PricingSection = () => {
   const [activeIndex, setActiveIndex] = useState(0);
