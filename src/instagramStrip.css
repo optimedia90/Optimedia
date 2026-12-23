@@ -1,0 +1,13 @@
+@keyframes ig-scroll {
+  to { transform: translateX(-50%); }
+}
+.ig-track { animation: ig-scroll 64s linear infinite; }
+.ig-window:hover .ig-track { animation-play-state: paused; }
+.ig-window:has(a:focus-visible) { overflow-x: auto; }
+.ig-window:has(a:focus-visible) .ig-track { animation: none; }
+.ig-set a[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ig-window { overflow-x: auto; }
+  .ig-track { animation: none; }
+  .ig-set[aria-hidden="true"] { display: none; }
+}

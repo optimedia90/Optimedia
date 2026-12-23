@@ -1,3 +1,7 @@
+import { useEffect, useState } from 'react'
+import { api } from './api'
+import covers from './instagramCovers'
+import './instagramStrip.css'
 import { useSite } from './Content'
 import { handle, profile, instagramLink } from './instagram'
 
@@ -22,11 +26,24 @@ const InstagramIcon = ({ size = 18, className = "" }) => (
 
 export default function ContactSection() {
   const { instagram } = useSite()
-  const entries = instagram.map(item => ({
-    url: instagramLink(item.permalink),
-    title: item.title,
-  })).filter(item => item.url)
-  if (!entries.length) entries.push({ url: profile })
+  const [feed, setFeed] = useState([])
+  useEffect(() => {
+    let active = true
+    api('instagram').then(data => {
+      if (active && Array.isArray(data)) setFeed(data)
+    }).catch(() => {}) // The curated cards work offline from Meta.
+    return () => { active = false }
+  }, [])
+  const cards = new Map()
+  for (const item of [...feed, ...instagram]) {
+    const url = instagramLink(item.permalink)
+    if (!url) continue
+    const id = url.split('/')[4]
+    const image = item.image || covers[id]
+    if (image && !cards.has(id)) cards.set(id, { id, url, image, title: item.title })
+  }
+  const entries = [...cards.values()]
+  const repeats = entries.length ? Math.ceil(12 / entries.length) : 0
   return (
     <section className="relative w-full max-w-full overflow-hidden bg-[#F4FBF7] py-14 sm:py-20">
       
@@ -73,37 +90,33 @@ export default function ContactSection() {
 
       </div>
 
-      <div className="mx-auto mt-9 flex max-w-7xl flex-wrap justify-center gap-6 px-3 sm:px-6">
-        {entries.map(({ url, title }) => {
-          const isProfile = url === profile
-          const type = isProfile ? 'profile' : url.includes('/reel/') ? 'reel' : 'post'
-          return (
-            <article
-              key={url}
-              className="flex w-full max-w-[380px] flex-col overflow-hidden rounded-2xl border border-emerald-900/10 bg-white shadow-sm"
-            >
-              <iframe
-                title={title || 'OptiMedia Instagram ' + type}
-                className="w-full border-0"
-                height={isProfile ? 470 : type === 'reel' ? 670 : 600}
-                loading="lazy"
-                src={url + 'embed/'}
-                allow="encrypted-media; fullscreen; picture-in-picture"
-                referrerPolicy="strict-origin-when-cross-origin"
-              />
-              <a
-                className="mt-auto flex items-center justify-center gap-2 border-t border-emerald-900/10 px-4 py-4 text-center text-sm font-bold text-[#00734c] hover:underline"
-                href={url}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <InstagramIcon className="shrink-0" />
-                <span className="break-words">{title || 'View ' + type + ' on Instagram'} ↗</span>
-              </a>
-            </article>
-          )
-        })}
-      </div>
+      {entries.length > 0 && (
+        <div className="ig-window relative mt-10 w-full select-none overflow-hidden py-4 sm:mt-14">
+          <div className="ig-track flex w-max">
+            {Array.from({ length: repeats * 2 }, (_, copy) => (
+              <div key={copy} aria-hidden={copy > 0} className="ig-set flex gap-4 pr-4 sm:gap-6 sm:pr-6">
+                {entries.map(({ id, image, title, url }) => (
+                  <a key={id} href={url} target="_blank" rel="noopener noreferrer"
+                    tabIndex={copy ? -1 : 0}
+                    className="relative block h-[260px] w-[72vw] max-w-[260px] flex-shrink-0 cursor-pointer overflow-hidden rounded-[26px] border border-slate-100 bg-white shadow-sm group sm:h-[320px] sm:w-[240px] sm:max-w-none sm:rounded-[32px]">
+                    <img src={image} alt={title || 'OptiMedia Instagram ' + (url.includes('/reel/') ? 'reel' : 'post')}
+                      referrerPolicy="no-referrer"
+                      onError={event => {
+                        const img = event.currentTarget
+                        if (covers[id] && img.src !== covers[id]) img.src = covers[id]
+                        else img.parentElement.hidden = true
+                      }}
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                    <span className="absolute bottom-4 right-4 w-8 h-8 rounded-full bg-white flex items-center justify-center shadow-sm">
+                      <InstagramIcon size={14} className="text-pink-600" />
+                    </span>
+                  </a>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </section>
   )
 }

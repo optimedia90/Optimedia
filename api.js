@@ -1,3 +1,4 @@
+import { instagramFeed } from './instagramFeed.js'
 import { readFile } from 'node:fs/promises'
 import {publicRoutes,adminRoutes} from './workspace.js'
 import express from 'express'
@@ -52,6 +53,8 @@ export function createApp(database,mailer,env) {
     if (req.method==='POST' && !req.is('application/json')) fail(415)
     next()
   })
+  const feed = instagramFeed(env.INSTAGRAM_ACCESS_TOKEN?.trim())
+  api.get('/instagram', async (req,res) => res.json(await feed()))
   api.use('/admin/save',express.json({limit:'128kb'}))
   api.use(express.json({limit:'24kb'}))
   api.use(async(req,res,next)=>{

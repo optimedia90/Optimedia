@@ -572,7 +572,7 @@ function Editor({
           {kind === 'instagram' ? (
             <small>
               Copy a public post or reel link from @optimediasolustions_churu.
-              Leave the title empty to use the default label. When the list is empty, the website shows the Instagram profile preview.
+              For manual cards, add an HTTPS cover image. Synced posts and the two original links already have covers. Synced items are managed on Instagram.
             </small>
           ) : site && (
             <small>
