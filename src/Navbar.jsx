@@ -1,3 +1,4 @@
+import CustomerLogin from "./CustomerLogin";
 import React, { useEffect, useState } from "react";
 import { ChevronDown, ArrowRight, Menu, X } from "lucide-react";
 import { NavLink, Link, useLocation } from "react-router-dom";
@@ -53,7 +54,7 @@ export default function Navbar() {
 </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8 font-medium text-slate-800">
+          <div className="hidden lg:flex items-center space-x-8 font-medium text-slate-800">
            <NavLink
   to="/"
   className={({ isActive }) =>
@@ -144,10 +145,11 @@ export default function Navbar() {
           </div>
 
           {/* Desktop Button */}
-         <div className="hidden md:block">
+         <div className="flex items-center gap-3 max-lg:ml-auto max-lg:mr-2">
+  <CustomerLogin />
   <Link
     to="/contect#contact-form"
-    className="flex items-center gap-2 rounded-full bg-[#050865] px-6 py-3 text-white transition hover:bg-[#059669]"
+    className="hidden lg:flex items-center gap-2 rounded-full bg-[#050865] px-6 py-3 text-white transition hover:bg-[#059669]"
   >
     Get Quote
     <ArrowRight size={18} />
@@ -156,8 +158,8 @@ export default function Navbar() {
 
           {/* Mobile Toggle */}
          <button
-  onClick={() => setIsOpen(!isOpen)}
-  className="md:hidden flex h-11 w-11 items-center justify-center rounded-full border border-[#008751]/20 bg-white text-[#050865] shadow-md transition-all duration-300 hover:bg-[#050865] hover:text-white hover:border-[#050865] active:scale-95"
+  aria-label="Toggle menu" onClick={() => setIsOpen(!isOpen)}
+  className="lg:hidden flex h-11 w-11 items-center justify-center rounded-full border border-[#008751]/20 bg-white text-[#050865] shadow-md transition-all duration-300 hover:bg-[#050865] hover:text-white hover:border-[#050865] active:scale-95"
 >
   {isOpen ? <X size={22} /> : <Menu size={22} />}
 </button>
@@ -174,7 +176,7 @@ export default function Navbar() {
 
   <div
     onClick={() => setIsOpen(false)}
-    className={`fixed inset-0 z-40 bg-black/40 backdrop-blur-sm transition-all duration-300 md:hidden ${
+    className={`fixed inset-0 z-40 bg-black/40 backdrop-blur-sm transition-all duration-300 lg:hidden ${
       isOpen
         ? "opacity-100 visible"
         : "opacity-0 invisible"
@@ -184,7 +186,7 @@ export default function Navbar() {
   {/* Drawer */}
 
  <div
-  className={`fixed top-0 right-0 z-50 h-screen w-[min(88vw,390px)] overflow-hidden border-l border-white/70 shadow-[-24px_0_80px_rgba(5,8,101,0.18)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:hidden ${
+  className={`fixed top-0 right-0 z-50 h-screen w-[min(88vw,390px)] overflow-hidden border-l border-white/70 shadow-[-24px_0_80px_rgba(5,8,101,0.18)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden ${
     isOpen ? "translate-x-0" : "translate-x-full"
   }`}
 >

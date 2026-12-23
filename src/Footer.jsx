@@ -1,3 +1,4 @@
+import { api } from "./api";
 import React, { useState } from "react";
 // import { Mail, ArrowRight } from "lucide-react";
 import { Mail, ArrowRight, Phone, MapPin } from "lucide-react";
@@ -30,27 +31,11 @@ export default function Footer() {
       return;
     }
 
-    const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-    const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
-    if (!supabaseUrl || !supabaseAnonKey) {
-      setNewsletterMessage("Newsletter signup is being set up. Please try again soon.");
-      return;
-    }
-
+    if (newsletterSubmitting) return;
     setNewsletterSubmitting(true);
     setNewsletterMessage("");
     try {
-      const response = await fetch(supabaseUrl.replace(/\/$/, "") + "/rest/v1/newsletter_subscribers?on_conflict=email", {
-        method: "POST",
-        headers: {
-          apikey: supabaseAnonKey,
-          Authorization: "Bearer " + supabaseAnonKey,
-          "Content-Type": "application/json",
-          Prefer: "resolution=ignore-duplicates,return=minimal",
-        },
-        body: JSON.stringify({ email }),
-      });
-      if (!response.ok) throw new Error("Newsletter signup request failed");
+      await api("subscribe",{email});
       setNewsletterEmail("");
       setNewsletterMessage("Thank you for subscribing!");
     } catch (error) {
@@ -190,14 +175,18 @@ export default function Footer() {
             {/* Premium Circular Boxed White Platform Action Icons */}
             <div className="flex items-center gap-3 pt-2">
               {[
-                { icon: <FacebookIcon />, href: "https://www.facebook.com/optimediasolutions" },
-                { icon: <LinkedinIcon />, href: "https://www.linkedin.com/company/optimedia-solutions90/home/?viewAsMember=true" },
+                { icon: <FacebookIcon />, href: "https://www.facebook.com/optimediasolutions", label: "OptiMedia Solutions on Facebook (opens in a new tab)" },
+                { icon: <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>, href: "https://www.instagram.com/optimediasolustions_churu/", label: "OptiMedia Solutions on Instagram (opens in a new tab)" },
+                { icon: <LinkedinIcon />, href: "#" },
                 { icon: <TwitterIcon />, href: "#" },
-                { icon: <YoutubeIcon />, href: "https://www.youtube.com/@OptiMediaSolutions" }
+                { icon: <YoutubeIcon />, href: "#" }
               ].map((social, i) => (
                 <a 
                   key={i} 
                   href={social.href}
+                  aria-label={social.label}
+                  target={social.href.startsWith("https://") ? "_blank" : undefined}
+                  rel={social.href.startsWith("https://") ? "noopener noreferrer" : undefined}
                   className="w-9 h-9 rounded-full bg-white border border-slate-100 flex items-center justify-center text-[#008751] hover:bg-[#008751] hover:text-white hover:border-[#008751] shadow-[0_4px_10px_rgba(0,0,0,0.02)] transition-all duration-300"
                 >
                   {social.icon}
@@ -265,7 +254,7 @@ export default function Footer() {
                 <Mail size={16} />
                 <input
                   type="email"
-                  name="newsletterEmail"
+                  name="newsletterEmail" maxLength={254}
                   autoComplete="email"
                   value={newsletterEmail}
                   onChange={(event) => {
