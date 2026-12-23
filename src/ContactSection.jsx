@@ -42,6 +42,11 @@ export default function ContactSection() {
     const image = item.image || covers[id]
     if (image && !cards.has(id)) cards.set(id, { id, url, image, title: item.title })
   }
+  for (const path of ["p/DVaiDleknmN","p/DTCbmNpEmlS","reel/DUDa3IFkrYR","p/DaFoFXKmr1n","p/DauP9piGm4b","p/DcLf_14moA1"]) {
+    const url = 'https://www.instagram.com/' + path + '/'
+    const id = path.split('/')[1]
+    if (!cards.has(id)) cards.set(id, { id, url, image: covers[id], title: 'OptiMedia Instagram ' + (path.startsWith('reel/') ? 'reel' : 'post') })
+  }
   const entries = [...cards.values()]
   const repeats = entries.length ? Math.ceil(12 / entries.length) : 0
   return (
@@ -99,14 +104,14 @@ export default function ContactSection() {
                   <a key={id} href={url} target="_blank" rel="noopener noreferrer"
                     tabIndex={copy ? -1 : 0}
                     className="relative block h-[260px] w-[72vw] max-w-[260px] flex-shrink-0 cursor-pointer overflow-hidden rounded-[26px] border border-slate-100 bg-white shadow-sm group sm:h-[320px] sm:w-[240px] sm:max-w-none sm:rounded-[32px]">
-                    <img src={image} alt={title || 'OptiMedia Instagram ' + (url.includes('/reel/') ? 'reel' : 'post')}
+                    {image ? <img src={image} alt={title || 'OptiMedia Instagram ' + (url.includes('/reel/') ? 'reel' : 'post')}
                       referrerPolicy="no-referrer"
                       onError={event => {
                         const img = event.currentTarget
                         if (covers[id] && img.src !== covers[id]) img.src = covers[id]
-                        else img.parentElement.hidden = true
+                        else { img.hidden = true }
                       }}
-                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105" /> : <iframe src={url + "embed/"} title={title} loading="lazy" tabIndex={-1} className="relative h-full w-full border-0 pointer-events-none" /> }
                     <span className="absolute bottom-4 right-4 w-8 h-8 rounded-full bg-white flex items-center justify-center shadow-sm">
                       <InstagramIcon size={14} className="text-pink-600" />
                     </span>
