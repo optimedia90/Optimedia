@@ -27,6 +27,88 @@ export default function ContactFormSection() {
 
   return (
     <section className="py-24 bg-[#f0fdf4]" id="contact-form">
+      <style>{`
+  #contact-form {
+    overflow-x: clip;
+    scroll-margin-top: 80px;
+    overflow-wrap: anywhere;
+  }
+
+  #contact-form .grid > * {
+    min-width: 0;
+  }
+
+  @media (max-width: 767px) {
+    #contact-form {
+      padding: 40px 0;
+      width: 100%;
+    }
+
+    #contact-form > div {
+      padding-inline: 16px;
+    }
+
+    #contact-form .grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    #contact-form .bg-white {
+      width: 100%;
+      min-width: 0;
+      padding: 20px;
+      border-radius: 20px;
+    }
+
+    #contact-form h2 {
+      font-size: 30px;
+      line-height: 1.2;
+    }
+
+    #contact-form h3 {
+      font-size: 21px;
+      margin-bottom: 22px;
+    }
+
+    #contact-form h4 {
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    #contact-form .flex.gap-5 {
+      gap: 12px;
+      align-items: center;
+    }
+
+    #contact-form .flex.gap-5 > div:last-child {
+      min-width: 0;
+    }
+
+    #contact-form .w-14 {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+    }
+
+    #contact-form input,
+    #contact-form textarea {
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+      padding: 14px;
+      font-size: 16px;
+    }
+
+    #contact-form button {
+      width: 100%;
+      justify-content: center;
+    }
+
+    #contact-form .mb-16 {
+      margin-bottom: 30px;
+    }
+  }
+`}</style>
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         {/* Heading */}
         <motion.div
