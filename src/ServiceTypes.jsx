@@ -139,7 +139,7 @@ export default function ServiceTypes({ service }) {
               </div>
 
             <Link
-  to={`/contect?service=${encodeURIComponent(
+  to={`/contact?service=${encodeURIComponent(
     service.serviceTypes[active].title
   )}#contact-form`}
   className="mt-10 inline-flex items-center gap-2 rounded-full bg-[#050865] px-7 py-4 font-semibold text-white transition hover:bg-[#008751]"
@@ -232,7 +232,7 @@ export default function ServiceTypes({ service }) {
               </div>
 
              <Link
-  to={`/contect?service=${encodeURIComponent(
+  to={`/contact?service=${encodeURIComponent(
     service.serviceTypes[active].title
   )}#contact-form`}
   className="mt-10 inline-flex items-center gap-2 rounded-full bg-[#050865] px-7 py-4 font-semibold text-white transition hover:bg-[#008751]"
