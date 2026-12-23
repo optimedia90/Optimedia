@@ -52,6 +52,7 @@ export default function CustomerLogin() {
       } else {
         const data=await api("verify",{email,code});
         setUser(data.user);
+        if (location.pathname.startsWith("/admin")) location.reload();
         setEmail("");
         setCode("");
         setNotice("");

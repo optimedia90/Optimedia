@@ -2,10 +2,11 @@ import CustomerLogin from "./CustomerLogin";
 import React, { useEffect, useState } from "react";
 import { ChevronDown, ArrowRight, Menu, X } from "lucide-react";
 import { NavLink, Link, useLocation } from "react-router-dom";
-import { services } from "./MainServices";
+import {useSite} from "./Content";
 import SidebarBg from "./mobileHeroBgForServices.png";
 
 export default function Navbar() {
+ const {services}=useSite();
   const location = useLocation();
   const [isOpen, setIsOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);

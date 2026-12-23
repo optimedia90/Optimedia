@@ -1,3 +1,5 @@
+import { readFile } from 'node:fs/promises'
+import {publicRoutes,adminRoutes} from './workspace.js'
 import express from 'express'
 import { randomBytes, randomInt, createHash, createHmac } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
@@ -50,6 +52,7 @@ export function createApp(database,mailer,env) {
     if (req.method==='POST' && !req.is('application/json')) fail(415)
     next()
   })
+  api.use('/admin/save',express.json({limit:'128kb'}))
   api.use(express.json({limit:'24kb'}))
   api.use(async(req,res,next)=>{
     const db=await database()
@@ -133,7 +136,9 @@ export function createApp(database,mailer,env) {
     await query(req.db,'DELETE FROM om_sessions WHERE digest=?',[digest(cookie(req,sessionName))])
     res.clearCookie(sessionName,cookieOptions).json({ok:true})
   })
+  publicRoutes(api)
   api.use('/admin',(req,res,next)=>{ if (!req.user?.admin) fail(403); next() })
+  adminRoutes(api,{address,mailer,env,limit})
   api.get('/admin/:section',async(req,res)=>{
     const section=req.params.section
     const page=Number(req.query.page||1)
@@ -159,9 +164,21 @@ export function createApp(database,mailer,env) {
   })
   api.use((req,res)=>res.status(404).json({ok:false}))
   api.use((err,req,res,_next)=>{
-    const status=[400,401,403,404,413,415,429,503].includes(err.status)?err.status:503
+    const status=[400,401,403,404,409,413,415,429,503].includes(err.status)?err.status:503
     if (status===503) console.warn('API unavailable:',err.code || 'Check configuration')
     res.status(status).json({ok:false})
+  })
+  // Include the editable home metadata before the React application loads.
+  app.get('/',async(req,res,next)=>{
+    try {
+      const db=await database()
+      const [item]=await query(db,"SELECT payload FROM om_workspace WHERE kind='seo' AND ref='home'",[])
+      if(!item)return next()
+      const {title,description}=JSON.parse(item.payload)
+      const html=await readFile(dist+'index.html','utf8')
+      const tags='<title>'+validator.escape(title)+'</title><meta name="description" content="'+validator.escape(description)+'">'
+      res.set('Cache-Control','no-cache').send(html.replace(/<title>.*?<\/title>/,()=>tags))
+    } catch { next() }
   })
   app.use(express.static(dist,{dotfiles:'ignore'}))
   app.get('/{*path}',(req,res)=>res.sendFile('index.html',{root:dist}))

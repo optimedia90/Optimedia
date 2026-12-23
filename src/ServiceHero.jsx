@@ -9,7 +9,7 @@ export default function ServiceHero({ service }) {
   const title = service?.title || "SEO Services";
   const shortDescription = service?.shortDescription || "We help businesses improve search engine rankings, attract the right audience, and convert traffic into real results with data-driven SEO strategies.";
   const heroImage = service?.heroImage;
-  const isWebsiteService = service?.slug === "website-development";
+  const isWebsiteService = service?.slug === "website-development" && !heroImage;
 
   // Bottom bottom strip metrics data array
   const bottomFeatures = [
@@ -134,7 +134,7 @@ export default function ServiceHero({ service }) {
           </motion.div>
 
           {/* Right Side: Showcase Illustration Platform */}
-        {isWebsiteService ? (
+        {!heroImage ? (
   <div className="hidden lg:block lg:col-span-6" />
 ) : (
   <motion.div

@@ -1,0 +1,65 @@
+// Shared by the editor and Express. Asterisk denotes a required field.
+export const stages = [
+  'Pending',
+  'Contacted',
+  'Converted',
+  'Rejected',
+  'Handled',
+]
+export const publicKinds = [
+  'banner',
+  'seo',
+  'blog',
+  'services',
+  'team',
+  'portfolio',
+  'featured',
+]
+export const fields = {
+  leads: { status: stages, followUp: 'date', notes: 'long' },
+  customers: { name: 'text', company: 'text', phone: 'tel', notes: 'long' },
+  projects: {
+    title: 'text*',
+    email: 'email*',
+    status: ['Planned', 'In progress', 'On hold', 'Complete'],
+    due: 'date',
+    notes: 'long',
+  },
+  invoices: {
+    number: 'text*',
+    email: 'email*',
+    client: 'text*',
+    description: 'long*',
+    amount: 'number*',
+    status: ['Unpaid', 'Paid', 'Cancelled'],
+    issued: 'date*',
+    due: 'date',
+  },
+  banner: {
+    title: 'text*',
+    subtitle: 'text*',
+    description: 'long*',
+    image: 'image*',
+  },
+  seo: { title: 'text*', description: 'long*' },
+  blog: {
+    title: 'text*',
+    slug: 'slug*',
+    author: 'text*',
+    description: 'long*',
+    image: 'image*',
+    body: 'long*',
+  },
+  services: {
+    title: 'text*',
+    slug: 'slug*',
+    shortDescription: 'long*',
+    overview: 'long*',
+    image: 'image',
+  },
+  featured: { title: 'text*', description: 'long*', image: 'image*' },
+  team: { name: 'text*', role: 'text*', image: 'image*', expertise: 'text' },
+  portfolio: { title: 'text*', category: 'text*', image: 'image*' },
+  templates: { title: 'text*', subject: 'text*', body: 'long*' },
+  campaigns: { subject: 'text*', body: 'long*' },
+}

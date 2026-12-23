@@ -48,6 +48,41 @@ test('MySQL integration with in-memory mail delivery',async t=>{
   const row=(await request('admin/enquiries',undefined,owner)).body.rows[0]
   assert.equal(row.message,'Interested in SEO')
   await request('admin/handled',{id:row.id,handled:true},owner)
+  await request('admin/workspace',undefined,client,403)
+  await request('admin/save',{},client,403)
+  await request('admin/campaign',{},client,403)
+  const lead={kind:'leads',ref:String(row.id),revision:0,data:{status:'Contacted',notes:'Private lead note',followUp:'2027-03-12'}}
+  await request('admin/save',lead,owner)
+  await request('admin/save',lead,owner,409)
+  const email='user@example.org'
+  await request('admin/save',{kind:'customers',ref:email,revision:0,data:{name:'Client'}},owner)
+  await request('admin/save',{kind:'projects',ref:'one',revision:0,data:{email,title:'Design',status:'Planned'}},owner)
+  const invoice={kind:'invoices',ref:'one',revision:0,data:{email,number:'A1',client:'Client',description:'Design',amount:'1250.00',issued:'2026-12-24',status:'Paid'}}
+  await request('admin/save',invoice,owner)
+  await request('admin/save',{...invoice,ref:'two'},owner,409)
+  const blog={kind:'blog',ref:'post',revision:0,data:{title:'News',description:'Example',slug:'news',image:'https://example.org/a.png',body:'New post',author:'Staff'}}
+  await request('admin/save',{...blog,data:{...blog.data,image:'javascript:example'}},owner,400)
+  await request('admin/save',blog,owner)
+  const site=(await request('site')).body
+  assert.equal(site.items.length,1)
+  assert.equal(site.items[0].data.body,'New post')
+  await request('admin/save',{...blog,revision:1,remove:true},owner)
+  assert.deepEqual((await request('site')).body.items[0].data,{removed:true})
+  const campaign={kind:'campaigns',ref:'demo',revision:0,data:{subject:'Update',body:'Test message'}}
+  await request('admin/save',campaign,owner)
+  const batch={ref:'demo',revision:1,count:1,confirm:'SEND'}
+  await request('admin/campaign',{...batch,confirm:''},owner,400)
+  const before=sent.length
+  await request('admin/campaign',batch,owner)
+  await request('admin/campaign',batch,owner,409)
+  await request('admin/campaign',{...batch,revision:2},owner,409)
+  assert.equal(sent.length,before+1)
+  assert.equal(sent.at(-1).to,email)
+  const workspace=(await request('admin/workspace',undefined,owner)).body
+  assert.equal(workspace.delivery[0].state,'sent')
+  assert.equal(workspace.leads[0].handled,0)
+  await request('optout',{key:sent.at(-1).text.split('#').at(-1)})
+  assert.equal((await request('admin/subscribers',undefined,owner)).body.rows[0].active,0)
   await request('admin/unsubscribe',{email:'user@example.org'},owner)
   assert.equal((await request('admin/subscribers',undefined,owner)).body.rows[0].active,0)
   await request('logout',{},owner)

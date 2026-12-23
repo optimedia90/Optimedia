@@ -65,48 +65,7 @@ const roleIcon = {
 
 // ---- Team data ----
 // Note: added a 5th member (Graphic Designer) since you asked for 5 cards but only listed 4 roles.
-const teamMembers = [
-  {
-    id: 1,
-    name: "Aarav Sharma",
-    role: "Web Developer",
-    image: "https://images.unsplash.com/photo-1568602471122-7832951cc4c5?auto=format&fit=crop&q=80&w=500",
-    skills: ["HTML", "CSS", "JavaScript", "React"],
-    socials: ["facebook", "linkedin", "instagram", "dribbble"],
-  },
-  {
-    id: 2,
-    name: "Priya Verma",
-    role: "Video Editor",
-    image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=500",
-    skills: ["Premiere Pro", "After Effects", "DaVinci Resolve"],
-    socials: ["facebook", "linkedin", "instagram", "dribbble"],
-  },
-  {
-    id: 3,
-    name: "Rohan Mehta",
-    role: "Digital Marketing Expert",
-    image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=500",
-    skills: ["SEO", "Google Ads", "Social Ads"],
-    socials: ["facebook", "linkedin", "instagram", "dribbble"],
-  },
-  {
-    id: 4,
-    name: "Kabir Singh",
-    role: "Videographer & Editor",
-    image: "https://images.unsplash.com/photo-1601412436009-d964bd02edbc?auto=format&fit=crop&q=80&w=500",
-    skills: ["Cinematography", "Lighting", "Premiere Pro"],
-    socials: ["facebook", "linkedin", "instagram", "dribbble"],
-  },
-  {
-    id: 5,
-    name: "Ananya Joshi",
-    role: "Graphic Designer",
-    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=500",
-    skills: ["Photoshop", "Illustrator", "Figma"],
-    socials: ["facebook", "linkedin", "instagram", "dribbble"],
-  },
-];
+import {useSite} from "./Content";
 
 // Responsive visible-card count: 1 on mobile, 2 on tablets, 3 on desktop
 function useVisibleCount() {
@@ -130,8 +89,9 @@ function useVisibleCount() {
 export default function TeamSection() {
   const [startIndex, setStartIndex] = useState(0);
   const [direction, setDirection] = useState(1);
+  const {team:teamMembers}=useSite();
   const total = teamMembers.length;
-  const visibleCount = useVisibleCount();
+  const visibleCount = Math.min(total,useVisibleCount());
 
   const handleNext = () => {
     setDirection(1);
@@ -155,6 +115,7 @@ export default function TeamSection() {
   };
 
   // Always compute exactly visibleCount cards, wrapping around the array
+  if (!total) return null;
   const visibleMembers = Array.from({ length: visibleCount }, (_, i) => teamMembers[(startIndex + i) % total]);
 
   return (

@@ -1,3 +1,4 @@
+import { useSite } from "./Content";
 import { api } from "./api";
 import React, { useState } from "react";
 // import { Mail, ArrowRight } from "lucide-react";
@@ -46,12 +47,13 @@ export default function Footer() {
   };
 
 
+  const { services } = useSite();
   const companyLinksCol1 = [
     { label: "Branding And Identity", href: "/services" },
-    { label: "Social Media Marketing", href: "/services/social-media-marketing" },
-    { label: "Web Development", href: "/services/website-development" },
-    { label: "Pay-Per-Click", href: "/services/sem-services" },
-    { label: "Content Marketing", href: "/services/content-marketing" }
+    ...[[3, "Social Media Marketing"], [8, "Web Development"], [2, "Pay-Per-Click"], [4, "Content Marketing"]].flatMap(([id, label]) => {
+      const service = services.find(item => item.id === id);
+      return service ? [{ label: service.revision ? service.title : label, href: "/services/" + service.slug }] : [];
+    })
   ];
 
   const companyLinksCol2 = [
