@@ -2,6 +2,38 @@ import React from "react";
 import { instagramGallery } from "./servicesData";
 
 const INSTAGRAM_URL = "https://www.instagram.com/optimediasolustions/";
+const instagramPosts = [
+  {
+    "id": "instagram-1",
+    "url": "https://www.instagram.com/p/DVaiDleknmN/",
+    "type": "Post"
+  },
+  {
+    "id": "instagram-2",
+    "url": "https://www.instagram.com/p/DTCbmNpEmlS/",
+    "type": "Post"
+  },
+  {
+    "id": "instagram-3",
+    "url": "https://www.instagram.com/reel/DUDa3IFkrYR/",
+    "type": "Reel"
+  },
+  {
+    "id": "instagram-4",
+    "url": "https://www.instagram.com/p/DaFoFXKmr1n/",
+    "type": "Post"
+  },
+  {
+    "id": "instagram-5",
+    "url": "https://www.instagram.com/p/DauP9piGm4b/",
+    "type": "Post"
+  },
+  {
+    "id": "instagram-6",
+    "url": "https://www.instagram.com/p/DcLf_14moA1/",
+    "type": "Post"
+  }
+];
 
 // Custom Instagram Vector Icon Fallback
 const InstagramIcon = ({ size = 18, className = "" }) => (
@@ -24,7 +56,8 @@ const InstagramIcon = ({ size = 18, className = "" }) => (
 
 export default function ContactSection() {
   // Infinite marquee loop banane ke liye gallery array ko duplicate kiya gaya hai
-  const marqueeItems = [...instagramGallery, ...instagramGallery];
+  const gallery = [...instagramGallery, ...instagramPosts];
+  const marqueeItems = [...gallery, ...gallery];
 
   return (
     <section className="relative w-full max-w-full overflow-hidden bg-[#F4FBF7] pt-16 pb-24 sm:pt-24 sm:pb-32">
@@ -92,16 +125,22 @@ export default function ContactSection() {
           {marqueeItems.map((item, index) => (
             <a
               key={`${item.id}-${index}`}
-              href={INSTAGRAM_URL}
+              href={item.url || INSTAGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="relative block h-[260px] w-[72vw] max-w-[260px] flex-shrink-0 cursor-pointer overflow-hidden rounded-[26px] border border-slate-100 bg-white shadow-sm group sm:h-[320px] sm:w-[240px] sm:max-w-none sm:rounded-[32px]"
             >
-              <img
-                src={item.image}
-                alt="Instagram Grid Post"
-                className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-              />
+              {item.url ? (
+                <>
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#F4FBF7] text-[#008751]">
+                    <InstagramIcon size={32} />
+                    <span className="text-sm font-semibold">View Instagram {item.type}</span>
+                  </div>
+                  <iframe src={item.url + "embed/"} title={`Instagram ${item.type} ${item.id}`} loading="lazy" className="pointer-events-none relative h-full w-full border-0" tabIndex={-1} />
+                </>
+              ) : (
+                <img src={item.image} alt="Instagram Grid Post" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+              )}
               {/* Instagram Floating Icon Overlay at the bottom-right corner of each card */}
               <div className="absolute bottom-4 right-4 w-8 h-8 rounded-full bg-white flex items-center justify-center text-[#E05221] shadow-sm">
                 <InstagramIcon size={14} className="text-pink-600" />
