@@ -9,9 +9,13 @@ const pool = env.DATABASE_URL ? mysql.createPool(env.DATABASE_URL)
       host: env.DB_HOST || '127.0.0.1', port: Number(env.DB_PORT || 3306),
       user: env.DB_USER, password: env.DB_PASSWORD, database: env.DB_NAME, connectionLimit: 5
     }) : null
-const mail = env.SMTP_USER && env.SMTP_PASS ? nodemailer.createTransport({
-  host:'smtp.hostinger.com', port:465, secure:true,
-  auth:{user:env.SMTP_USER, pass:env.SMTP_PASS},
+const user = env.SMTP_USER?.trim()
+const gmail = /^[^@\s]+@gmail\.com$/i.test(user || '')
+// Google displays app passwords in groups. Preserve spaces for Hostinger accounts.
+const pass = gmail ? env.SMTP_PASS?.replace(/\s/g, '') : env.SMTP_PASS
+const mail = user && pass ? nodemailer.createTransport({
+  host: gmail ? 'smtp.gmail.com' : 'smtp.hostinger.com', port:465, secure:true,
+  auth:{user, pass},
   connectionTimeout:10000, socketTimeout:15000, greetingTimeout:10000,
   disableFileAccess:true, disableUrlAccess:true
 }) : null
@@ -28,5 +32,5 @@ function database() {
   ready ??= connect().catch(err=>{ ready = null; throw err })
   return ready
 }
-const app = createApp(database,mail,env)
+const app = createApp(database,mail,{...env, SMTP_USER:user})
 app.listen(Number(env.PORT || 3000),'0.0.0.0',()=>console.log('OptiMedia server started'))
