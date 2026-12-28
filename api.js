@@ -58,7 +58,7 @@ export function createApp(database,mailer,env) {
       if (!req.body || Array.isArray(req.body)) fail(400)
       await limit(db,'write:'+req.ip,100,60)
       if (randomInt(30)===0) {
-        for (const table of ['om_sessions','om_codes','om_limits','om_contact_dedup'])
+        for (const table of ['om_sessions','om_codes','om_limits','om_contact_dedup','om_newsletter_codes'])
           await db.query('DELETE FROM '+table+' WHERE expires<=NOW() LIMIT 500')
       }
     }
@@ -71,10 +71,36 @@ export function createApp(database,mailer,env) {
   })
   api.get('/me',(req,res)=>res.json({user:req.user||null,loginEnabled:Boolean(mailer)}))
   api.post('/subscribe',async(req,res)=>{
+    if (!mailer) fail(503)
     const email=address(req.body.email)
-    await limit(req.db,'newsletter:'+req.ip,40,600)
-    await query(req.db,'INSERT INTO om_subscribers (email) VALUES (?) ON DUPLICATE KEY UPDATE active=1',[email])
-    res.json({ok:true})
+    await limit(req.db,'newsletter:'+req.ip,20,600)
+    await limit(req.db,'newsletter-send:'+email,1,60)
+    await limit(req.db,'newsletter-hour:'+email,5,3600)
+    const code=String(randomInt(10000000,100000000)), key=random()
+    const hash=proof(key,code)
+    await query(req.db,'INSERT INTO om_newsletter_codes VALUES (?,?,0,NOW()+INTERVAL 10 MINUTE) ON DUPLICATE KEY UPDATE proof=?,attempts=0,expires=NOW()+INTERVAL 10 MINUTE',[email,hash,hash])
+    await mailer.sendMail({from:env.SMTP_USER,to:email,subject:'Confirm your OptiMedia newsletter subscription',text:'Your newsletter confirmation code is '+code+'. It expires in 10 minutes. If you did not request this subscription, ignore this email.'})
+    res.cookie('__Host-omNewsletter',key,{...cookieOptions,maxAge:600000}).json({ok:true})
+  })
+  api.post('/subscribe/verify',async(req,res)=>{
+    const email=address(req.body.email), code=field(req.body.code,8,true)
+    const key=cookie(req,'__Host-omNewsletter')
+    if (!key || !/^\d{8}$/.test(code)) fail(401)
+    await limit(req.db,'newsletter-verify:'+req.ip,30,600)
+    await limit(req.db,'newsletter-verify-email:'+email,10,600)
+    const db=await req.db.getConnection()
+    try {
+      await db.beginTransaction()
+      const result=await query(db,'DELETE FROM om_newsletter_codes WHERE email=? AND proof=? AND attempts<5 AND expires>NOW()',[email,proof(key,code)])
+      if (!result.affectedRows) {
+        await query(db,'UPDATE om_newsletter_codes SET attempts=attempts+1 WHERE email=? AND attempts<5',[email])
+        await db.commit()
+        return res.status(401).json({ok:false})
+      }
+      await query(db,'INSERT INTO om_subscribers (email) VALUES (?) ON DUPLICATE KEY UPDATE active=1',[email])
+      await db.commit()
+    } catch(err) { await db.rollback(); throw err } finally { db.release() }
+    res.clearCookie('__Host-omNewsletter',cookieOptions).json({ok:true})
   })
   api.post('/contact',async(req,res)=>{
     const b=req.body
