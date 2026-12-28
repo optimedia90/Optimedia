@@ -13,6 +13,8 @@ export default function Footer() {
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterMessage, setNewsletterMessage] = useState("");
 
+  const [newsletterCode,setNewsletterCode]=useState("");
+  const [pendingEmail,setPendingEmail]=useState("");
   const [newsletterSubmitting, setNewsletterSubmitting] = useState(false);
 
   const handleNewsletterSubmit = async (event) => {
@@ -27,9 +29,15 @@ export default function Footer() {
     setNewsletterSubmitting(true);
     setNewsletterMessage("");
     try {
-      await api("subscribe",{email});
-      setNewsletterEmail("");
-      setNewsletterMessage("Thank you for subscribing!");
+      if (pendingEmail) {
+        await api("subscribe/verify",{email:pendingEmail,code:newsletterCode});
+        setPendingEmail(""); setNewsletterCode(""); setNewsletterEmail("");
+        setNewsletterMessage("Thank you for subscribing!");
+      } else {
+        await api("subscribe",{email});
+        setPendingEmail(email);
+        setNewsletterMessage("Enter the 8-digit confirmation code sent to your email.");
+      }
     } catch (error) {
       setNewsletterMessage("Sorry, we couldn't save your subscription. Please try again.");
     } finally {
@@ -247,6 +255,7 @@ export default function Footer() {
                   name="newsletterEmail" maxLength={254}
                   autoComplete="email"
                   value={newsletterEmail}
+                  readOnly={!!pendingEmail}
                   onChange={(event) => {
                     setNewsletterEmail(event.target.value);
                     setNewsletterMessage("");
@@ -257,6 +266,7 @@ export default function Footer() {
                   required
                 />
               </div>
+              {pendingEmail && <input aria-label="Newsletter confirmation code" autoComplete="one-time-code" inputMode="numeric" pattern="[0-9]{8}" maxLength={8} required value={newsletterCode} onChange={e=>setNewsletterCode(e.target.value)} placeholder="8-digit code" className="w-24 min-w-0 text-xs border rounded p-2" />}
               <button
                 type="submit"
                 aria-label="Subscribe to newsletter"
@@ -266,6 +276,7 @@ export default function Footer() {
                 {newsletterSubmitting ? <span className="text-xs font-semibold">...</span> : <ArrowRight size={16} strokeWidth={2.5} />}
               </button>
             </form>
+            {pendingEmail && <button type="button" disabled={newsletterSubmitting} className="text-xs underline" onClick={()=>{setPendingEmail("");setNewsletterCode("");setNewsletterMessage("");}}>Change email or request new code</button>}
             {newsletterMessage && (
               <p role="status" aria-live="polite" className="text-xs text-[#008751] mt-2">
                 {newsletterMessage}
