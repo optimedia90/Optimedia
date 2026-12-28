@@ -97,6 +97,7 @@ test('MySQL integration with in-memory mail delivery',async t=>{
   assert.equal((await request('admin/subscribers',undefined,owner)).body.rows[0].active,0)
   const activity=(await request('admin/activity',undefined,owner)).body.rows
   assert.ok(activity.some(x=>x.action==='enquiry_handled' && x.actor===admin))
+  assert.equal(activity.filter(x=>x.action==='enquiry_saved' && x.actor===admin && x.target===String(row.id)).length,1)
   assert.ok(activity.some(x=>x.action==='subscriber_unsubscribed' && x.actor===admin))
   await request('admin/activity',undefined,client,403)
   await request('logout',{},owner)

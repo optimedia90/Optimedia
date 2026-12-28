@@ -156,6 +156,7 @@ export function adminRoutes(api, { address, mailer, env, limit }) {
           ['Converted', 'Rejected', 'Handled'].includes(doc.status),
           ref,
         ])
+        await rows(db, 'INSERT INTO om_admin_activity (actor,action,target) VALUES (?,?,?)', [req.user.email, 'enquiry_saved', ref])
       }
       if (kind === 'customers')
         check(
