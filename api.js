@@ -58,7 +58,7 @@ export function createApp(database,mailer,env) {
       if (!req.body || Array.isArray(req.body)) fail(400)
       await limit(db,'write:'+req.ip,100,60)
       if (randomInt(30)===0) {
-        for (const table of ['om_sessions','om_codes','om_limits'])
+        for (const table of ['om_sessions','om_codes','om_limits','om_contact_dedup'])
           await db.query('DELETE FROM '+table+' WHERE expires<=NOW() LIMIT 500')
       }
     }
@@ -84,7 +84,19 @@ export function createApp(database,mailer,env) {
     const service=field(b.service,180), message=field(b.message,4000)
     await limit(req.db,'contact:'+req.ip,20,600)
     await limit(req.db,'contact-mail:'+email,3,3600)
-    await query(req.db,'INSERT INTO om_requests (name,email,phone,service,message) VALUES (?,?,?,?,?)',[name,email,phone,service,message])
+    const fingerprint=digest(JSON.stringify([name,email,phone,service,message]))
+    const db=await req.db.getConnection()
+    try {
+      await db.beginTransaction()
+      await query(db,'DELETE FROM om_contact_dedup WHERE digest=? AND expires<=NOW()',[fingerprint])
+      const claim=await query(db,'INSERT IGNORE INTO om_contact_dedup (digest,expires) VALUES (?,NOW()+INTERVAL 10 MINUTE)',[fingerprint])
+      if (!claim.affectedRows) {
+        await db.commit()
+        return res.json({ok:true})
+      }
+      await query(db,'INSERT INTO om_requests (name,email,phone,service,message) VALUES (?,?,?,?,?)',[name,email,phone,service,message])
+      await db.commit()
+    } catch(err) { await db.rollback(); throw err } finally { db.release() }
     res.json({ok:true})
     if (mailer && admin) {
       const send=(to,subject,text)=>mailer.sendMail({from:env.SMTP_USER,to,subject,text})
