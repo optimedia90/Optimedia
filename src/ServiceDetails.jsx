@@ -1,5 +1,4 @@
 import { Link, useParams } from "react-router-dom";
-import { useEffect } from "react";
 
 
 import Navbar from "./Navbar";
@@ -22,13 +21,6 @@ export default function ServiceDetails() {
   const { slug } = useParams();
 
   const service = services.find((item) => item.slug === slug);
-
-  useEffect(() => {
-  window.scrollTo({
-    top: 0,
-    behavior: "auto",
-  });
-}, [slug]);
 
   // Service Not Found
   if (service?.custom) return <><Navbar/><main className="mx-auto max-w-4xl px-6 py-24">

@@ -122,7 +122,7 @@ export default function ServiceHero({ service }) {
               </Link>
               
               <Link
-                to="/process"
+                to="#process"
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-white border border-gray-200 px-7 py-4 font-bold text-[#050865] hover:bg-gray-50 hover:border-gray-300 transition-all duration-300 group"
               >
                 View Our Process
