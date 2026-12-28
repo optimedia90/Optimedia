@@ -76,7 +76,7 @@ export default function Footer() {
 
       <div className="flex items-center gap-5 p-8">
 
-        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-[#008751] shadow-lg">
+        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-[#04704f] shadow-lg">
           <Phone size={26} />
         </div>
 
@@ -85,9 +85,9 @@ export default function Footer() {
             Need Help?
           </p>
 
-          <h3 className="mt-2 text-xl font-bold text-white">
+          <h2 className="mt-2 text-xl font-bold text-white">
             <a className="hover:underline" href="tel:+919024040691">+91 90240 40691</a>
-          </h3>
+          </h2>
         </div>
 
       </div>
@@ -96,7 +96,7 @@ export default function Footer() {
 
       <div className="flex items-center gap-5 p-8">
 
-        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-[#008751] shadow-lg">
+        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-[#04704f] shadow-lg">
           <Mail size={26} />
         </div>
 
@@ -105,9 +105,9 @@ export default function Footer() {
             Email Address
           </p>
 
-          <h3 className="mt-2 text-sm font-bold text-white break-all">
+          <h2 className="mt-2 text-sm font-bold text-white break-all">
             <a className="hover:underline" href="mailto:optimediasolutions90@gmail.com">optimediasolutions90@gmail.com</a>
-          </h3>
+          </h2>
         </div>
 
       </div>
@@ -116,7 +116,7 @@ export default function Footer() {
 
       <div className="flex items-center gap-5 p-8">
 
-        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-[#008751] shadow-lg">
+        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-[#04704f] shadow-lg">
           <MapPin size={26} />
         </div>
 
@@ -125,9 +125,9 @@ export default function Footer() {
             Our Office
           </p>
 
-          <h3 className="mt-2 text-lg font-bold text-white">
+          <h2 className="mt-2 text-lg font-bold text-white">
             <a className="hover:underline" href={directions} target="_blank" rel="noopener noreferrer">New Road, Churu, Rajasthan 331001</a>
-          </h3>
+          </h2>
         </div>
 
       </div>
@@ -163,13 +163,13 @@ export default function Footer() {
                 <span className="text-[#001147] font-black text-xl tracking-tight leading-none uppercase">
                   Optimedia
                 </span>
-                <span className="text-[#008751] font-bold text-xs tracking-[0.25em] uppercase mt-1">
+                <span className="text-[#04704f] font-bold text-xs tracking-[0.25em] uppercase mt-1">
                   Solutions
                 </span>
               </div>
             </a>
 
-            <p className="text-gray-500 text-[13.5px] leading-relaxed max-w-sm">
+            <p className="text-gray-600 text-[13.5px] leading-relaxed max-w-sm">
               We help businesses grow with creative branding, digital marketing and technology solutions that drive real results.
             </p>
 
@@ -185,7 +185,7 @@ export default function Footer() {
                   aria-label={social.label}
                   target={social.href.startsWith("https://") ? "_blank" : undefined}
                   rel={social.href.startsWith("https://") ? "noopener noreferrer" : undefined}
-                  className="w-9 h-9 rounded-full bg-white border border-slate-100 flex items-center justify-center text-[#008751] hover:bg-[#008751] hover:text-white hover:border-[#008751] shadow-[0_4px_10px_rgba(0,0,0,0.02)] transition-all duration-300"
+                  className="w-9 h-9 rounded-full bg-white border border-slate-100 flex items-center justify-center text-[#04704f] hover:bg-[#008751] hover:text-white hover:border-[#008751] shadow-[0_4px_10px_rgba(0,0,0,0.02)] transition-all duration-300"
                 >
                   {social.icon}
                 </a>
@@ -198,15 +198,15 @@ export default function Footer() {
             
             {/* Sub Link Matrix A */}
             <div className="space-y-5">
-              <h4 className="text-[#001147] font-black text-sm uppercase tracking-wider relative pb-1">
+              <h2 className="text-[#001147] font-black text-sm uppercase tracking-wider relative pb-1">
                 Company
                 <span className="absolute bottom-0 left-0 w-6 h-[2px] bg-[#008751]" />
-              </h4>
-              <ul className="space-y-3.5">
+              </h2>
+              <ul className="space-y-1.5">
                 {companyLinksCol1.map((link, idx) => (
                   <li key={idx}>
-                    <a href={link.href} className="flex items-center gap-2.5 group text-gray-600 hover:text-[#001147] font-bold text-xs tracking-wide transition-colors duration-200">
-                      <div className="w-4 h-4 rounded-full border border-emerald-200 flex items-center justify-center text-[#008751] group-hover:bg-[#008751] group-hover:text-white transition-all duration-200 flex-shrink-0 scale-95">
+                    <a href={link.href} className="flex min-h-6 items-center gap-2.5 group text-gray-600 hover:text-[#001147] font-bold text-xs tracking-wide transition-colors duration-200">
+                      <div className="w-4 h-4 rounded-full border border-emerald-200 flex items-center justify-center text-[#04704f] group-hover:bg-[#008751] group-hover:text-white transition-all duration-200 flex-shrink-0 scale-95">
                         <svg className="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                       </div>
                       {link.label}
@@ -219,11 +219,11 @@ export default function Footer() {
             {/* Sub Link Matrix B */}
             <div className="space-y-5 lg:pt-0">
               <div className="h-5 hidden sm:block" /> {/* Alignment padding spacer */}
-              <ul className="space-y-3.5">
+              <ul className="space-y-1.5">
                 {companyLinksCol2.map((link, idx) => (
                   <li key={idx}>
-                    <a href={link.href} className="flex items-center gap-2.5 group text-gray-600 hover:text-[#001147] font-bold text-xs tracking-wide transition-colors duration-200">
-                      <div className="w-4 h-4 rounded-full border border-emerald-200 flex items-center justify-center text-[#008751] group-hover:bg-[#008751] group-hover:text-white transition-all duration-200 flex-shrink-0 scale-95">
+                    <a href={link.href} className="flex min-h-6 items-center gap-2.5 group text-gray-600 hover:text-[#001147] font-bold text-xs tracking-wide transition-colors duration-200">
+                      <div className="w-4 h-4 rounded-full border border-emerald-200 flex items-center justify-center text-[#04704f] group-hover:bg-[#008751] group-hover:text-white transition-all duration-200 flex-shrink-0 scale-95">
                         <svg className="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                       </div>
                       {link.label}
@@ -237,18 +237,18 @@ export default function Footer() {
 
           {/* COLUMN 3: NEWSLETTER SUBSCRIBE CARD MODULE (Takes 4 cols out of 12) */}
           <div className="lg:col-span-4 space-y-5">
-            <h4 className="text-[#001147] font-black text-sm uppercase tracking-wider relative pb-1">
+            <h2 className="text-[#001147] font-black text-sm uppercase tracking-wider relative pb-1">
               Newsletter Subscribe
               <span className="absolute bottom-0 left-0 w-6 h-[2px] bg-[#008751]" />
-            </h4>
+            </h2>
             
-            <p className="text-gray-500 text-[13px] leading-relaxed">
+            <p className="text-gray-600 text-[13px] leading-relaxed">
               Subscribe to our newsletter and get the latest updates, news and exclusive offers.
             </p>
 
             {/* Layout Aligned Newsletter Searchbar Field */}
             <form onSubmit={handleNewsletterSubmit} className="flex items-center w-full bg-white border border-slate-200/90 rounded-2xl p-1.5 shadow-[0_5px_15px_rgba(0,0,0,0.01)] focus-within:border-[#008751] transition-all duration-300">
-              <div className="flex items-center gap-2 pl-3 flex-1 text-slate-400">
+              <div className="flex items-center gap-2 pl-3 flex-1 text-slate-600">
                 <Mail size={16} />
                 <input
                   type="email"
@@ -262,7 +262,7 @@ export default function Footer() {
                   }}
                   placeholder="Your email address"
                   aria-label="Your email address"
-                  className="w-full bg-transparent text-xs text-[#001147] font-medium outline-none placeholder:text-gray-400/90"
+                  className="w-full bg-transparent text-xs text-[#001147] font-medium outline-none placeholder:text-gray-600"
                   required
                 />
               </div>
@@ -271,14 +271,14 @@ export default function Footer() {
                 type="submit"
                 aria-label="Subscribe to newsletter"
                 disabled={newsletterSubmitting}
-                className="w-9 h-9 rounded-xl bg-[#008751] text-white flex items-center justify-center hover:bg-[#001147] transition-colors duration-300 flex-shrink-0 cursor-pointer"
+                className="w-9 h-9 rounded-xl bg-[#04704f] text-white flex items-center justify-center hover:bg-[#001147] transition-colors duration-300 flex-shrink-0 cursor-pointer"
               >
                 {newsletterSubmitting ? <span className="text-xs font-semibold">...</span> : <ArrowRight size={16} strokeWidth={2.5} />}
               </button>
             </form>
             {pendingEmail && <button type="button" disabled={newsletterSubmitting} className="text-xs underline" onClick={()=>{setPendingEmail("");setNewsletterCode("");setNewsletterMessage("");}}>Change email or request new code</button>}
             {newsletterMessage && (
-              <p role="status" aria-live="polite" className="text-xs text-[#008751] mt-2">
+              <p role="status" aria-live="polite" className="text-xs text-[#04704f] mt-2">
                 {newsletterMessage}
               </p>
             )}
@@ -287,11 +287,11 @@ export default function Footer() {
         </div>
 
         {/* BOTTOM METADATA DIVIDER BAND */}
-        <div className="mt-16 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-bold text-slate-400/90 tracking-wide">
+        <div className="mt-16 pt-6 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-bold text-slate-600 tracking-wide">
           <p>© {new Date().getFullYear()} Optimedia Solutions. All rights reserved.</p>
           <div className="flex items-center gap-6">
-            <a href="/privacy-policy" className="hover:text-[#001147] transition-colors">Privacy Policy</a>
-            <a href="/terms-of-service" className="hover:text-[#001147] transition-colors">Terms of Service</a>
+            <a href="/privacy-policy" className="inline-flex min-h-6 items-center hover:text-[#001147] transition-colors">Privacy Policy</a>
+            <a href="/terms-of-service" className="inline-flex min-h-6 items-center hover:text-[#001147] transition-colors">Terms of Service</a>
           </div>
         </div>
 

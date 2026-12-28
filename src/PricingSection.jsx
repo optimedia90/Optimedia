@@ -144,7 +144,7 @@ const PricingSection = () => {
                 </div>
 
                 {/* Dots indicator */}
-                <div className="md:absolute md:bottom-6 md:right-8 lg:right-12 flex items-center gap-1.5 z-20 ml-auto md:ml-0">
+                <div className="md:absolute md:bottom-6 md:right-8 lg:right-12 flex flex-wrap items-center gap-1 z-20 ml-auto md:ml-0">
                   {pricingSlides.map((s, i) => (
                     <button
                       key={s.id}
@@ -155,10 +155,14 @@ const PricingSection = () => {
                         }
                       }}
                       aria-label={`Go to ${s.title} plan`}
-                      className={`h-1.5 rounded-full transition-all duration-300 ${
-                        i === activeIndex ? "w-6 bg-[#0b194f]" : "w-2 bg-gray-200 hover:bg-gray-300"
-                      }`}
-                    />
+                      type="button"
+                      aria-pressed={i === activeIndex}
+                      className="group grid h-8 w-8 shrink-0 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-800"
+                    >
+                      <span aria-hidden="true" className={`h-2 rounded-full transition-all duration-300 ${
+                        i === activeIndex ? "w-6 bg-[#0b194f]" : "w-2 bg-slate-500 group-hover:bg-slate-700"
+                      }`} />
+                    </button>
                   ))}
                 </div>
               </div>
@@ -190,19 +194,19 @@ function SinglePlanSlide({ slide }) {
             {slide.title}
           </h3>
           <div className="w-10 h-[3px] bg-emerald-500 rounded-full" />
-          <p className="text-gray-500 text-xs sm:text-sm lg:text-base leading-relaxed max-w-xl">
+          <p className="text-gray-600 text-xs sm:text-sm lg:text-base leading-relaxed max-w-xl">
             {slide.description}
           </p>
         </div>
 
         <div className="space-y-1">
-          <span className="text-emerald-600 text-[10px] sm:text-xs font-bold uppercase tracking-widest block">
+          <span className="text-[#04704f] text-[10px] sm:text-xs font-bold uppercase tracking-widest block">
             {slide.planLabel}
           </span>
           <div className="flex items-baseline text-[#0b194f]">
             <span className="text-xl sm:text-2xl font-bold">$</span>
             <span className="text-4xl sm:text-5xl font-black tracking-tight">{slide.price}</span>
-            <span className="text-gray-400 font-medium text-xs sm:text-sm ml-1.5">
+            <span className="text-gray-600 font-medium text-xs sm:text-sm ml-1.5">
               /{slide.period}
             </span>
           </div>
@@ -240,7 +244,7 @@ function SinglePlanSlide({ slide }) {
 // ---------------- Slide 2: three-tier plan ----------------
 function TieredPlanSlide({ slide }) {
   const iconTone = {
-    star: "bg-gray-100 text-gray-400",
+    star: "bg-gray-100 text-gray-600",
     award: "bg-amber-100 text-amber-500",
     crown: "bg-indigo-50 text-indigo-400",
   };
@@ -253,7 +257,7 @@ function TieredPlanSlide({ slide }) {
             {slide.title}
           </h3>
           <div className="w-10 h-[3px] bg-emerald-500 rounded-full" />
-          <p className="text-gray-500 text-xs sm:text-sm leading-relaxed max-w-xl">
+          <p className="text-gray-600 text-xs sm:text-sm leading-relaxed max-w-xl">
             {slide.description}
           </p>
         </div>
@@ -274,7 +278,7 @@ function TieredPlanSlide({ slide }) {
                 }`}
               >
                 {tier.badge && (
-                  <span className="absolute -top-2.5 bg-emerald-600 text-white text-[9px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wide">
+                  <span className="absolute -top-2.5 bg-[#04704f] text-white text-[9px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wide">
                     {tier.badge}
                   </span>
                 )}
@@ -283,8 +287,8 @@ function TieredPlanSlide({ slide }) {
                   <Icon className="w-4 h-4" fill="currentColor" />
                 </div>
 
-                <h4 className="text-sm font-extrabold text-emerald-600">{tier.name}</h4>
-                <p className="text-[10px] text-gray-500 mt-0.5 mb-2 leading-tight">{tier.tagline}</p>
+                <h4 className="text-sm font-extrabold text-[#04704f]">{tier.name}</h4>
+                <p className="text-[10px] text-gray-600 mt-0.5 mb-2 leading-tight">{tier.tagline}</p>
 
                 <div className="text-[#0b194f] font-black text-xl mb-2">
                   {tier.priceLabel ? tier.priceLabel : `$${tier.price}`}
@@ -293,7 +297,7 @@ function TieredPlanSlide({ slide }) {
                 <div className="flex flex-col gap-1 w-full mb-3">
                   {tier.features.map((f, i) => (
                     <div key={i} className="flex items-start gap-1.5 text-left">
-                      <Check className="w-3 h-3 text-emerald-600 shrink-0 mt-0.5" strokeWidth={3} />
+                      <Check className="w-3 h-3 text-[#04704f] shrink-0 mt-0.5" strokeWidth={3} />
                       <span className="text-[10px] font-semibold text-gray-600 leading-tight">{f}</span>
                     </div>
                   ))}
@@ -304,8 +308,8 @@ function TieredPlanSlide({ slide }) {
                   onPointerDown={(e) => e.stopPropagation()}
                   className={`mt-auto w-full text-[11px] font-bold py-2 rounded-full text-center transition-colors ${
                     tier.highlighted
-                      ? "bg-emerald-600 text-white hover:bg-emerald-700"
-                      : "border border-emerald-500 text-emerald-600 hover:bg-emerald-50"
+                      ? "bg-[#04704f] text-white hover:bg-emerald-700"
+                      : "border border-emerald-500 text-[#04704f] hover:bg-emerald-50"
                   }`}
                 >
                   {tier.ctaLabel}

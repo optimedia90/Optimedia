@@ -98,7 +98,7 @@ export default function SmartIdeasSection() {
           variants={fadeInUpVariants}
           className="text-center max-w-3xl mx-auto mb-20 flex flex-col items-center"
         >
-          <span className="text-[#059669] font-extrabold text-sm uppercase tracking-[0.25em] px-4 py-1.5 bg-[#FF5C35]/5 rounded-full mb-4 inline-block">
+          <span className="text-[#04704f] font-extrabold text-sm uppercase tracking-[0.25em] px-4 py-1.5 bg-[#FF5C35]/5 rounded-full mb-4 inline-block">
             Smart Business
           </span>
 
@@ -115,7 +115,7 @@ export default function SmartIdeasSection() {
             />
           </h2>
 
-          <p className="text-gray-500 text-lg leading-relaxed max-w-xl">
+          <p className="text-gray-600 text-lg leading-relaxed max-w-xl">
             Empowering modern teams with unified production insights, agile workflows, and hyper-scalable digital conversion systems.
           </p>
         </motion.div>
@@ -156,7 +156,7 @@ export default function SmartIdeasSection() {
                   <TypewriterText text={card.title} speed={42} delay={350 + smartIdeas.findIndex((item) => item.id === card.id) * 450} />
                 </h3>
 
-                <p className="text-gray-500 text-base leading-relaxed mb-6 min-h-[4.5em]">
+                <p className="text-gray-600 text-base leading-relaxed mb-6 min-h-[4.5em]">
                   <TypewriterText text={card.description} speed={16} delay={800 + smartIdeas.findIndex((item) => item.id === card.id) * 450} />
                 </p>
 

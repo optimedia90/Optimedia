@@ -19,18 +19,20 @@ function Home() {
   return (
     <>
       <Navbar />
-      <Hero />
-      <ServicesSection />
-      <AboutSection />
-      <ProjectsSection />
-      <SmartIdeasSection />
-      <PricingSection />
-      <CampaignSection />
-      <WhyChooseUsSection />
-      <TeamSection />
-      <BlogSection />
-      <FaqServiceSection />
-      <ContactSection />
+      <main>
+        <Hero />
+        <ServicesSection />
+        <AboutSection />
+        <ProjectsSection />
+        <SmartIdeasSection />
+        <PricingSection />
+        <CampaignSection />
+        <WhyChooseUsSection />
+        <TeamSection />
+        <BlogSection />
+        <FaqServiceSection />
+        <ContactSection />
+      </main>
       <Footer />
     </>
   );

@@ -137,14 +137,14 @@ export default function TeamSection() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 w-full">
         {/* Header */}
         <div className="text-center flex flex-col items-center mb-16 relative">
-          <span className="text-[#059669] font-extrabold text-sm uppercase tracking-[0.2em] mb-2 flex items-center gap-1.5">
+          <span className="text-[#04704f] font-extrabold text-sm uppercase tracking-[0.2em] mb-2 flex items-center gap-1.5">
             <span>✱</span> Our Team
           </span>
           <h2 className="text-4xl sm:text-5xl font-extrabold text-[#001147] tracking-tight">
             Meet The Experts
           </h2>
           <div className="w-12 h-[3px] bg-[#059669] rounded-full mt-4" />
-          <p className="text-gray-400 text-sm sm:text-base max-w-xl mt-5 leading-relaxed">
+          <p className="text-gray-600 text-sm sm:text-base max-w-xl mt-5 leading-relaxed">
             A passionate team of professionals committed to delivering innovative
             solutions and driving your business forward.
           </p>
@@ -199,7 +199,7 @@ export default function TeamSection() {
                             className="w-full h-full object-cover rounded-full"
                           />
                         </div>
-                        <div className="absolute bottom-1 right-1 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#059669] text-white flex items-center justify-center shadow-md border-2 border-white">
+                        <div className="absolute bottom-1 right-1 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#04704f] text-white flex items-center justify-center shadow-md border-2 border-white">
                           <RoleIcon size={14} className="sm:hidden" />
                           <RoleIcon size={16} className="hidden sm:block" />
                         </div>
@@ -208,12 +208,12 @@ export default function TeamSection() {
                       <h3 className="text-lg sm:text-xl font-extrabold text-[#001147] tracking-tight">
                         {member.name}
                       </h3>
-                      <p className="text-[#059669] text-xs font-bold tracking-wide mt-1">
+                      <p className="text-[#04704f] text-xs font-bold tracking-wide mt-1">
                         {member.role}
                       </p>
                       <div className="w-10 h-[2px] bg-slate-100 rounded-full mt-4 mb-4" />
 
-                      <p className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.15em] mb-2.5">
+                      <p className="text-[10px] font-bold text-slate-600 uppercase tracking-[0.15em] mb-2.5">
                         Skills
                       </p>
                       <div className="flex flex-wrap items-center justify-center gap-2 mb-5">
@@ -238,7 +238,7 @@ export default function TeamSection() {
                           return (
                             <div
                               key={platform}
-                              className="w-8 h-8 rounded-xl bg-[#F4FBF7] border border-slate-100 flex items-center justify-center text-[#001147]/80 transition-transform hover:scale-105 hover:text-[#059669] cursor-pointer"
+                              className="w-8 h-8 rounded-xl bg-[#F4FBF7] border border-slate-100 flex items-center justify-center text-[#001147]/80 transition-transform hover:scale-105 hover:text-[#04704f] cursor-pointer"
                             >
                               <Icon />
                             </div>
@@ -254,7 +254,7 @@ export default function TeamSection() {
         </div>
 
         {/* Dots indicator */}
-        <div className="flex items-center justify-center gap-2 mt-10">
+        <div className="flex flex-wrap items-center justify-center gap-1 mt-10">
           {teamMembers.map((member, i) => (
             <button
               key={member.id}
@@ -263,10 +263,14 @@ export default function TeamSection() {
                 setStartIndex(i);
               }}
               aria-label={`Go to ${member.name}`}
-              className={`h-2 rounded-full transition-all duration-300 ${
-                i === startIndex ? "w-6 bg-[#059669]" : "w-2 bg-slate-200 hover:bg-slate-300"
-              }`}
-            />
+              type="button"
+              aria-pressed={i === startIndex}
+              className="group grid h-8 w-8 shrink-0 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-800"
+            >
+              <span aria-hidden="true" className={`h-2 rounded-full transition-all duration-300 ${
+                i === startIndex ? "w-6 bg-[#047857]" : "w-2 bg-slate-500 group-hover:bg-slate-700"
+              }`} />
+            </button>
           ))}
         </div>
       </div>

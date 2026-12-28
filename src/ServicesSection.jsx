@@ -15,6 +15,7 @@ export default function ServicesSection() {
 
   return (
     <section className="relative pt-10 pb-20 bg-[#f0fdf4] from-[#fbf4ed]/60 via-white to-white overflow-hidden">
+      <h2 className="sr-only">Our services</h2>
       {/* Background Decor */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-orange-100/20 blur-3xl -z-10" />
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-slate-100/50 blur-3xl -z-10" />
@@ -87,7 +88,7 @@ export default function ServicesSection() {
                     </h3>
 
                     {/* Description body string */}
-                    <p className="mt-4 text-slate-400 font-medium text-sm sm:text-base leading-relaxed max-w-[260px] mx-auto">
+                    <p className="mt-4 text-slate-600 font-medium text-sm sm:text-base leading-relaxed max-w-[260px] mx-auto">
                       {item.description}
                     </p>
                   </div>

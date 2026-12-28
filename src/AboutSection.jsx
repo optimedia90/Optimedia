@@ -114,18 +114,18 @@ export default function AboutSection() {
 
             <div className="absolute bottom-0 left-0 bg-white rounded-2xl shadow-xl px-5 py-4 flex gap-4 items-center">
               <div className="w-12 h-12 rounded-lg bg-orange-100 flex items-center justify-center">
-                <BarChart3 className="text-emerald-600" />
+                <BarChart3 className="text-[#04704f]" />
               </div>
               <div>
-                <p className="text-gray-400 text-sm">Profile Views</p>
-                <h3 className="text-3xl font-bold text-[#111827]">43m+</h3>
+                <p className="text-gray-600 text-sm">Profile Views</p>
+                <p className="text-3xl font-bold text-[#111827]">43m+</p>
               </div>
             </div>
           </div>
 
           {/* About copy */}
           <div>
-            <span className="text-emerald-600 font-semibold uppercase tracking-wide">
+            <span className="text-[#04704f] font-semibold uppercase tracking-wide">
               Best Digital Marketing
             </span>
 
@@ -134,7 +134,7 @@ export default function AboutSection() {
               The Best Service
             </h2>
 
-            <p className="mt-8 text-lg leading-9 text-gray-500">
+            <p className="mt-8 text-lg leading-9 text-gray-600">
               We are 100+ professional software engineers with
               more than 10 years of experience in delivering
               superior products. Believe it because you've seen
@@ -144,9 +144,9 @@ export default function AboutSection() {
 
             <div className="mt-12 grid md:grid-cols-2 gap-10">
               <div>
-                <h1 className="text-8xl font-extrabold text-emerald-600">
+                <p className="text-8xl font-extrabold text-[#04704f]">
                   {count}
-                </h1>
+                </p>
                 <h3 className="text-4xl font-bold text-[#091A46] leading-tight">
                   Year
                   <br />
@@ -163,7 +163,7 @@ export default function AboutSection() {
                 ].map((item, index) => (
                   <div key={index} className="flex items-center gap-4">
                     <div className="w-8 h-8 rounded-full bg-[#FFE3DB] flex items-center justify-center">
-                      <Check size={18} className="text-emerald-600" />
+                      <Check size={18} className="text-[#04704f]" />
                     </div>
                     <span className="text-xl font-semibold text-[#111827]">
                       {item}

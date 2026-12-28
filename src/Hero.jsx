@@ -18,7 +18,7 @@ export default function HeroSection() {
           <div className="flex flex-col space-y-6 max-w-xl">
             
             {/* Top Badge */}
-            <div className="flex items-center gap-2 text-emerald-600 font-semibold text-sm tracking-wide">
+            <div className="flex items-center gap-2 text-[#04704f] font-semibold text-sm tracking-wide">
               {/* Star/Sparkle icon matching the badge */}
               <svg className="w-5 h-5 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.907c.961 0 1.36 1.256.588 1.81l-3.97 2.883a1 1 0 00-.364 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.971-2.883a1 1 0 00-1.175 0l-3.97 2.883c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.364-1.118L2.98 10.1c-.773-.554-.375-1.81.587-1.81h4.907a1 1 0 00.95-.69l1.519-4.674z" />
@@ -71,7 +71,7 @@ export default function HeroSection() {
                 {/* Text description */}
                 <div className="flex flex-col text-sm leading-tight">
                   <span className="text-slate-800 font-bold">Joined Our Community</span>
-                  <span className="text-slate-500 font-medium"><strong className="text-emerald-600 font-bold">150k</strong> Creators</span>
+                  <span className="text-slate-600 font-medium"><strong className="text-[#04704f] font-bold">150k</strong> Creators</span>
                 </div>
               </div>
             </div>

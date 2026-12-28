@@ -29,7 +29,7 @@ export default function ProjectCard({ project }) {
 
         <div className="bg-white rounded-3xl p-6 shadow-2xl transition duration-300 group-hover:-translate-y-3">
 
-          <span className="text-emerald-600 font-semibold">
+          <span className="text-[#04704f] font-semibold">
             {project.category}
           </span>
 

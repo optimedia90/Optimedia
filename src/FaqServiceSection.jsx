@@ -37,7 +37,7 @@ export default function FaqServiceSection() {
           {/* LEFT CONTENT COLUMN: SERVICE OVERVIEW (Takes 6 cols out of 12) */}
           <div className="lg:col-span-6 space-y-6">
             <div className="space-y-3">
-              <span className="text-[#008751] font-extrabold text-xs uppercase tracking-[0.2em] mb-2 flex items-center gap-1.5">
+              <span className="text-[#04704f] font-extrabold text-xs uppercase tracking-[0.2em] mb-2 flex items-center gap-1.5">
                 <span>✱</span> Best Digital Marketing
               </span>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#001147] tracking-tight leading-tight">
@@ -45,7 +45,7 @@ export default function FaqServiceSection() {
               </h2>
             </div>
 
-            <p className="text-gray-500 text-sm leading-relaxed max-w-xl">
+            <p className="text-gray-600 text-sm leading-relaxed max-w-xl">
               We are a team of expert performance marketers, media buyers, and creative strategists dedicated to turning ad spend into predictable revenue. We build hyper-targeted funnels that grab attention and drive conversions.
             </p>
 
@@ -62,7 +62,7 @@ export default function FaqServiceSection() {
               <ul className="space-y-3">
                 {["Solution We Provide For You", "Provide Finest Services", "Solution We Provide For You"].map((text, i) => (
                   <li key={i} className="flex items-center gap-2.5 text-xs font-bold text-[#001147] tracking-wide">
-                    <div className="w-5 h-5 rounded-full bg-[#F4FBF7] border border-emerald-100 flex items-center justify-center text-[#008751] flex-shrink-0">
+                    <div className="w-5 h-5 rounded-full bg-[#F4FBF7] border border-emerald-100 flex items-center justify-center text-[#04704f] flex-shrink-0">
                       <Check size={12} strokeWidth={3} />
                     </div>
                     {text}
@@ -77,7 +77,7 @@ export default function FaqServiceSection() {
                 <span className="text-white font-black text-2xl tracking-tight">10m</span>
                 <span className="text-white/70 text-[11px] font-semibold tracking-wide mt-1">Insured Customers</span>
               </div>
-              <div className="bg-[#008751] rounded-2xl p-5 text-center flex flex-col justify-center min-h-[110px] shadow-sm">
+              <div className="bg-[#04704f] rounded-2xl p-5 text-center flex flex-col justify-center min-h-[110px] shadow-sm">
                 <span className="text-white font-black text-2xl tracking-tight">98%</span>
                 <span className="text-white/90 text-[11px] font-semibold tracking-wide mt-1">Satisfied Customers</span>
               </div>
@@ -87,7 +87,7 @@ export default function FaqServiceSection() {
           {/* RIGHT CONTENT COLUMN: FAQ ACCORDION BOX (Takes 6 cols out of 12) */}
           <div className="lg:col-span-6 bg-[#F4FBF7]/70 border border-emerald-600/5 rounded-[32px] p-8 sm:p-10 lg:p-12">
             <div className="space-y-2 mb-8">
-              <span className="text-[#008751] font-bold text-xs uppercase tracking-wider">Asked Any Questions</span>
+              <span className="text-[#04704f] font-bold text-xs uppercase tracking-wider">Asked Any Questions</span>
               <h3 className="text-2xl sm:text-3xl font-extrabold text-[#001147] tracking-tight">Asked Any Questions</h3>
             </div>
 
@@ -100,10 +100,10 @@ export default function FaqServiceSection() {
                       onClick={() => toggleFaq(faq.id)}
                       className="w-full flex items-center justify-between text-left py-2 group cursor-pointer"
                     >
-                      <span className={`font-extrabold text-sm sm:text-base tracking-tight transition-colors ${isOpen ? 'text-[#008751]' : 'text-[#001147] group-hover:text-[#008751]'}`}>
+                      <span className={`font-extrabold text-sm sm:text-base tracking-tight transition-colors ${isOpen ? 'text-[#04704f]' : 'text-[#001147] group-hover:text-[#04704f]'}`}>
                         {faq.question}
                       </span>
-                      <span className="text-lg font-bold ml-4 text-slate-400 flex-shrink-0 select-none">
+                      <span className="text-lg font-bold ml-4 text-slate-600 flex-shrink-0 select-none">
                         {isOpen ? "−" : "+"}
                       </span>
                     </button>
@@ -117,7 +117,7 @@ export default function FaqServiceSection() {
                           transition={{ duration: 0.25, ease: "easeInOut" }}
                           className="overflow-hidden"
                         >
-                          <p className="text-gray-500 text-xs sm:text-sm leading-relaxed pt-2 pb-1">
+                          <p className="text-gray-600 text-xs sm:text-sm leading-relaxed pt-2 pb-1">
                             {faq.answer}
                           </p>
                         </motion.div>

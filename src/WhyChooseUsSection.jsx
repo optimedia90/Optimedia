@@ -11,7 +11,7 @@ import FeatureImgBackground from "./Project3.webp";
 export default function WhyChooseUsSection() {
   
   const renderIcon = (id) => {
-    const props = { size: 22, className: "text-[#059669]" }; // Match icon with dark navy
+    const props = { size: 22, className: "text-[#04704f]" }; // Match icon with dark navy
     if (id === 1) return <Code2 {...props} />;
     if (id === 2) return <PenTool {...props} />;
     return <UserCheck {...props} />;
@@ -46,7 +46,7 @@ export default function WhyChooseUsSection() {
             className="lg:col-span-6 flex flex-col items-start space-y-6 order-2 lg:order-1"
           >
             {/* Emerald Green Badge (#008751) */}
-            <span className="text-[#008751] font-extrabold text-sm uppercase tracking-[0.2em] flex items-center gap-1.5">
+            <span className="text-[#04704f] font-extrabold text-sm uppercase tracking-[0.2em] flex items-center gap-1.5">
               <span>✱</span> Why Choose Us
             </span>
 
@@ -55,7 +55,7 @@ export default function WhyChooseUsSection() {
               Right Reason Choose <br />Our Digital Expertise
             </h2>
 
-            <p className="text-gray-500 text-sm sm:text-base leading-relaxed max-w-xl font-normal">
+            <p className="text-gray-600 text-sm sm:text-base leading-relaxed max-w-xl font-normal">
               We combine advanced consumer insights, data analytics, and high-impact creatives to build customer acquisition channels. Our focus is simple: less guesswork, more conversions, and transparent scaling for your brand.
             </p>
 
@@ -69,10 +69,10 @@ export default function WhyChooseUsSection() {
                   
                   <div className="space-y-1">
                     {/* Hover text changes to Deep Navy instead of Orange */}
-                    <h3 className="text-lg font-bold text-[#001147] tracking-tight transition-colors duration-300 group-hover:text-[#008751]">
+                    <h3 className="text-lg font-bold text-[#001147] tracking-tight transition-colors duration-300 group-hover:text-[#04704f]">
                       {feature.title}
                     </h3>
-                    <p className="text-gray-400 text-sm leading-relaxed max-w-md font-medium">
+                    <p className="text-gray-600 text-sm leading-relaxed max-w-md font-medium">
                       {feature.description}
                     </p>
                   </div>
@@ -102,7 +102,7 @@ export default function WhyChooseUsSection() {
               {[...Array(25)].map((_, i) => <div key={i} className="w-1.5 h-1.5 rounded-full bg-slate-400" />)}
             </div>
 
-            <div className="text-[#008751] absolute left-[5%] top-1/2 -translate-y-1/2 opacity-80 hidden sm:block pointer-events-none z-20">
+            <div className="text-[#04704f] absolute left-[5%] top-1/2 -translate-y-1/2 opacity-80 hidden sm:block pointer-events-none z-20">
               <svg width="60" height="90" viewBox="0 0 60 90" fill="none" className="animate-[pulse_3s_infinite]">
                 <path d="M10 80 C 40 70, 15 20, 50 10" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" fill="none" />
                 <path d="M43 18 L 50 10 L 41 6" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" fill="none" />

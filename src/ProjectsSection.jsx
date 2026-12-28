@@ -33,7 +33,7 @@ export default function ProjectsSection() {
 
           <div>
 
-            <span className="text-orange-500 font-bold uppercase tracking-[3px]">
+            <span className="text-orange-300 font-bold uppercase tracking-[3px]">
               Our Projects
             </span>
 

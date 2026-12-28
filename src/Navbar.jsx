@@ -50,7 +50,7 @@ export default function Navbar() {
   />
   <span className="flex flex-col leading-tight">
     <span className="text-[#001147] text-base sm:text-lg font-black tracking-tight uppercase">Optimedia</span>
-    <span className="text-[#008751] text-[10px] sm:text-xs font-bold tracking-[0.25em] uppercase">Solutions</span>
+    <span className="text-[#04704f] text-[10px] sm:text-xs font-bold tracking-[0.25em] uppercase">Solutions</span>
   </span>
 </Link>
 
@@ -61,7 +61,7 @@ export default function Navbar() {
   className={({ isActive }) =>
     `transition ${
       isActive
-        ? "text-[#008751] font-semibold"
+        ? "text-[#04704f] font-semibold"
         : "hover:text-[#050865]"
     }`
   }
@@ -73,7 +73,7 @@ export default function Navbar() {
   to="/about"
   className={({ isActive }) =>
     isActive
-      ? "text-[#008751] font-semibold"
+      ? "text-[#04704f] font-semibold"
       : "hover:text-[#050865]"
   }
 >
@@ -111,7 +111,7 @@ export default function Navbar() {
   onClick={() => {
     setServicesOpen(false);
   }}
-  className="block rounded-xl px-4 py-3 text-slate-700 hover:bg-[#f0fdf4] hover:text-[#008751]"
+  className="block rounded-xl px-4 py-3 text-slate-700 hover:bg-[#f0fdf4] hover:text-[#04704f]"
 >
   {service.title}
 </NavLink>
@@ -126,7 +126,7 @@ export default function Navbar() {
   to="/blog"
   className={({ isActive }) =>
     isActive
-      ? "text-[#008751] font-semibold"
+      ? "text-[#04704f] font-semibold"
       : "hover:text-[#050865] transition"
   }
 >
@@ -137,7 +137,7 @@ export default function Navbar() {
   to="/contact"
   className={({ isActive }) =>
     isActive
-      ? "text-[#008751] font-semibold"
+      ? "text-[#04704f] font-semibold"
       : "hover:text-[#050865]"
   }
 >
@@ -232,7 +232,7 @@ export default function Navbar() {
       <NavLink
         to="/"
         onClick={() => setIsOpen(false)}
-        className={({ isActive }) => `group flex items-center rounded-xl px-4 py-3.5 text-[15px] transition-all duration-200 ${isActive ? "bg-white text-[#050865] font-semibold shadow-sm ring-1 ring-[#050865]/5" : "text-slate-700 hover:bg-white/80 hover:text-[#008751]"}`}
+        className={({ isActive }) => `group flex items-center rounded-xl px-4 py-3.5 text-[15px] transition-all duration-200 ${isActive ? "bg-white text-[#050865] font-semibold shadow-sm ring-1 ring-[#050865]/5" : "text-slate-700 hover:bg-white/80 hover:text-[#04704f]"}`}
       >
         Home
       </NavLink>
@@ -240,7 +240,7 @@ export default function Navbar() {
       <NavLink
         to="/about"
         onClick={() => setIsOpen(false)}
-        className={({ isActive }) => `group flex items-center rounded-xl px-4 py-3.5 text-[15px] transition-all duration-200 ${isActive ? "bg-white text-[#050865] font-semibold shadow-sm ring-1 ring-[#050865]/5" : "text-slate-700 hover:bg-white/80 hover:text-[#008751]"}`}
+        className={({ isActive }) => `group flex items-center rounded-xl px-4 py-3.5 text-[15px] transition-all duration-200 ${isActive ? "bg-white text-[#050865] font-semibold shadow-sm ring-1 ring-[#050865]/5" : "text-slate-700 hover:bg-white/80 hover:text-[#04704f]"}`}
       >
         About Us
       </NavLink>
@@ -279,7 +279,7 @@ export default function Navbar() {
             setMobileServicesOpen(false);
             setServicesOpen(false);
           }}
-          className={({ isActive }) => `block rounded-lg px-4 py-3 text-sm transition-all duration-200 ${isActive ? "bg-emerald-50 font-semibold text-[#008751]" : "text-slate-600 hover:bg-white hover:text-[#008751]"}`}
+          className={({ isActive }) => `block rounded-lg px-4 py-3 text-sm transition-all duration-200 ${isActive ? "bg-emerald-50 font-semibold text-[#04704f]" : "text-slate-600 hover:bg-white hover:text-[#04704f]"}`}
         >
           {service.title}
         </NavLink>
@@ -293,7 +293,7 @@ export default function Navbar() {
       <NavLink
         to="/blog"
         onClick={() => setIsOpen(false)}
-        className={({ isActive }) => `block rounded-xl px-4 py-3.5 text-[15px] transition-all duration-200 ${isActive ? "bg-white text-[#050865] font-semibold shadow-sm ring-1 ring-[#050865]/5" : "text-slate-700 hover:bg-white/80 hover:text-[#008751]"}`}
+        className={({ isActive }) => `block rounded-xl px-4 py-3.5 text-[15px] transition-all duration-200 ${isActive ? "bg-white text-[#050865] font-semibold shadow-sm ring-1 ring-[#050865]/5" : "text-slate-700 hover:bg-white/80 hover:text-[#04704f]"}`}
       >
         Blog
       </NavLink>
@@ -301,7 +301,7 @@ export default function Navbar() {
       <NavLink
         to="/contact"
         onClick={() => setIsOpen(false)}
-        className={({ isActive }) => `block rounded-xl px-4 py-3.5 text-[15px] transition-all duration-200 ${isActive ? "bg-white text-[#050865] font-semibold shadow-sm ring-1 ring-[#050865]/5" : "text-slate-700 hover:bg-white/80 hover:text-[#008751]"}`}
+        className={({ isActive }) => `block rounded-xl px-4 py-3.5 text-[15px] transition-all duration-200 ${isActive ? "bg-white text-[#050865] font-semibold shadow-sm ring-1 ring-[#050865]/5" : "text-slate-700 hover:bg-white/80 hover:text-[#04704f]"}`}
       >
         Contact Us
       </NavLink>

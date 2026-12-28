@@ -69,20 +69,20 @@ export default function CampaignSection() {
                 className="bg-white rounded-[30px] border border-slate-100 p-8 flex flex-col items-start space-y-4 shadow-[0_15px_40px_-15px_rgba(5,8,101,0.04)] transition-all duration-300 relative overflow-hidden group min-h-[240px] sm:min-h-[260px] justify-center"
               >
                 {/* Active vector tracking bullet icon */}
-                <div className="w-12 h-12 rounded-2xl bg-[#050865]/5 text-[#059669] flex items-center justify-center group-hover:bg-[#059669] group-hover:text-white transition-all duration-300">
+                <div className="w-12 h-12 rounded-2xl bg-[#050865]/5 text-[#04704f] flex items-center justify-center group-hover:bg-[#059669] group-hover:text-white transition-all duration-300">
                   <div className="w-5 h-5 rounded-full border-2 border-current flex items-center justify-center">
                     <div className="w-1.5 h-1.5 bg-current rounded-full" />
                   </div>
                 </div>
 
                 <div className="space-y-1.5">
-                  <h4 className="text-gray-500 font-bold text-sm tracking-wide transition-colors group-hover:text-gray-700">
+                  <p className="text-gray-600 font-bold text-sm tracking-wide transition-colors group-hover:text-gray-700">
                     {stat.title}
-                  </h4>
+                  </p>
                   <div className="text-4xl sm:text-5xl font-extrabold text-[#050865] tracking-tight">
                     {stat.value}
                   </div>
-                  <p className="text-slate-400 font-medium text-xs sm:text-sm">
+                  <p className="text-slate-600 font-medium text-xs sm:text-sm">
                     {stat.description}
                   </p>
                 </div>
@@ -99,7 +99,7 @@ export default function CampaignSection() {
             className="lg:col-span-6 flex flex-col items-start space-y-6 order-1 lg:order-2"
           >
             {/* Top Green Accent Label Badge */}
-            <span className="text-[#059669] font-extrabold text-xs uppercase tracking-[0.25em] px-4 py-1.5 bg-[#050865]/5 rounded-full flex items-center gap-2">
+            <span className="text-[#04704f] font-extrabold text-xs uppercase tracking-[0.25em] px-4 py-1.5 bg-[#050865]/5 rounded-full flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#059669] animate-pulse" />
               Digital Campaigns
             </span>
@@ -110,7 +110,7 @@ export default function CampaignSection() {
             </h2>
 
             {/* Paragraph Text Content line copy details */}
-            <p className="text-gray-500 text-sm sm:text-base leading-relaxed max-w-xl font-normal">
+            <p className="text-gray-600 text-sm sm:text-base leading-relaxed max-w-xl font-normal">
               We don't believe in vanity metrics or empty promises. Our team builds automated, hyper-targeted marketing funnels that capture attention, recover lost revenue, and maximize conversions—turning cold clicks into predictable business growth.
             </p>
 
@@ -121,7 +121,7 @@ export default function CampaignSection() {
                   key={index} 
                   className="flex items-center gap-3 text-[#050865] font-bold text-sm tracking-wide group/item"
                 >
-                  <div className="w-5 h-5 rounded-full bg-[#050865]/10 text-[#059669] flex items-center justify-center flex-shrink-0 group-hover/item:bg-[#FF5C35]/10 group-hover/item:text-[#059669] transition-colors duration-300">
+                  <div className="w-5 h-5 rounded-full bg-[#050865]/10 text-[#04704f] flex items-center justify-center flex-shrink-0 group-hover/item:bg-[#FF5C35]/10 group-hover/item:text-[#04704f] transition-colors duration-300">
                     <Check size={11} strokeWidth={3} />
                   </div>
                   <span className="text-slate-700 transition-colors group-hover/item:text-[#050865]">

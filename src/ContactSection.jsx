@@ -87,9 +87,9 @@ export default function ContactSection() {
             href={profile}
             target="_blank"
             rel="noopener noreferrer"
-            className="mb-3 inline-flex max-w-full items-center justify-center gap-2 text-center text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#008751] transition-opacity hover:opacity-80 sm:text-xs sm:tracking-[0.2em]"
+            className="mb-3 inline-flex max-w-full items-center justify-center gap-2 text-center text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#04704f] transition-opacity hover:opacity-80 sm:text-xs sm:tracking-[0.2em]"
           >
-            <div className="w-4 h-4 rounded-full bg-[#E6F3FA] flex items-center justify-center text-[#008751]">
+            <div className="w-4 h-4 rounded-full bg-[#E6F3FA] flex items-center justify-center text-[#04704f]">
               <InstagramIcon size={10} />
             </div>
             Follow Us On Instagram
@@ -99,7 +99,7 @@ export default function ContactSection() {
             href={profile}
             target="_blank"
             rel="noopener noreferrer"
-            className="block w-full max-w-full break-words px-1 text-center text-[clamp(1.35rem,5.7vw,3rem)] font-black leading-[1.12] tracking-[-0.035em] text-[#001147] transition-colors hover:text-[#008751] sm:px-0"
+            className="block w-full max-w-full break-words px-1 text-center text-[clamp(1.35rem,5.7vw,3rem)] font-black leading-[1.12] tracking-[-0.035em] text-[#001147] transition-colors hover:text-[#04704f] sm:px-0"
           >
             @{handle}
           </a>
