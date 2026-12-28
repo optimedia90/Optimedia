@@ -149,27 +149,38 @@ export function createApp(database,mailer,env) {
     res.clearCookie(sessionName,cookieOptions).json({ok:true})
   })
   api.use('/admin',(req,res,next)=>{ if (!req.user?.admin) fail(403); next() })
+  async function auditChange(req,statement,values,action,target) {
+    const db=await req.db.getConnection()
+    try {
+      await db.beginTransaction()
+      await query(db,statement,values)
+      await query(db,'INSERT INTO om_admin_activity (actor,action,target) VALUES (?,?,?)',[req.user.email,action,target])
+      await db.commit()
+    } catch(err) { await db.rollback(); throw err } finally { db.release() }
+  }
   api.get('/admin/:section',async(req,res)=>{
     const section=req.params.section
     const page=Number(req.query.page||1)
     if (!Number.isInteger(page)||page<1||page>100000) fail(400)
     const lists={
+      activity:'SELECT id,actor,action,target,created_at FROM om_admin_activity',
       subscribers:'SELECT email,active,created_at FROM om_subscribers',
       customers:'SELECT email,last_login,created_at FROM om_customers',
       enquiries:'SELECT id,name,email,phone,service,message,handled,created_at FROM om_requests'
     }
     if (!Object.hasOwn(lists,section)) fail(404)
-    const rows=(await req.db.query({sql:lists[section]+' ORDER BY created_at DESC,'+(section==='enquiries'?'id':'email')+' LIMIT 21 OFFSET '+((page-1)*20),dateStrings:true}))[0]
+    const rows=(await req.db.query({sql:lists[section]+' ORDER BY created_at DESC,'+(['enquiries','activity'].includes(section)?'id':'email')+' LIMIT 21 OFFSET '+((page-1)*20),dateStrings:true}))[0]
     res.json({rows:rows.slice(0,20),more:rows.length>20})
   })
   api.post('/admin/handled',async(req,res)=>{
     const {id,handled}=req.body
     if (!Number.isSafeInteger(id)||typeof handled!=='boolean') fail(400)
-    await query(req.db,'UPDATE om_requests SET handled=? WHERE id=?',[handled,id])
+    await auditChange(req,'UPDATE om_requests SET handled=? WHERE id=?',[handled,id],handled?'enquiry_handled':'enquiry_reopened',String(id))
     res.json({ok:true})
   })
   api.post('/admin/unsubscribe',async(req,res)=>{
-    await query(req.db,'UPDATE om_subscribers SET active=0 WHERE email=?',[address(req.body.email)])
+    const email=address(req.body.email)
+    await auditChange(req,'UPDATE om_subscribers SET active=0 WHERE email=?',[email],'subscriber_unsubscribed',email)
     res.json({ok:true})
   })
   api.use((req,res)=>res.status(404).json({ok:false}))
