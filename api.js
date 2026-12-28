@@ -1,6 +1,6 @@
 import compression from 'compression'
 import { instagramFeed } from './instagramFeed.js'
-import { readFile } from 'node:fs/promises'
+import { seoRoutes } from './seoRoutes.js'
 import {publicRoutes,adminRoutes} from './workspace.js'
 import express from 'express'
 import { randomBytes, randomInt, createHash, createHmac } from 'node:crypto'
@@ -49,7 +49,7 @@ export function createApp(database,mailer,env) {
   const api=express.Router()
   app.use('/api',api)
   api.use((req,res,next)=>{
-    res.set('Cache-Control','private, no-store')
+    res.set('X-Robots-Tag','noindex').set('Cache-Control','private, no-store')
     if (req.get('X-Optimedia')!=='1' || req.get('Sec-Fetch-Site')==='cross-site') fail(403)
     if (req.method==='POST' && !req.is('application/json')) fail(415)
     next()
@@ -172,23 +172,12 @@ export function createApp(database,mailer,env) {
     if (status===503) console.warn('API unavailable:',err.code || 'Check configuration')
     res.status(status).json({ok:false})
   })
-  // Include the editable home metadata before the React application loads.
-  app.get('/',async(req,res,next)=>{
-    try {
-      const db=await database()
-      const [item]=await query(db,"SELECT payload FROM om_workspace WHERE kind='seo' AND ref='home'",[])
-      if(!item)return next()
-      const {title,description}=JSON.parse(item.payload)
-      const html=await readFile(dist+'index.html','utf8')
-      const tags='<title>'+validator.escape(title)+'</title><meta name="description" content="'+validator.escape(description)+'">'
-      res.set('Cache-Control','no-cache').send(html.replace(/<title>.*?<\/title>/,()=>tags))
-    } catch { next() }
-  })
   // Vite fingerprints built assets. Keep HTML and API responses revalidatable.
   app.use('/assets', compression(), express.static(dist + 'assets', {
     immutable: true, maxAge: '1y', dotfiles: 'ignore', index: false
   }))
-  app.use(express.static(dist,{dotfiles:'ignore'}))
-  app.get('/{*path}',(req,res)=>res.sendFile('index.html',{root:dist}))
+  const files=express.static(dist,{dotfiles:'ignore',index:false,redirect:false})
+  app.use((req,res,next)=>/\.(?:png|webp|jpeg|jpg|svg|ico|woff2?|css|js|gif|mp4)$/i.test(req.path)?files(req,res,next):next())
+  seoRoutes(app,dist,database,env)
   return app
 }

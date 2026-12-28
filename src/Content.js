@@ -123,9 +123,9 @@ const defaults = {
   seo: [
     {
       id: 'home',
-      title: 'Optimedia Solutions',
+      title: 'Digital Marketing Agency in Churu | OptiMedia Solutions',
       description:
-        'Digital marketing, branding and website development in Churu, Rajasthan.',
+        'Grow your business with SEO, social media marketing, paid ads, branding and website development from OptiMedia Solutions in Churu, Rajasthan.',
     },
   ],
   team: teamMembers.map((x) => ({ ...x, expertise: x.skills.join(', ') })),
