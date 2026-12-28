@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -36,9 +37,13 @@ export default function ProjectCard({ project }) {
             {project.title}
           </h3>
 
-          <button className="mt-6 flex h-12 w-12 items-center justify-center rounded-full bg-[#050865] text-white transition duration-300 hover:bg-[#059669]">
+          <Link
+            to={`/contact?service=${encodeURIComponent(project.category)}#contact-form`}
+            aria-label={`Enquire about a project like ${project.title}`}
+            title="Discuss a similar project"
+            className="mt-6 flex h-12 w-12 items-center justify-center rounded-full bg-[#050865] text-white transition duration-300 hover:bg-[#059669]">
             <ArrowUpRight size={22} />
-          </button>
+          </Link>
 
         </div>
 

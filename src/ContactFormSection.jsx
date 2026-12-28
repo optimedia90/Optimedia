@@ -1,3 +1,4 @@
+import { address, directions } from "./office";
 import { api } from "./api";
 import { Mail, Phone, MapPin, Clock, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
@@ -7,7 +8,7 @@ export default function ContactFormSection() {
   const [busy,setBusy]=useState(false);
   const [notice,setNotice]=useState("");
   const [searchParams] = useSearchParams();
-  const selectedService = searchParams.get("service");
+  const selectedService = (searchParams.get("service") || "").trim().slice(0, 180);
 
   const sendEmail = async (e) => {
     e.preventDefault();
@@ -150,37 +151,37 @@ export default function ContactFormSection() {
 
             <div className="space-y-8">
               <div className="flex gap-5">
-                <div className="w-14 h-14 rounded-full bg-[#008751]/10 flex items-center justify-center">
+                <div className="w-14 h-14 shrink-0 rounded-full bg-[#008751]/10 flex items-center justify-center">
                   <Phone className="text-[#008751]" />
                 </div>
                 <div>
                   <p className="text-sm text-gray-500">Phone</p>
-                  <h4 className="font-bold text-[#050865]">+91 90240 40691</h4>
+                  <h4 className="font-bold text-[#050865]"><a className="hover:underline" href="tel:+919024040691">+91 90240 40691</a></h4>
                 </div>
               </div>
 
               <div className="flex gap-5">
-                <div className="w-14 h-14 rounded-full bg-[#008751]/10 flex items-center justify-center">
+                <div className="w-14 h-14 shrink-0 rounded-full bg-[#008751]/10 flex items-center justify-center">
                   <Mail className="text-[#008751]" />
                 </div>
                 <div>
                   <p className="text-sm text-gray-500">Email</p>
-                  <h4 className="font-bold text-[#050865]">optimediasolutions90@gmail.com</h4>
+                  <h4 className="font-bold text-[#050865]"><a className="hover:underline" href="mailto:optimediasolutions90@gmail.com">optimediasolutions90@gmail.com</a></h4>
                 </div>
               </div>
 
               <div className="flex gap-5">
-                <div className="w-14 h-14 rounded-full bg-[#008751]/10 flex items-center justify-center">
+                <div className="w-14 h-14 shrink-0 rounded-full bg-[#008751]/10 flex items-center justify-center">
                   <MapPin className="text-[#008751]" />
                 </div>
                 <div>
                   <p className="text-sm text-gray-500">Office</p>
-                  <h4 className="font-bold text-[#050865]">Churu, Rajasthan</h4>
+                  <h4 className="font-bold text-[#050865]"><a className="hover:underline" href={directions} target="_blank" rel="noopener noreferrer">{address}</a></h4>
                 </div>
               </div>
 
               <div className="flex gap-5">
-                <div className="w-14 h-14 rounded-full bg-[#008751]/10 flex items-center justify-center">
+                <div className="w-14 h-14 shrink-0 rounded-full bg-[#008751]/10 flex items-center justify-center">
                   <Clock className="text-[#008751]" />
                 </div>
                 <div>
@@ -203,7 +204,7 @@ export default function ContactFormSection() {
               <div className="grid md:grid-cols-2 gap-6">
                 <input
                   type="text"
-                  placeholder="Your Name"
+                  aria-label="Your Name" placeholder="Your Name"
                   name="user_name" maxLength={100}
                   required
                   className="w-full rounded-xl border border-gray-200 px-5 py-4 outline-none focus:border-[#008751]"
@@ -211,7 +212,7 @@ export default function ContactFormSection() {
 
                 <input
                   type="email"
-                  placeholder="Email Address"
+                  aria-label="Email Address" placeholder="Email Address"
                   name="user_email" maxLength={254}
                   required
                   className="w-full rounded-xl border border-gray-200 px-5 py-4 outline-none focus:border-[#008751]"
@@ -221,7 +222,7 @@ export default function ContactFormSection() {
               <div className="grid md:grid-cols-2 gap-6">
                 <input
                   type="tel"
-                  placeholder="Phone Number"
+                  aria-label="Phone Number" placeholder="Phone Number"
                   name="user_phone" maxLength={40}
                   className="w-full rounded-xl border border-gray-200 px-5 py-4 outline-none focus:border-[#008751]"
                 />
@@ -230,20 +231,16 @@ export default function ContactFormSection() {
                   type="text"
                   name="service" maxLength={180}
                   defaultValue={selectedService || ""}
-                  placeholder="Interested Service"
-                  readOnly={!!selectedService}
-                  className={`w-full rounded-xl border border-gray-200 px-5 py-4 outline-none ${
-                    selectedService
-                      ? "bg-gray-100 cursor-not-allowed"
-                      : "focus:border-[#008751]"
-                  }`}
+                  aria-label="Interested Service" placeholder="Interested Service"
+                  key={selectedService}
+                  className="w-full rounded-xl border border-gray-200 px-5 py-4 outline-none focus:border-[#008751]"
                 />
               </div>
 
               <textarea
                 rows="6"
                 name="message" maxLength={4000}
-                placeholder="Tell us about your project..."
+                aria-label="Tell us about your project..." placeholder="Tell us about your project..."
                 className="w-full rounded-xl border border-gray-200 px-5 py-4 outline-none resize-none focus:border-[#008751]"
               />
 

@@ -4,7 +4,7 @@ import {Content,compose} from "./Content";
 import {api} from "./api";
 import {useLocation} from "react-router-dom";
 const Admin=lazy(()=>import("./Admin"));
-import { Routes, Route } from "react-router-dom";
+import { Navigate, Routes, Route } from "react-router-dom";
 
 import Home from "./Home";
 import About from "./About";
@@ -20,7 +20,7 @@ import PrivacyPolicy from "./PrivacyPolicy";
 import TermsOfService from "./TermsOfService";
 
 function App() {
-  const {pathname}=useLocation();
+  const {pathname,search,hash}=useLocation();
   const [site,set]=useState(()=>compose([]))
   useEffect(()=>{
     let current=true
@@ -47,6 +47,7 @@ function App() {
 
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
+        <Route path="/contect" element={<Navigate replace to={{pathname:"/contact",search,hash}} />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<BlogDetailPage />} />

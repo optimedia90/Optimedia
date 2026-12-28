@@ -1,3 +1,4 @@
+import { address, directions, mapEmbed } from "./office";
 import { motion } from "framer-motion";
 
 import Navbar from "./Navbar";
@@ -79,17 +80,20 @@ export default function Contact() {
       </h2>
 
       <p className="mt-5 text-gray-600 max-w-2xl mx-auto">
-        You're always welcome to visit our office. We'd love to meet you
-        and discuss your next digital project.
+        {address}
       </p>
+      <a href={directions} target="_blank" rel="noopener noreferrer"
+         className="mt-5 inline-flex rounded-full bg-[#050865] px-6 py-3 font-semibold text-white hover:bg-[#008751]">
+        Get directions
+      </a>
     </div>
 
     <div className="relative w-full overflow-hidden rounded-2xl md:rounded-[30px] shadow-xl border border-gray-100">
 
   <iframe
     title="OptiMedia Solutions Office"
-    src="https://www.google.com/maps?q=OptiMedia+Solutions,+Ratangarh,+Rajasthan&output=embed"
-    loading="eager"
+    src={mapEmbed}
+    loading="lazy"
     allowFullScreen
     referrerPolicy="no-referrer-when-downgrade"
     className="block w-full h-[300px] sm:h-[400px] lg:h-[550px]"

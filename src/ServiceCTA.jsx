@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Phone, CheckCircle2 } from "lucide-react";
 import { Link } from "react-router-dom";
 
-export default function ServiceCTA() {
+export default function ServiceCTA({ service }) {
   return (
     <section className="relative overflow-hidden py-24">
       {/* Background */}
@@ -96,7 +96,7 @@ export default function ServiceCTA() {
             <div className="mt-10 flex flex-col gap-5">
 
               <Link
-                to="/contact"
+                to={`/contact?service=${encodeURIComponent(service.title)}#contact-form`}
                 className="flex items-center justify-center gap-3 rounded-full bg-[#050865] px-3 sm:px-8 py-4 text-center text-sm sm:text-base font-semibold text-white transition hover:bg-[#008751]"
               >
                 Get Free Consultation

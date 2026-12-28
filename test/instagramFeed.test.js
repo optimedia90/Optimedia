@@ -21,11 +21,11 @@ test('Only return account images and video covers, cache concurrent requests', a
     return { ok:true, json:async () => ({data:[
       {username:handle, permalink, thumbnail_url:image, media_type:'VIDEO', media_url:'https://example.com/video.mp4'},
       {username:'other', permalink, media_url:image},
-      {username:handle, permalink:permalink.replace('reel','p'), media_url:image}
+      {username:handle, permalink:'https://www.instagram.com/p/DReGlrAksac/', media_url:image}
     ]}) }
   })
   const [a,b] = await Promise.all([feed(),feed()])
-  assert.deepEqual(a,[{permalink,image},{permalink:permalink.replace('reel','p'),image}])
+  assert.deepEqual(a,[{permalink,image},{permalink:'https://www.instagram.com/p/DReGlrAksac/',image}])
   assert.deepEqual(b,await feed())
   assert.equal(calls,1)
 })

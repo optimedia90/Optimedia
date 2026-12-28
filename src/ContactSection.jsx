@@ -106,12 +106,12 @@ export default function ContactSection() {
                   <a key={id} href={url} target="_blank" rel="noopener noreferrer"
                     tabIndex={copy ? -1 : 0}
                     className="relative block h-[260px] w-[72vw] max-w-[260px] flex-shrink-0 cursor-pointer overflow-hidden rounded-[26px] border border-slate-100 bg-white shadow-sm group sm:h-[320px] sm:w-[240px] sm:max-w-none sm:rounded-[32px]">
-                    {image ? <img src={image} alt={title || 'OptiMedia Instagram ' + (url.includes('/reel/') ? 'reel' : 'post')}
+                    {image ? <img loading="lazy" decoding="async" src={image} alt={title || 'OptiMedia Instagram ' + (url.includes('/reel/') ? 'reel' : 'post')}
                       referrerPolicy="no-referrer"
                       onError={event => {
                         const img = event.currentTarget
                         if (covers[id] && img.src !== covers[id]) img.src = covers[id]
-                        else { img.hidden = true }
+                        else { img.closest("a").hidden = true }
                       }}
                       className="h-full w-full object-cover transition duration-500 group-hover:scale-105" /> : null }
                     <span className="absolute bottom-4 right-4 w-8 h-8 rounded-full bg-white flex items-center justify-center shadow-sm">

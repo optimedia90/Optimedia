@@ -114,7 +114,7 @@ export default function ServiceHero({ service }) {
             {/* Dual Call to Action Buttons */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
               <Link
-                to="/contact"
+                to={`/contact?service=${encodeURIComponent(service.title)}#contact-form`}
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-[#050865] px-7 py-4 font-bold text-white hover:bg-[#008751] transition-all duration-300 shadow-lg shadow-[#050865]/10 group"
               >
                 Get Free Consultation
