@@ -127,13 +127,15 @@ const PricingSection = () => {
               <div className="mt-8 lg:mt-4 flex items-center justify-between border-t border-gray-100 pt-4 md:border-0 md:pt-0">
                 {/* Mobile Arrows (Visible only on screen < 768px for accessibility) */}
                 <div className="flex md:hidden items-center gap-2">
-                  <button 
+                  <button
+                    aria-label="Previous plan"
                     onClick={() => handleManualGo(activeIndex - 1, -1)}
                     className="p-2 rounded-full border border-gray-200 active:bg-gray-50 text-[#0b194f]"
                   >
                     <ChevronLeft className="w-5 h-5" />
                   </button>
-                  <button 
+                  <button
+                    aria-label="Next plan"
                     onClick={() => handleManualGo(activeIndex + 1, 1)}
                     className="p-2 rounded-full border border-gray-200 active:bg-gray-50 text-[#0b194f]"
                   >

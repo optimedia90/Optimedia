@@ -50,6 +50,7 @@ export default function ProjectsSection() {
           <div className="flex items-center gap-4">
 
             <button
+              aria-label="Previous project"
               onClick={() => swiperRef.current?.slidePrev()}
               className="flex h-14 w-14 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition duration-300 hover:bg-white hover:text-[#050865]"
             >
@@ -57,6 +58,7 @@ export default function ProjectsSection() {
             </button>
 
             <button
+              aria-label="Next project"
               onClick={() => swiperRef.current?.slideNext()}
               className="flex h-14 w-14 items-center justify-center rounded-full bg-white/10 text-white transition duration-300 hover:bg-white hover:text-[#050865]"
             >

@@ -174,7 +174,7 @@ export default function SmartIdeasSection() {
                 </ul>
               </div>
 
-              <Link to="/services">
+              <Link to="/services" aria-label={`Explore services for ${card.title}`}>
                 <div className="pt-2 flex justify-start">
                   <div className="group flex h-14 w-14 items-center justify-center rounded-full bg-[#050865] text-white shadow-md transition-all duration-300 ease-out hover:shadow-lg hover:shadow-[#FF5C35]/20">
                     <ArrowRight

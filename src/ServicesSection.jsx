@@ -27,16 +27,16 @@ export default function ServicesSection() {
           <button
             onClick={() => swiperRef.current?.slidePrev()}
             className="absolute left-0 top-1/2 -translate-x-5 md:-translate-x-7 -translate-y-1/2 z-30 w-11 h-11 md:w-16 md:h-16 rounded-full bg-[#292c7d] text-white flex items-center justify-center hover:bg-[#059669] active:scale-95 duration-300 shadow-xl cursor-pointer"
-            aria-label="Previous slide"
+            aria-label="Previous service"
           >
             <ArrowLeft className="w-5 h-5 md:w-6 md:h-6" />
           </button>
 
           {/* Right Arrow (Desktop + Mobile Responsive Interface unified) */}
           <button
-            onClick={() => swiperRef.current?.slidePrev()}
+            onClick={() => swiperRef.current?.slideNext()}
             className="absolute right-0 top-1/2 translate-x-5 md:translate-x-7 -translate-y-1/2 z-30 w-11 h-11 md:w-16 md:h-16 rounded-full bg-[#292c7d] text-white flex items-center justify-center hover:bg-[#059669] active:scale-95 duration-300 shadow-xl cursor-pointer"
-            aria-label="Next slide"
+            aria-label="Next service"
           >
             <ArrowRight className="w-5 h-5 md:w-6 md:h-6" />
           </button>
