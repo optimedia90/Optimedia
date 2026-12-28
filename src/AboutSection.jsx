@@ -84,7 +84,7 @@ export default function AboutSection() {
           >
             <div className="absolute w-[520px] h-[520px] bg-[#FCEAE4] rounded-full -z-10" />
 
-            <img
+            <img loading="lazy" decoding="async"
               src={AboutImg}
               alt="About"
               className="w-full max-w-[600px]"

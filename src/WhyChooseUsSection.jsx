@@ -113,14 +113,14 @@ export default function WhyChooseUsSection() {
               initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }}
               className="absolute right-0 top-0 w-[55%] sm:w-[52%] aspect-[4/5] rounded-[30px] overflow-hidden shadow-[0_15px_45px_rgba(0,11,71,0.05)] border border-white/80 z-10"
             >
-              <img src={FeatureImgBackground} alt="Workspace" className="w-full h-full object-cover" />
+              <img loading="lazy" decoding="async" src={FeatureImgBackground} alt="Workspace" className="w-full h-full object-cover" />
             </motion.div>
 
             <motion.div 
               initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }}
               className="absolute left-6 sm:left-12 bottom-0 w-[58%] sm:w-[54%] aspect-[4/5] rounded-[30px] overflow-hidden shadow-[0_20px_50px_rgba(0,11,71,0.06)] border-4 border-white z-20"
             >
-              <img src={FeatureImgForeground} alt="Expert" className="w-full h-full object-cover" />
+              <img loading="lazy" decoding="async" src={FeatureImgForeground} alt="Expert" className="w-full h-full object-cover" />
             </motion.div>
           </div>
 

@@ -193,7 +193,7 @@ export default function TeamSection() {
                       <div className="relative mb-5">
                         <div className="absolute inset-x-6 bottom-0 h-16 sm:h-20 bg-[#EAF7EF] rounded-t-full -z-0" />
                         <div className="relative w-32 h-32 sm:w-40 sm:h-40 lg:w-44 lg:h-44 rounded-full overflow-hidden bg-white p-1.5 border border-emerald-100 shadow-sm">
-                          <img
+                          <img loading="lazy" decoding="async"
                             src={member.image}
                             alt={member.name}
                             className="w-full h-full object-cover rounded-full"

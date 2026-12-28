@@ -64,7 +64,7 @@ export default function BlogSection() {
               <Link to={`/blog/${post.slug}`} className="flex flex-col cursor-pointer">
                 {/* Image & Date Badge Wrapper */}
                 <div className="relative w-full h-[260px] sm:h-[280px] rounded-[28px] overflow-hidden shadow-[0_15px_40px_rgba(0,17,71,0.02)] mb-6">
-                  <img 
+                  <img loading="lazy" decoding="async" 
                     src={post.image} 
                     alt={post.title} 
                     className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"

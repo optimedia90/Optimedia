@@ -12,7 +12,7 @@ export default function ProjectCard({ project }) {
       {/* Image */}
 
       <div className="overflow-hidden rounded-[30px]">
-        <img
+        <img loading="lazy" decoding="async"
           src={project.image}
           alt={project.title}
           className="h-[520px] w-full object-cover transition duration-700 group-hover:scale-110"

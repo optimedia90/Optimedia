@@ -330,7 +330,7 @@ function IllustrationColumn({ image, alt }) {
         transition={{ duration: 4, ease: "easeInOut", repeat: Infinity }}
       >
         {image ? (
-          <img
+          <img loading="lazy" decoding="async"
             src={image}
             alt={alt}
             className="w-full h-auto object-contain max-h-[200px] sm:max-h-[260px] lg:max-h-[320px] pointer-events-none select-none"

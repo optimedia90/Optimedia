@@ -64,9 +64,9 @@ export default function HeroSection() {
               <div className="flex items-center gap-3">
                 {/* Avatar Stack */}
                 <div className="flex -space-x-3">
-                  <img className="inline-block h-10 w-10 rounded-full ring-2 ring-white object-cover" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="user" />
-                  <img className="inline-block h-10 w-10 rounded-full ring-2 ring-white object-cover" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="user" />
-                  <img className="inline-block h-10 w-10 rounded-full ring-2 ring-white object-cover" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="user" />
+                  <img className="inline-block h-10 w-10 rounded-full ring-2 ring-white object-cover" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=facearea&facepad=2&w=96&h=96&q=80" alt="user" />
+                  <img className="inline-block h-10 w-10 rounded-full ring-2 ring-white object-cover" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=facearea&facepad=2&w=96&h=96&q=80" alt="user" />
+                  <img className="inline-block h-10 w-10 rounded-full ring-2 ring-white object-cover" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=facearea&facepad=2&w=96&h=96&q=80" alt="user" />
                 </div>
                 {/* Text description */}
                 <div className="flex flex-col text-sm leading-tight">
@@ -91,7 +91,7 @@ export default function HeroSection() {
   {/* Hero Image */}
   <MouseParallax strength={30}>
   <img
-    src={banner.image}
+    fetchPriority="high" src={banner.image}
     alt=" Digital Marketing Illustration"
    className="relative z-10 w-full max-w-[760px] object-contain drop-shadow-2xl lg:scale-110 xl:scale-125"
   />

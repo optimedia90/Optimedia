@@ -50,7 +50,7 @@ export default function CampaignSection() {
               whileHover={{ y: -8 }}
               className="h-[240px] sm:h-[260px] bg-white rounded-[30px] shadow-[0_15px_40px_-15px_rgba(5,8,101,0.06)] border border-slate-100 overflow-hidden relative group p-4 flex items-center justify-center"
             >
-              <img 
+              <img loading="lazy" decoding="async" 
                 src={CampaignTeaserImg} 
                 alt="Digital Marketing Engagement" 
                 className="w-full h-full object-cover rounded-[22px] transition-transform duration-500 group-hover:scale-105"

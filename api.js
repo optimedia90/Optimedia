@@ -1,3 +1,4 @@
+import compression from 'compression'
 import { instagramFeed } from './instagramFeed.js'
 import { readFile } from 'node:fs/promises'
 import {publicRoutes,adminRoutes} from './workspace.js'
@@ -183,6 +184,10 @@ export function createApp(database,mailer,env) {
       res.set('Cache-Control','no-cache').send(html.replace(/<title>.*?<\/title>/,()=>tags))
     } catch { next() }
   })
+  // Vite fingerprints built assets. Keep HTML and API responses revalidatable.
+  app.use('/assets', compression(), express.static(dist + 'assets', {
+    immutable: true, maxAge: '1y', dotfiles: 'ignore', index: false
+  }))
   app.use(express.static(dist,{dotfiles:'ignore'}))
   app.get('/{*path}',(req,res)=>res.sendFile('index.html',{root:dist}))
   return app

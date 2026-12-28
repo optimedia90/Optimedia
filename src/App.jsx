@@ -7,17 +7,17 @@ const Admin=lazy(()=>import("./Admin"));
 import { Navigate, Routes, Route } from "react-router-dom";
 
 import Home from "./Home";
-import About from "./About";
-import Contact from "./Contect";
+const About = lazy(() => import("./About"));
+const Contact = lazy(() => import("./Contect"));
 import ScrollToTop from "./ScrollToTop";
 import FloatingActions from "./FloatingActions";
 import LoadingScreen from "./LoadingScreen";
-import Blog from "./Blog";
-import BlogDetailPage from "./BlogDetailPage";
-import Services from "./Services";
-import ServiceDetails from "./ServiceDetails";
-import PrivacyPolicy from "./PrivacyPolicy";
-import TermsOfService from "./TermsOfService";
+const Blog = lazy(() => import("./Blog"));
+const BlogDetailPage = lazy(() => import("./BlogDetailPage"));
+const Services = lazy(() => import("./Services"));
+const ServiceDetails = lazy(() => import("./ServiceDetails"));
+const PrivacyPolicy = lazy(() => import("./PrivacyPolicy"));
+const TermsOfService = lazy(() => import("./TermsOfService"));
 
 function App() {
   const {pathname,search,hash}=useLocation();
@@ -43,6 +43,7 @@ function App() {
       <LoadingScreen />
       <ScrollToTop />
 
+      <Suspense fallback={<div className="min-h-screen grid place-items-center" role="status">Loading…</div>}>
       <Routes>
 
         <Route path="/" element={<Home />} />
@@ -80,6 +81,7 @@ function App() {
           }
         />
       </Routes>
+      </Suspense>
 
       <FloatingActions />
     </Content.Provider>

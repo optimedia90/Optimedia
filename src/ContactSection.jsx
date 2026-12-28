@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import { api } from './api'
-import covers from './instagramCovers'
+
 import './instagramStrip.css'
 import { useSite } from './Content'
 import { handle, profile, instagramLink } from './instagram'
@@ -26,13 +26,30 @@ const InstagramIcon = ({ size = 18, className = "" }) => (
 
 export default function ContactSection() {
   const { instagram } = useSite()
+  const section = useRef(null)
   const [feed, setFeed] = useState([])
+  const [covers, setCovers] = useState({})
   useEffect(() => {
     let active = true
-    api('instagram').then(data => {
-      if (active && Array.isArray(data)) setFeed(data)
-    }).catch(() => {}) // The curated cards work offline from Meta.
-    return () => { active = false }
+    function loadFeed() {
+      api('instagram').then(data => {
+        if (active && Array.isArray(data)) setFeed(data)
+      }).catch(() => {})
+      import('./instagramCovers').then(module => {
+        if (active) setCovers(module.default)
+      }).catch(() => {})
+    }
+    if (!window.IntersectionObserver) {
+      loadFeed()
+      return () => { active = false }
+    }
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return
+      observer.disconnect()
+      loadFeed()
+    }, { rootMargin: '1400px' })
+    observer.observe(section.current)
+    return () => { active = false; observer.disconnect() }
   }, [])
   const cards = new Map()
   for (const item of [...feed, ...instagram]) {
@@ -52,7 +69,7 @@ export default function ContactSection() {
 )
   const repeats = entries.length ? Math.ceil(12 / entries.length) : 0
   return (
-    <section className="relative w-full max-w-full overflow-hidden bg-[#F4FBF7] py-14 sm:py-20">
+    <section ref={section} className="relative w-full max-w-full overflow-hidden bg-[#F4FBF7] py-14 sm:py-20">
       
       {/* Decorative Vector Lines and Grid dots from reference image */}
       <div className="absolute top-12 left-10 grid grid-cols-4 gap-1.5 opacity-20 select-none">
@@ -97,7 +114,7 @@ export default function ContactSection() {
 
       </div>
 
-      {entries.length > 0 && (
+      {entries.length === 0 ? <div aria-hidden="true" className="mt-10 h-[292px] sm:mt-14 sm:h-[352px]" /> : (
         <div className="ig-window relative mt-10 w-full select-none overflow-hidden py-4 sm:mt-14">
           <div className="ig-track flex w-max">
             {Array.from({ length: repeats * 2 }, (_, copy) => (

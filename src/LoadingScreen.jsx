@@ -16,7 +16,7 @@ export default function LoadingScreen() {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setVisible(false), 1500);
+    const timer = window.setTimeout(() => setVisible(false), 720);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -43,7 +43,7 @@ export default function LoadingScreen() {
             <span
               key={letter.char + index}
               className={`optimedia-loader__letter ${letter.className}`}
-              style={{ animationDelay: `${index * 0.09}s` }}
+              style={{ animationDelay: `${index * 0.04}s` }}
               aria-hidden="true"
             >
               {letter.char}
@@ -69,7 +69,7 @@ export default function LoadingScreen() {
         .optimedia-loader {
           position: fixed; inset: 0; z-index: 99999; display: flex; align-items: center; justify-content: center;
           overflow: hidden; background: radial-gradient(ellipse at 50% 48%, #ffffff 0%, #f5fff9 48%, #e5fbf1 100%);
-          animation: optimedia-loader-fade 1.5s ease forwards;
+          animation: optimedia-loader-fade 0.72s ease forwards;
           font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         }
         .optimedia-loader::before, .optimedia-loader::after {
@@ -89,7 +89,7 @@ export default function LoadingScreen() {
         }
         .optimedia-loader__mark > span { width: .28em; height: .28em; border-radius: 50%; background: #10b981; }
         .optimedia-loader__word { display: inline-flex; align-items: center; }
-        .optimedia-loader__letter { display: inline-block; animation: optimedia-letter-wave 1.15s ease-in-out infinite; }
+        .optimedia-loader__letter { display: inline-block; animation: optimedia-letter-wave 0.6s ease-in-out infinite; }
         .optimedia-loader__letter--navy { color: #101b68; }
         .optimedia-loader__letter--green { color: #10a981; }
         .optimedia-loader__reflection {

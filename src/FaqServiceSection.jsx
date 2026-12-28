@@ -52,7 +52,7 @@ export default function FaqServiceSection() {
             {/* Micro Layout Split: Inline Media & Bullet points row */}
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 pt-2">
               <div className="w-36 h-24 rounded-2xl overflow-hidden bg-slate-100 flex-shrink-0 shadow-sm">
-                <img 
+                <img loading="lazy" decoding="async" 
                   src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&q=80&w=300" 
                   alt="Service Illustration" 
                   className="w-full h-full object-cover"
