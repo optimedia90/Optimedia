@@ -28,7 +28,7 @@ test('MySQL integration with in-memory mail delivery',async t=>{
   await request('subscribe',{email:'invalid'},'',400)
   await request('subscribe',{email:'User@Example.org'})
   await request('subscribe',{email:'user@example.org'})
-  await request('contact',{user_name:'Customer',user_email:'user@example.org',message:'Interested in SEO'})
+  await Promise.all([1,2].map(()=>request('contact',{user_name:'Customer',user_email:'user@example.org',message:'Interested in SEO'})))
   await request('contact',{website_url:'spam.example',user_name:'Bot',user_email:'bot@example.org'})
   await request('admin/subscribers',undefined,'',403)
   async function login(email){
