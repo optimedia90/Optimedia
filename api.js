@@ -1,3 +1,4 @@
+import { validPhone } from './src/contactFields.js'
 import compression from 'compression'
 import { instagramFeed } from './instagramFeed.js'
 import { seoRoutes } from './seoRoutes.js'
@@ -114,6 +115,7 @@ export function createApp(database,mailer,env) {
     if (b.website_url != null && b.website_url !== '') return res.json({ok:true})
     const email=address(b.user_email)
     const name=field(b.user_name,100,true), phone=field(b.user_phone,40)
+    if (!validPhone(phone)) fail(400)
     const service=field(b.service,180), message=field(b.message,4000)
     await limit(req.db,'contact:'+req.ip,20,600)
     await limit(req.db,'contact-mail:'+email,3,3600)

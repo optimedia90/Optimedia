@@ -1,3 +1,4 @@
+import { validPhone } from "./contactFields";
 import { address, directions } from "./office";
 import { api } from "./api";
 import { Mail, Phone, MapPin, Clock, ArrowRight } from "lucide-react";
@@ -15,14 +16,25 @@ export default function ContactFormSection() {
 
     if (busy) return;
     const form=e.currentTarget;
+    const data = Object.fromEntries(new FormData(form));
+    if (!data.user_name.trim()) {
+      setNotice("Please enter your name.");
+      form.elements.namedItem("user_name").focus();
+      return;
+    }
+    if (!validPhone(data.user_phone)) {
+      setNotice("Enter a phone number with 7–15 digits, or leave it blank.");
+      form.elements.namedItem("user_phone").focus();
+      return;
+    }
     setBusy(true);
     setNotice("");
     try {
-      await api("contact",Object.fromEntries(new FormData(form)));
+      await api("contact",data);
       form.reset();
       setNotice("Thank you! We received your enquiry.");
     } catch (err) {
-      setNotice(err.status===429 ? "Please wait before trying again." : "Unable to save your enquiry. Please check your details or contact us by phone.");
+      setNotice(err.status===400 ? "Check your name, email and phone number." : err.status===429 ? "Please wait before trying again." : "Unable to save your enquiry. Please check your details or contact us by phone.");
     } finally {setBusy(false)}
   };
 
@@ -223,7 +235,7 @@ export default function ContactFormSection() {
               <div className="grid md:grid-cols-2 gap-6">
                 <input
                   type="tel"
-                  aria-label="Phone Number" placeholder="Phone Number"
+                  aria-label="Phone Number" placeholder="Phone Number (optional)"
                   name="user_phone" maxLength={40}
                   className="w-full rounded-xl border border-gray-200 px-5 py-4 outline-none focus:border-[#008751]"
                 />
@@ -241,7 +253,7 @@ export default function ContactFormSection() {
               <textarea
                 rows="6"
                 name="message" maxLength={4000}
-                aria-label="Tell us about your project..." placeholder="Tell us about your project..."
+                aria-label="Tell us about your project..." placeholder="Tell us about your project (optional)"
                 className="w-full rounded-xl border border-gray-200 px-5 py-4 outline-none resize-none focus:border-[#008751]"
               />
 
@@ -252,7 +264,7 @@ export default function ContactFormSection() {
                 {busy?"Sending…":"Send Message"}
                 <ArrowRight size={18} />
               </button>
-            <p role="status">{notice}</p></form>
+            <p role="status" className="text-sm text-[#001147]">{notice}</p></form>
           </motion.div>
         </div>
       </div>

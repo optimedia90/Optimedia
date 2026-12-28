@@ -17,7 +17,7 @@ export default function Footer() {
   const [pendingEmail,setPendingEmail]=useState("");
   const [newsletterSubmitting, setNewsletterSubmitting] = useState(false);
 
-  const handleNewsletterSubmit = async (event) => {
+  const handleNewsletterSubmit = async (event, resend = false) => {
     event.preventDefault();
     const email = newsletterEmail.trim().toLowerCase();
     if (!email) {
@@ -29,17 +29,26 @@ export default function Footer() {
     setNewsletterSubmitting(true);
     setNewsletterMessage("");
     try {
-      if (pendingEmail) {
+      if (pendingEmail && !resend) {
         await api("subscribe/verify",{email:pendingEmail,code:newsletterCode});
         setPendingEmail(""); setNewsletterCode(""); setNewsletterEmail("");
         setNewsletterMessage("Thank you for subscribing!");
       } else {
         await api("subscribe",{email});
+        setNewsletterCode("");
         setPendingEmail(email);
-        setNewsletterMessage("Enter the 8-digit confirmation code sent to your email.");
+        setNewsletterMessage("Enter the 8-digit code sent to your email within 10 minutes.");
       }
     } catch (error) {
-      setNewsletterMessage("Sorry, we couldn't save your subscription. Please try again.");
+      if (error.status === 429) {
+        setNewsletterMessage("Too many attempts. Wait before retrying. You can request one code per minute.");
+      } else if (error.status === 401) {
+        setNewsletterMessage("Invalid or expired code. Use the latest code in this browser or request a new one.");
+      } else if (error.status === 400) {
+        setNewsletterMessage(pendingEmail && !resend ? "Enter an 8-digit code." : "Check your email address.");
+      } else {
+        setNewsletterMessage("Newsletter service unavailable. Please try again later.");
+      }
     } finally {
       setNewsletterSubmitting(false);
     }
@@ -248,35 +257,42 @@ export default function Footer() {
 
             {/* Layout Aligned Newsletter Searchbar Field */}
             <form onSubmit={handleNewsletterSubmit} className="flex items-center w-full bg-white border border-slate-200/90 rounded-2xl p-1.5 shadow-[0_5px_15px_rgba(0,0,0,0.01)] focus-within:border-[#008751] transition-all duration-300">
-              <div className="flex items-center gap-2 pl-3 flex-1 text-slate-600">
+              <div className="flex items-center gap-2 pl-3 min-w-0 flex-1 text-slate-600">
                 <Mail size={16} />
                 <input
                   type="email"
                   name="newsletterEmail" maxLength={254}
                   autoComplete="email"
                   value={newsletterEmail}
-                  readOnly={!!pendingEmail}
+                  readOnly={!!pendingEmail || newsletterSubmitting}
                   onChange={(event) => {
                     setNewsletterEmail(event.target.value);
                     setNewsletterMessage("");
                   }}
                   placeholder="Your email address"
                   aria-label="Your email address"
-                  className="w-full bg-transparent text-xs text-[#001147] font-medium outline-none placeholder:text-gray-600"
+                  className="w-full min-w-0 bg-transparent text-xs text-[#001147] font-medium outline-none placeholder:text-gray-600"
                   required
                 />
               </div>
-              {pendingEmail && <input aria-label="Newsletter confirmation code" autoComplete="one-time-code" inputMode="numeric" pattern="[0-9]{8}" maxLength={8} required value={newsletterCode} onChange={e=>setNewsletterCode(e.target.value)} placeholder="8-digit code" className="w-24 min-w-0 text-xs border rounded p-2" />}
+              {pendingEmail && <input aria-label="Newsletter confirmation code" readOnly={newsletterSubmitting} autoComplete="one-time-code" inputMode="numeric" pattern="[0-9]{8}" maxLength={8} required value={newsletterCode} onChange={e=>setNewsletterCode(e.target.value)} placeholder="8-digit code" className="w-28 shrink-0 text-sm text-[#001147] border rounded p-2" />}
               <button
                 type="submit"
-                aria-label="Subscribe to newsletter"
+                aria-label={pendingEmail ? "Verify newsletter code" : "Subscribe to newsletter"}
                 disabled={newsletterSubmitting}
                 className="w-9 h-9 rounded-xl bg-[#04704f] text-white flex items-center justify-center hover:bg-[#001147] transition-colors duration-300 flex-shrink-0 cursor-pointer"
               >
                 {newsletterSubmitting ? <span className="text-xs font-semibold">...</span> : <ArrowRight size={16} strokeWidth={2.5} />}
               </button>
             </form>
-            {pendingEmail && <button type="button" disabled={newsletterSubmitting} className="text-xs underline" onClick={()=>{setPendingEmail("");setNewsletterCode("");setNewsletterMessage("");}}>Change email or request new code</button>}
+            {pendingEmail && (
+              <div className="mt-2 flex flex-wrap gap-x-4 text-xs text-[#001147]">
+                <button type="button" disabled={newsletterSubmitting} className="min-h-8 underline"
+                  onClick={(event) => handleNewsletterSubmit(event, true)}>Resend code</button>
+                <button type="button" disabled={newsletterSubmitting} className="min-h-8 underline"
+                  onClick={() => {setPendingEmail("");setNewsletterCode("");setNewsletterMessage("");}}>Change email</button>
+              </div>
+            )}
             {newsletterMessage && (
               <p role="status" aria-live="polite" className="text-xs text-[#04704f] mt-2">
                 {newsletterMessage}
