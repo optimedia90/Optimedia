@@ -125,6 +125,7 @@ export function createApp(database,mailer,env) {
     const key=cookie(req,challengeName)
     if (!key || !/^\d{8}$/.test(code)) fail(401)
     await limit(req.db,'verify:'+req.ip,60,600)
+    await limit(req.db,'verify-email:'+email,10,600)
     const db=await req.db.getConnection()
     const token=random()
     try {
@@ -137,11 +138,11 @@ export function createApp(database,mailer,env) {
       }
       await query(db,'INSERT INTO om_customers (email) VALUES (?) ON DUPLICATE KEY UPDATE last_login=NOW()',[email])
       await query(db,'DELETE FROM om_sessions WHERE digest=?',[digest(cookie(req,sessionName))])
-      await query(db,'INSERT INTO om_sessions VALUES (?,?,NOW()+INTERVAL 24 HOUR)',[digest(token),email])
+      await query(db,'INSERT INTO om_sessions VALUES (?,?,DATE_ADD(NOW(),INTERVAL ? SECOND))',[digest(token),email,email===admin?14400:86400])
       await db.commit()
     } catch(err) { await db.rollback(); throw err } finally { db.release() }
     res.clearCookie(challengeName,cookieOptions)
-    res.cookie(sessionName,token,{...cookieOptions,maxAge:86400000}).json({user:{email,admin:email===admin}})
+    res.cookie(sessionName,token,{...cookieOptions,maxAge:email===admin?14400000:86400000}).json({user:{email,admin:email===admin}})
   })
   api.post('/logout',async(req,res)=>{
     await query(req.db,'DELETE FROM om_sessions WHERE digest=?',[digest(cookie(req,sessionName))])
