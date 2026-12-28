@@ -44,6 +44,8 @@ test('MySQL integration with in-memory mail delivery',async t=>{
   const client=await login('user@example.org')
   await request('admin/enquiries',undefined,client,403)
   const owner=await login(admin)
+  const [adminSessions]=await db.execute('SELECT TIMESTAMPDIFF(SECOND,NOW(),expires) AS ttl FROM om_sessions WHERE email=?',[admin])
+  assert.ok(adminSessions.some(s=>s.ttl>14300 && s.ttl<=14400))
   assert.equal((await request('admin/subscribers',undefined,owner)).body.rows.length,1)
   assert.equal((await request('admin/customers',undefined,owner)).body.rows.length,2)
   const enquiries=(await request('admin/enquiries',undefined,owner)).body.rows
