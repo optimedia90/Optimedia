@@ -29,6 +29,7 @@ test('MySQL integration with in-memory mail delivery',async t=>{
   await request('subscribe',{email:'User@Example.org'})
   await request('subscribe',{email:'user@example.org'})
   await request('contact',{user_name:'Customer',user_email:'user@example.org',message:'Interested in SEO'})
+  await request('contact',{website_url:'spam.example',user_name:'Bot',user_email:'bot@example.org'})
   await request('admin/subscribers',undefined,'',403)
   async function login(email){
     const {cookie}=await request('send',{email})
@@ -45,7 +46,9 @@ test('MySQL integration with in-memory mail delivery',async t=>{
   const owner=await login(admin)
   assert.equal((await request('admin/subscribers',undefined,owner)).body.rows.length,1)
   assert.equal((await request('admin/customers',undefined,owner)).body.rows.length,2)
-  const row=(await request('admin/enquiries',undefined,owner)).body.rows[0]
+  const enquiries=(await request('admin/enquiries',undefined,owner)).body.rows
+  assert.equal(enquiries.length,1)
+  const row=enquiries[0]
   assert.equal(row.message,'Interested in SEO')
   await request('admin/handled',{id:row.id,handled:true},owner)
   await request('admin/unsubscribe',{email:'user@example.org'},owner)
