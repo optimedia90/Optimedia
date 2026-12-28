@@ -138,7 +138,7 @@ export default function CampaignSection() {
   onClick={() => window.scrollTo(0, 0)}
   className="group flex w-full items-center justify-center gap-3 rounded-full bg-[#050865] px-8 py-4 text-sm font-extrabold uppercase tracking-wider text-white shadow-lg shadow-blue-950/10 transition-all duration-300 ease-out hover:bg-[#059669] sm:w-auto"
 >
-  <span>Learn More</span>
+  <span>View Services</span>
 
   <ArrowRight
     size={16}

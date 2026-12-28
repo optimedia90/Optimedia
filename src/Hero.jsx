@@ -56,7 +56,7 @@ export default function HeroSection() {
   to="/about"
   className="group flex items-center gap-2 rounded-full bg-[#050865] px-8 py-4 text-xs font-bold uppercase tracking-wider text-white shadow-md shadow-blue-900/20 transition-all duration-200 hover:bg-[#059669]"
 >
-  <span>Learn More</span>
+  <span>About OptiMedia</span>
   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
 </Link>
 

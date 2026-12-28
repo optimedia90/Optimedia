@@ -86,7 +86,7 @@ export default function WhyChooseUsSection() {
     to="/about"
     className="group flex w-full items-center justify-center gap-3 rounded-full bg-[#001147] px-8 py-4 text-sm font-extrabold uppercase tracking-wider text-white shadow-lg shadow-blue-950/10 transition-all duration-300 ease-out hover:bg-[#008751] sm:w-auto"
   >
-    <span>Learn More</span>
+    <span>Why OptiMedia?</span>
 
     <ArrowRight
       size={16}
