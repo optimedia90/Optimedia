@@ -88,7 +88,7 @@ export default function Contact() {
       </a>
     </div>
 
-    <div className="relative w-full overflow-hidden rounded-2xl md:rounded-[30px] shadow-xl border border-gray-100">
+    <div className="relative w-full min-w-0 h-[300px] sm:h-[400px] lg:h-[550px] overflow-hidden rounded-2xl md:rounded-[30px] shadow-xl border border-gray-100">
 
   <iframe
     title="OptiMedia Solutions Office"
@@ -96,9 +96,12 @@ export default function Contact() {
     loading="lazy"
     allowFullScreen
     referrerPolicy="no-referrer-when-downgrade"
-    className="block w-full h-[300px] sm:h-[400px] lg:h-[550px]"
+    className="absolute inset-0 block w-full h-full"
     style={{
       width: "100%",
+      height: "100%",
+      position: "absolute",
+      inset: 0,
       border: 0,
       display: "block"
     }}
