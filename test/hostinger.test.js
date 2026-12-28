@@ -26,8 +26,13 @@ test('MySQL integration with in-memory mail delivery',async t=>{
   }
   assert.equal((await fetch(base+'/api/me')).status,403)
   await request('subscribe',{email:'invalid'},'',400)
-  await request('subscribe',{email:'User@Example.org'})
-  await request('subscribe',{email:'user@example.org'})
+  const subscription=await request('subscribe',{email:'User@Example.org'})
+  const newsletterCode=sent.at(-1).text.match(/\d{8}/)[0]
+  const [before]=await db.execute('SELECT email FROM om_subscribers WHERE email=?',['user@example.org'])
+  assert.equal(before.length,0)
+  await request('subscribe/verify',{email:'user@example.org',code:'00000000'},subscription.cookie,401)
+  await request('subscribe/verify',{email:'user@example.org',code:newsletterCode},subscription.cookie)
+  await request('subscribe/verify',{email:'user@example.org',code:newsletterCode},subscription.cookie,401)
   await Promise.all([1,2].map(()=>request('contact',{user_name:'Customer',user_email:'user@example.org',message:'Interested in SEO'})))
   await request('contact',{website_url:'spam.example',user_name:'Bot',user_email:'bot@example.org'})
   await request('admin/subscribers',undefined,'',403)
