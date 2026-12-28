@@ -26,9 +26,15 @@ test('MySQL integration with in-memory mail delivery',async t=>{
   }
   assert.equal((await fetch(base+'/api/me')).status,403)
   await request('subscribe',{email:'invalid'},'',400)
-  await request('subscribe',{email:'User@Example.org'})
-  await request('subscribe',{email:'user@example.org'})
-  await request('contact',{user_name:'Customer',user_email:'user@example.org',message:'Interested in SEO'})
+  const subscription=await request('subscribe',{email:'User@Example.org'})
+  const newsletterCode=sent.at(-1).text.match(/\d{8}/)[0]
+  const [before]=await db.execute('SELECT email FROM om_subscribers WHERE email=?',['user@example.org'])
+  assert.equal(before.length,0)
+  await request('subscribe/verify',{email:'user@example.org',code:'00000000'},subscription.cookie,401)
+  await request('subscribe/verify',{email:'user@example.org',code:newsletterCode},subscription.cookie)
+  await request('subscribe/verify',{email:'user@example.org',code:newsletterCode},subscription.cookie,401)
+  await Promise.all([1,2].map(()=>request('contact',{user_name:'Customer',user_email:'user@example.org',message:'Interested in SEO'})))
+  await request('contact',{website_url:'spam.example',user_name:'Bot',user_email:'bot@example.org'})
   await request('admin/subscribers',undefined,'',403)
   async function login(email){
     const {cookie}=await request('send',{email})
@@ -43,9 +49,13 @@ test('MySQL integration with in-memory mail delivery',async t=>{
   const client=await login('user@example.org')
   await request('admin/enquiries',undefined,client,403)
   const owner=await login(admin)
+  const [adminSessions]=await db.execute('SELECT TIMESTAMPDIFF(SECOND,NOW(),expires) AS ttl FROM om_sessions WHERE email=?',[admin])
+  assert.ok(adminSessions.some(s=>s.ttl>14300 && s.ttl<=14400))
   assert.equal((await request('admin/subscribers',undefined,owner)).body.rows.length,1)
   assert.equal((await request('admin/customers',undefined,owner)).body.rows.length,2)
-  const row=(await request('admin/enquiries',undefined,owner)).body.rows[0]
+  const enquiries=(await request('admin/enquiries',undefined,owner)).body.rows
+  assert.equal(enquiries.length,1)
+  const row=enquiries[0]
   assert.equal(row.message,'Interested in SEO')
   await request('admin/handled',{id:row.id,handled:true},owner)
   await request('admin/workspace',undefined,client,403)
@@ -72,11 +82,11 @@ test('MySQL integration with in-memory mail delivery',async t=>{
   await request('admin/save',campaign,owner)
   const batch={ref:'demo',revision:1,count:1,confirm:'SEND'}
   await request('admin/campaign',{...batch,confirm:''},owner,400)
-  const before=sent.length
+  const beforeCampaign=sent.length
   await request('admin/campaign',batch,owner)
   await request('admin/campaign',batch,owner,409)
   await request('admin/campaign',{...batch,revision:2},owner,409)
-  assert.equal(sent.length,before+1)
+  assert.equal(sent.length,beforeCampaign+1)
   assert.equal(sent.at(-1).to,email)
   const workspace=(await request('admin/workspace',undefined,owner)).body
   assert.equal(workspace.delivery[0].state,'sent')
@@ -85,6 +95,10 @@ test('MySQL integration with in-memory mail delivery',async t=>{
   assert.equal((await request('admin/subscribers',undefined,owner)).body.rows[0].active,0)
   await request('admin/unsubscribe',{email:'user@example.org'},owner)
   assert.equal((await request('admin/subscribers',undefined,owner)).body.rows[0].active,0)
+  const activity=(await request('admin/activity',undefined,owner)).body.rows
+  assert.ok(activity.some(x=>x.action==='enquiry_handled' && x.actor===admin))
+  assert.ok(activity.some(x=>x.action==='subscriber_unsubscribed' && x.actor===admin))
+  await request('admin/activity',undefined,client,403)
   await request('logout',{},owner)
   await request('admin/subscribers',undefined,owner,403)
   console.log('Database signup, OTP, resend limit, replay rejection, session, admin, enquiry, opt-out and logout passed')

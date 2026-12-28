@@ -40,12 +40,14 @@ const nav = {
   invoices: Receipt,
   banner: Globe,
   subscribers: Mail,
+  activity: Clock,
   campaigns: Send,
   templates: FileText,
 }
 const labels = {
   permalink: 'Instagram post or reel URL',
   overview: 'Overview',
+  activity: 'Activity History',
   leads: 'Enquiries',
   banner: 'Home banner',
   featured: 'Service cards',
@@ -752,6 +754,21 @@ function Editor({
     </dialog>
   )
 }
+function ActivityHistory(){
+  const [page,setPage]=useState(1), [data,setData]=useState(null), [error,setError]=useState('')
+  useEffect(()=>{
+    let active=true
+    setData(null);setError('')
+    api('admin/activity?page='+page).then(d=>{if(active)setData(d)}).catch(()=>{if(active)setError('Could not load activity history. Sign in again or retry.')})
+    return ()=>{active=false}
+  },[page])
+  const names={enquiry_handled:'Enquiry marked handled',enquiry_reopened:'Enquiry reopened',subscriber_unsubscribed:'Subscriber unsubscribed'}
+  return <section>{error?<p role="alert">{error}</p>:!data?<p>Loading activity…</p>:<>
+    {!data.rows.length&&<p>No activity recorded yet.</p>}
+    {data.rows.map(r=><article key={r.id} className="rounded-lg border p-4 mb-3 break-words"><strong>{names[r.action]||r.action}</strong><p>Admin: {r.actor}</p><p>Target: {r.target}</p><small>{r.created_at}</small></article>)}
+    <div className="om-actions"><button disabled={page===1} onClick={()=>setPage(p=>p-1)}>Previous</button><span>Page {page}</span><button disabled={!data.more} onClick={()=>setPage(p=>p+1)}>Next</button></div>
+  </>}</section>
+}
 export default function Admin() {
   const [kind, set] = useState('overview'),
     [filter, select] = useState(''),
@@ -922,7 +939,7 @@ export default function Admin() {
           </div>
         )}
         {data ? (
-          kind === 'overview' ? (
+          kind === 'activity' ? <ActivityHistory key={seq.current}/> : kind === 'overview' ? (
             <Overview {...{ data, go, edit }} />
           ) : (
             <Listing key={kind} {...{ kind, data, edit, filter }} />
