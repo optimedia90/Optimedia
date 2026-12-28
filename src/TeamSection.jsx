@@ -36,23 +36,23 @@ const socialRenderers = {
 
 // ---- Skill chip color tokens (subtle tinted squares, no brand logos) ----
 const skillTokens = {
-  HTML: { bg: "#FDE9E4", fg: "#DD5C3C" },
+  HTML: { bg: "#FDE9E4", fg: "#A33720" },
   CSS: { bg: "#E3EEFD", fg: "#2E63C9" },
-  JavaScript: { bg: "#FDF3D6", fg: "#B78A0B" },
-  React: { bg: "#E4F6FB", fg: "#1AA6C9" },
-  "Tailwind CSS": { bg: "#E1F5F0", fg: "#0E9F82" },
+  JavaScript: { bg: "#FDF3D6", fg: "#805C00" },
+  React: { bg: "#E4F6FB", fg: "#08657D" },
+  "Tailwind CSS": { bg: "#E1F5F0", fg: "#076954" },
   "Premiere Pro": { bg: "#E9E4FB", fg: "#5B3FD1" },
   "After Effects": { bg: "#E9E4FB", fg: "#7A3FD1" },
   "DaVinci Resolve": { bg: "#E4E9FB", fg: "#3F55D1" },
-  SEO: { bg: "#E1F5F0", fg: "#0E9F82" },
-  "Google Ads": { bg: "#FDE9E4", fg: "#DD5C3C" },
+  SEO: { bg: "#E1F5F0", fg: "#076954" },
+  "Google Ads": { bg: "#FDE9E4", fg: "#A33720" },
   "Social Ads": { bg: "#E3EEFD", fg: "#2E63C9" },
-  Cinematography: { bg: "#FDF3D6", fg: "#B78A0B" },
-  Lighting: { bg: "#FDE9E4", fg: "#DD5C3C" },
+  Cinematography: { bg: "#FDF3D6", fg: "#805C00" },
+  Lighting: { bg: "#FDE9E4", fg: "#A33720" },
   "Color Grading": { bg: "#E9E4FB", fg: "#5B3FD1" },
   Photoshop: { bg: "#E4E9FB", fg: "#3F55D1" },
-  Illustrator: { bg: "#FDF0E4", fg: "#D1793F" },
-  Figma: { bg: "#FDE9F3", fg: "#D13F97" },
+  Illustrator: { bg: "#FDF0E4", fg: "#934816" },
+  Figma: { bg: "#FDE9F3", fg: "#A12472" },
 };
 
 const roleIcon = {
