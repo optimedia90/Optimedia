@@ -1,4 +1,4 @@
-import {readFile} from 'node:fs/promises'
+import {readFile, readdir} from 'node:fs/promises'
 import {metadata, publicPages} from './src/seo.js'
 
 const preview='https://snow-otter-596488.hostingersite.com'
@@ -25,7 +25,16 @@ export function seoRoutes(app,dist,database,env) {
   const origin=siteOrigin(env.SITE_URL)
   const host=new URL(origin).hostname
   const live=req=>!host.endsWith('.hostingersite.com') && host!=='localhost' && req.hostname?.toLowerCase()===host
-  let defaults,html
+  let defaults,html,heroAsset
+  // Resolve the fingerprint once per deployment, without making HTML depend on asset availability.
+  async function heroPreload() {
+    heroAsset ??= readdir(dist+'assets').then(files =>
+      files.find(name=>/^HeroImg-[\w-]+\.webp$/.test(name)) ||
+      files.find(name=>/^HeroImg-[\w-]+\.png$/.test(name))
+    ).catch(()=>null)
+    const file=await heroAsset
+    return file ? '<link rel="preload" as="image" fetchpriority="high" href="/assets/'+file+'">' : ''
+  }
   async function content() {
     defaults ??= JSON.parse(await readFile(dist+'.seo.json','utf8'))
     const site={}
@@ -66,6 +75,7 @@ export function seoRoutes(app,dist,database,env) {
     res.set('Cache-Control','no-cache')
     if (offline) res.set('Retry-After','60')
     let markup='<title>'+escape(title)+'</title>'
+    if (path==='/') markup+=await heroPreload()
     if (!indexable) {
       res.set('X-Robots-Tag','noindex, follow')
       markup+='<meta data-page-seo name="robots" content="noindex, follow">'

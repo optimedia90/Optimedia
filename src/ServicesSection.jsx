@@ -77,6 +77,9 @@ export default function ServicesSection() {
                     <div className="h-36 flex items-center justify-center mb-8 w-full">
                       <img
                         src={item.image}
+                        loading="lazy"
+                        decoding="async"
+                        fetchPriority="low"
                         alt={item.title}
                         className="h-42 max-w-[85%] object-contain transition-transform duration-300 group-hover:scale-105"
                       />

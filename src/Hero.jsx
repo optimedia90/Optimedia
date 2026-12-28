@@ -1,11 +1,15 @@
 import React from 'react';
 import { CheckCircle2, ArrowRight } from 'lucide-react';
 import {useSite} from "./Content";
+import defaultHero from "./HeroImg.png";
 import MouseParallax from "./MouseParallax";
 import { Link } from "react-router-dom";
 
 export default function HeroSection() {
- const [banner]=useSite().banner;
+  const [banner] = useSite().banner;
+  // Older CMS records reference the original bundled PNG. Keep custom uploads intact.
+  const image = banner.image === "/assets/HeroImg-GuoWWs6x.png"
+    ? defaultHero : banner.image;
   return (
     <section className="relative w-full bg-[#f0fdf4] overflow-hidden min-h-[600px] flex items-center py-16 lg:py-3">
       {/* Background soft glow vector details */}
@@ -91,7 +95,7 @@ export default function HeroSection() {
   {/* Hero Image */}
   <MouseParallax strength={30}>
   <img
-    fetchPriority="high" src={banner.image}
+    fetchPriority="high" src={image}
     alt=" Digital Marketing Illustration"
    className="relative z-10 w-full max-w-[760px] object-contain drop-shadow-2xl lg:scale-110 xl:scale-125"
   />
