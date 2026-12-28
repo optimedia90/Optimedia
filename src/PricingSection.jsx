@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { Link } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Check, ArrowRight, Star, Award, Crown, ChevronLeft, ChevronRight } from "lucide-react";
 import { pricingSlides } from "./pricingSlidesData";
 import DesktopBgImage from "./pricingBgImg.png";
@@ -15,7 +15,8 @@ const contactLink = (serviceName) =>
 
 const PricingSection = () => {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [direction, setDirection] = useState(1);
+  const [direction, setDirection] = useState(0);
+  const reduceMotion = useReducedMotion();
   const [isHovered, setIsHovered] = useState(false);
   const total = pricingSlides.length;
   const autoplayRef = useRef(null);
@@ -101,73 +102,69 @@ const PricingSection = () => {
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
         >
-          <AnimatePresence mode="popLayout" custom={direction} initial={false}>
-            <motion.div
-              key={slide.id}
-              custom={direction}
-              initial={{ opacity: 0, x: 80 * direction }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -80 * direction }}
-              transition={{ duration: 0.4, ease: "easeInOut" }}
-              drag={isHovered ? false : "x"}
-              dragConstraints={{ left: 0, right: 0 }}
-              dragElastic={0.1}
-              onDragEnd={handleDragEnd}
-              className={`relative w-full h-auto flex flex-col justify-center bg-white text-gray-900 rounded-[1.75rem] sm:rounded-[2.5rem] p-5 sm:p-8 lg:p-10 shadow-2xl ${
-                isHovered ? "cursor-default" : "cursor-grab active:cursor-grabbing"
-              }`}
-            >
-              {slide.type === "single" ? (
-                <SinglePlanSlide slide={slide} />
-              ) : (
-                <TieredPlanSlide slide={slide} />
-              )}
+          <motion.div
+            key={slide.id}
+            initial={reduceMotion || !direction ? false : { x: 24 * direction }}
+            animate={{ x: 0 }}
+            transition={{ duration: 0.25, ease: "easeOut" }}
+            drag={isHovered ? false : "x"}
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={0.1}
+            onDragEnd={handleDragEnd}
+            className={`relative w-full h-auto flex flex-col justify-center bg-white text-gray-900 rounded-[1.75rem] sm:rounded-[2.5rem] p-5 sm:p-8 lg:p-10 shadow-2xl ${
+              isHovered ? "cursor-default" : "cursor-grab active:cursor-grabbing"
+            }`}
+          >
+            {slide.type === "single" ? (
+              <SinglePlanSlide slide={slide} />
+            ) : (
+              <TieredPlanSlide slide={slide} />
+            )}
 
-              {/* Responsive Bottom Controls Row (Dynamic alignment for Mobile/Desktop) */}
-              <div className="mt-8 lg:mt-4 flex items-center justify-between border-t border-gray-100 pt-4 md:border-0 md:pt-0">
-                {/* Mobile Arrows (Visible only on screen < 768px for accessibility) */}
-                <div className="flex md:hidden items-center gap-2">
-                  <button
-                    aria-label="Previous plan"
-                    onClick={() => handleManualGo(activeIndex - 1, -1)}
-                    className="p-2 rounded-full border border-gray-200 active:bg-gray-50 text-[#0b194f]"
-                  >
-                    <ChevronLeft className="w-5 h-5" />
-                  </button>
-                  <button
-                    aria-label="Next plan"
-                    onClick={() => handleManualGo(activeIndex + 1, 1)}
-                    className="p-2 rounded-full border border-gray-200 active:bg-gray-50 text-[#0b194f]"
-                  >
-                    <ChevronRight className="w-5 h-5" />
-                  </button>
-                </div>
-
-                {/* Dots indicator */}
-                <div className="md:absolute md:bottom-6 md:right-8 lg:right-12 flex flex-wrap items-center gap-1 z-20 ml-auto md:ml-0">
-                  {pricingSlides.map((s, i) => (
-                    <button
-                      key={s.id}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        if (i !== activeIndex) {
-                          handleManualGo(i, i > activeIndex ? 1 : -1);
-                        }
-                      }}
-                      aria-label={`Go to ${s.title} plan`}
-                      type="button"
-                      aria-pressed={i === activeIndex}
-                      className="group grid h-8 w-8 shrink-0 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-800"
-                    >
-                      <span aria-hidden="true" className={`h-2 rounded-full transition-all duration-300 ${
-                        i === activeIndex ? "w-6 bg-[#0b194f]" : "w-2 bg-slate-500 group-hover:bg-slate-700"
-                      }`} />
-                    </button>
-                  ))}
-                </div>
+            {/* Responsive Bottom Controls Row (Dynamic alignment for Mobile/Desktop) */}
+            <div className="mt-8 lg:mt-4 flex items-center justify-between border-t border-gray-100 pt-4 md:border-0 md:pt-0">
+              {/* Mobile Arrows (Visible only on screen < 768px for accessibility) */}
+              <div className="flex md:hidden items-center gap-2">
+                <button
+                  aria-label="Previous plan"
+                  onClick={() => handleManualGo(activeIndex - 1, -1)}
+                  className="p-2 rounded-full border border-gray-200 active:bg-gray-50 text-[#0b194f]"
+                >
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+                <button
+                  aria-label="Next plan"
+                  onClick={() => handleManualGo(activeIndex + 1, 1)}
+                  className="p-2 rounded-full border border-gray-200 active:bg-gray-50 text-[#0b194f]"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
               </div>
-            </motion.div>
-          </AnimatePresence>
+
+              {/* Dots indicator */}
+              <div className="md:absolute md:bottom-6 md:right-8 lg:right-12 flex flex-wrap items-center gap-1 z-20 ml-auto md:ml-0">
+                {pricingSlides.map((s, i) => (
+                  <button
+                    key={s.id}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      if (i !== activeIndex) {
+                        handleManualGo(i, i > activeIndex ? 1 : -1);
+                      }
+                    }}
+                    aria-label={`Go to ${s.title} plan`}
+                    type="button"
+                    aria-pressed={i === activeIndex}
+                    className="group grid h-8 w-8 shrink-0 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-800"
+                  >
+                    <span aria-hidden="true" className={`h-2 rounded-full transition-all duration-300 ${
+                      i === activeIndex ? "w-6 bg-[#0b194f]" : "w-2 bg-slate-500 group-hover:bg-slate-700"
+                    }`} />
+                  </button>
+                ))}
+              </div>
+            </div>
+          </motion.div>
         </div>
 
         {/* Right Arrow Button */}
@@ -216,7 +213,7 @@ function SinglePlanSlide({ slide }) {
           <Link
             to={contactLink(slide.title)}
             onPointerDown={(e) => e.stopPropagation()}
-            className="bg-[#0b194f] text-white font-bold text-xs sm:text-sm px-6 py-2 rounded-full flex items-center justify-center gap-2 group shadow-lg hover:bg-emerald-600 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 w-45 h-15 sm:w-auto shrink-0"
+            className="bg-[#0b194f] text-white font-bold text-xs sm:text-sm px-6 py-2 rounded-full flex items-center justify-center gap-2 group shadow-lg hover:bg-[#04704f] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 w-45 h-15 sm:w-auto shrink-0"
           >
             {slide.ctaLabel}
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
