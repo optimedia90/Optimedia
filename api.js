@@ -39,7 +39,7 @@ export function createApp(database,mailer,env) {
   const app=express()
   app.disable('x-powered-by')
   app.use((req,res,next)=>{
-    res.set({'X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin','X-Frame-Options':'SAMEORIGIN'})
+    res.set({'X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin','X-Frame-Options':'SAMEORIGIN','Permissions-Policy':'camera=(), microphone=(), geolocation=()'})
     next()
   })
   const api=express.Router()
