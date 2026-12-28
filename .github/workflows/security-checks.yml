@@ -1,9 +1,9 @@
 name: Security integration checks
 on:
   push:
-    branches: [security/backend-hardening]
+    branches: [security/live-integration]
   pull_request:
-    branches: [hostinger-backend]
+    branches: [optimedia-admin-dashboard]
   workflow_dispatch:
 permissions:
   contents: read
