@@ -37,3 +37,9 @@ CREATE TABLE IF NOT EXISTS om_limits (
   expires DATETIME NOT NULL,
   INDEX (expires)
 ) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS om_contact_dedup (
+  digest CHAR(64) PRIMARY KEY,
+  expires DATETIME NOT NULL,
+  INDEX (expires)
+) ENGINE=InnoDB;
