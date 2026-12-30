@@ -9,7 +9,8 @@ import {
 import AboutImg from "./AboutImg.png";
 import { useState, useEffect, useRef } from "react";
 
-export default function AboutSection() {
+export default function AboutSection({ pageTitle = false }) {
+  const Heading = pageTitle ? "h1" : "h2";
   const [count, setCount] = useState(0);
   const [startCount, setStartCount] = useState(false);
   const [pointer, setPointer] = useState({ x: 0, y: 0 });
@@ -129,10 +130,10 @@ export default function AboutSection() {
               Best Digital Marketing
             </span>
 
-            <h2 className="mt-4 text-5xl lg:text-5xl font-extrabold leading-tight text-[#091A46]">
+            <Heading className="mt-4 text-5xl lg:text-5xl font-extrabold leading-tight text-[#091A46]">
               We Want To Give You
               The Best Service
-            </h2>
+            </Heading>
 
             <p className="mt-8 text-lg leading-9 text-gray-600">
               We are 100+ professional software engineers with

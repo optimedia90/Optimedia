@@ -5,7 +5,8 @@ import { Mail, Phone, MapPin, Clock, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { useSearchParams } from "react-router-dom";
 import { useState } from "react";
-export default function ContactFormSection() {
+export default function ContactFormSection({ pageTitle = false }) {
+  const Heading = pageTitle ? "h1" : "h2";
   const [busy,setBusy]=useState(false);
   const [notice,setNotice]=useState("");
   const [searchParams] = useSearchParams();
@@ -73,7 +74,7 @@ export default function ContactFormSection() {
       border-radius: 20px;
     }
 
-    #contact-form h2 {
+    #contact-form :is(h1, h2) {
       font-size: 30px;
       line-height: 1.2;
     }
@@ -135,11 +136,11 @@ export default function ContactFormSection() {
             Contact Us
           </span>
 
-          <h2 className="mt-4 text-5xl font-extrabold text-[#050865]">
+          <Heading className="mt-4 text-5xl font-extrabold text-[#050865]">
             {selectedService
               ? `Let's Talk About ${selectedService}`
               : "Let's Start A Conversation"}
-          </h2>
+          </Heading>
 
           <p className="mt-6 max-w-2xl mx-auto text-gray-600 leading-8">
             {selectedService

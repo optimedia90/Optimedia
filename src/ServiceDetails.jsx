@@ -35,7 +35,7 @@ export default function ServiceDetails() {
       <>
         <Navbar />
 
-        <section className="min-h-[70vh] flex items-center justify-center bg-[#f0fdf4]">
+        <main className="min-h-[70vh] flex items-center justify-center bg-[#f0fdf4]">
           <div className="text-center px-6">
 
             <h1 className="text-5xl font-black text-[#050865]">
@@ -54,7 +54,7 @@ export default function ServiceDetails() {
             </Link>
 
           </div>
-        </section>
+        </main>
 
         <Footer />
       </>
@@ -64,23 +64,23 @@ export default function ServiceDetails() {
   return (
     <>
       <Navbar />
+      <main>
+        {/* Hero */}
+        <ServiceHero service={service} />
 
-      {/* Hero */}
-      <ServiceHero service={service} />
+        {/* Overview */}
+        <ServiceOverview service={service} />
 
-      {/* Overview */}
-      <ServiceOverview service={service} />
+        <ServiceTypes service={service} />
 
-      <ServiceTypes service={service} />
+        <ServiceBenefits service={service} />
 
-      <ServiceBenefits service={service} />
+        <ServiceProcess service={service} />
 
-      <ServiceProcess service={service} />
+        <ServiceFAQ service={service} />
 
-      <ServiceFAQ service={service} />
-
-      <ServiceCTA service={service} />
-
+        <ServiceCTA service={service} />
+      </main>
       <Footer />
     </>
   );

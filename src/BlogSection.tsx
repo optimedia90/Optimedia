@@ -4,7 +4,8 @@ import { Link } from "react-router-dom";
 // Importing the blog data from the single-source blogsData file
 import {useSite} from "./Content";
 
-export default function BlogSection() {
+export default function BlogSection({ pageTitle = false } : { pageTitle?: boolean }) {
+  const Heading = pageTitle ? "h1" : "h2";
  const {blog:blogPostsData}=useSite();
   const fadeInUp = {
     hidden: { opacity: 0, y: 30 },
@@ -42,9 +43,9 @@ export default function BlogSection() {
           <span className="text-[#04704f] font-extrabold text-xs uppercase tracking-[0.2em] mb-2 flex items-center gap-1.5">
             <span>✱</span> Our Blog
           </span>
-          <h2 className="text-4xl sm:text-5xl font-extrabold text-[#001147] tracking-tight">
+          <Heading className="text-4xl sm:text-5xl font-extrabold text-[#001147] tracking-tight">
             Recently On Our Blog
-          </h2>
+          </Heading>
           <div className="w-12 h-[3px] bg-[#059669] rounded-full mt-4" />
         </motion.div>
 

@@ -12,12 +12,12 @@ export default function BlogDetailPage() {
     return (
       <>
         <Navbar />
-        <section className="py-24 text-center bg-[#F9FCFE]">
-          <h2 className="text-2xl font-extrabold text-[#001147]">Blog not found</h2>
+        <main className="py-24 text-center bg-[#F9FCFE]">
+          <h1 className="text-2xl font-extrabold text-[#001147]">Blog not found</h1>
           <Link to="/blog" className="text-[#059669] font-bold mt-4 inline-block">
             ← Back to Blog
           </Link>
-        </section>
+        </main>
         <Footer />
       </>
     );
@@ -27,7 +27,7 @@ export default function BlogDetailPage() {
     <>
       <Navbar />
 
-      <section className="relative py-16 sm:py-20 bg-gradient-to-b from-[#E6F3FA] via-[#F4F9FC] to-[#F9FCFE]">
+      <main className="relative py-16 sm:py-20 bg-gradient-to-b from-[#E6F3FA] via-[#F4F9FC] to-[#F9FCFE]">
         <div className="max-w-3xl mx-auto px-6">
           <Link
             to="/blog"
@@ -64,7 +64,7 @@ export default function BlogDetailPage() {
             ))}
           </div>
         </div>
-      </section>
+      </main>
 
       <Footer />
     </>
