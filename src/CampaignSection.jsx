@@ -106,12 +106,12 @@ export default function CampaignSection() {
 
             {/* Large Typography Header title strings */}
             <h2 className="text-3xl sm:text-5xl font-extrabold text-[#050865] tracking-tight leading-[1.15]">
-              Exploring Deliver <br />Digital Campaigns
+              What We Track <br />in Digital Campaigns
             </h2>
 
             {/* Paragraph Text Content line copy details */}
             <p className="text-gray-600 text-sm sm:text-base leading-relaxed max-w-xl font-normal">
-              We don't believe in vanity metrics or empty promises. Our team builds automated, hyper-targeted marketing funnels that capture attention, recover lost revenue, and maximize conversions—turning cold clicks into predictable business growth.
+              Which ads bring people to your site? Which pages turn visits into enquiries? We use those answers to adjust targeting, improve landing pages and plan your next campaign.
             </p>
 
             {/* Two Column Grid Matrix Checklist Block layout */}

@@ -34,8 +34,8 @@ function TypewriterText({ text, speed = 38, delay = 0, className = "" }) {
 
 export default function SmartIdeasSection() {
   const [typedTitle, setTypedTitle] = useState("");
-  const fullTitle = "Generate Smart Ideas For Your Business";
-  const firstLine = "Generate Smart Ideas";
+  const fullTitle = "Digital Services for Your Business";
+  const firstLine = "Digital Services";
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -116,7 +116,7 @@ export default function SmartIdeasSection() {
           </h2>
 
           <p className="text-gray-600 text-lg leading-relaxed max-w-xl">
-            Empowering modern teams with unified production insights, agile workflows, and hyper-scalable digital conversion systems.
+            Choose the services that fit your goals, from reaching nearby customers to launching an online store.
           </p>
         </motion.div>
 

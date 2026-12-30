@@ -52,11 +52,11 @@ export default function WhyChooseUsSection() {
 
             {/* EXACT IMAGE TEXT COLOR: Deep Midnight Navy Blue (#001147) */}
             <h2 className="text-3xl sm:text-4.5xl lg:text-5xl font-extrabold text-[#001147] tracking-tight leading-[1.15]">
-              Right Reason Choose <br />Our Digital Expertise
+              Why Choose <br />OptiMedia Solutions?
             </h2>
 
             <p className="text-gray-600 text-sm sm:text-base leading-relaxed max-w-xl font-normal">
-              We combine advanced consumer insights, data analytics, and high-impact creatives to build customer acquisition channels. Our focus is simple: less guesswork, more conversions, and transparent scaling for your brand.
+              Our designers, developers and marketers work together so customers see the same offer in your ads, on your website and across social media.
             </p>
 
             {/* Features List */}

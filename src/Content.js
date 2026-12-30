@@ -15,7 +15,19 @@ export function compose(items) {
     ).map((base) => {
       const ref = String(base.id),
         saved = changes.find((x) => x.ref === ref)
-      return { ...base, ...saved?.data, ref, revision: saved?.revision || 0 }
+      const entry = { ...base, ...saved?.data, ref, revision: saved?.revision || 0 }
+      if (kind === 'banner' && ref === 'home') {
+        // Replace only the original template copy in older saved banners.
+        if (['Expect Things', 'Expect Great Things'].includes(entry.title?.trim()) &&
+            (!saved?.data?.subtitle || entry.subtitle === 'Digital Marketing')) {
+          entry.title = base.title
+          entry.subtitle = base.subtitle
+        }
+        if (entry.description === 'Accelerate your market capture with comprehensive marketing ecosystems built for scale. We design full-funnel strategies that unlock predictable revenue and continuous traction.') {
+          entry.description = base.description
+        }
+      }
+      return entry
     })
     const added = changes
       .filter((x) => !known.some((k) => k.ref === x.ref))
@@ -113,11 +125,11 @@ const defaults = {
   banner: [
     {
       id: 'home',
-      title: 'Expect Great Things',
-      subtitle: 'Digital Marketing',
+      title: 'Digital Marketing',
+      subtitle: 'Agency in Churu',
       image: hero,
       description:
-        'Accelerate your market capture with comprehensive marketing ecosystems built for scale. We design full-funnel strategies that unlock predictable revenue and continuous traction.',
+        'We help businesses in Churu reach customers through local SEO, social media and paid ads. We also build websites that make it easy to enquire or buy.',
     },
   ],
   seo: [

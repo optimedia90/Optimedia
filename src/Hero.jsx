@@ -27,7 +27,7 @@ export default function HeroSection() {
               <svg className="w-5 h-5 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.907c.961 0 1.36 1.256.588 1.81l-3.97 2.883a1 1 0 00-.364 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.971-2.883a1 1 0 00-1.175 0l-3.97 2.883c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.364-1.118L2.98 10.1c-.773-.554-.375-1.81.587-1.81h4.907a1 1 0 00.95-.69l1.519-4.674z" />
               </svg>
-              <span>Best Digital Marketing</span>
+              <span>OptiMedia Solutions</span>
             </div>
 
             {/* Main Heading */}
@@ -45,11 +45,11 @@ export default function HeroSection() {
             <div className="flex flex-col space-y-3 pt-2">
               <div className="flex items-center gap-3 text-slate-800 font-semibold">
                 <CheckCircle2 className="w-5 h-5 text-emerald-500 fill-emerald-50" />
-                <span>Application Development</span>
+                <span>Website Design & Development</span>
               </div>
               <div className="flex items-center gap-3 text-slate-800 font-semibold">
                 <CheckCircle2 className="w-5 h-5 text-emerald-500 fill-emerald-50" />
-                <span>Performance Media Buying</span>
+                <span>Google & Meta Ads</span>
               </div>
             </div>
 
@@ -63,21 +63,6 @@ export default function HeroSection() {
   <span>About OptiMedia</span>
   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
 </Link>
-
-              {/* Social Proof Group */}
-              <div className="flex items-center gap-3">
-                {/* Avatar Stack */}
-                <div className="flex -space-x-3">
-                  <img className="inline-block h-10 w-10 rounded-full ring-2 ring-white object-cover" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=facearea&facepad=2&w=96&h=96&q=80" alt="user" />
-                  <img className="inline-block h-10 w-10 rounded-full ring-2 ring-white object-cover" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=facearea&facepad=2&w=96&h=96&q=80" alt="user" />
-                  <img className="inline-block h-10 w-10 rounded-full ring-2 ring-white object-cover" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=facearea&facepad=2&w=96&h=96&q=80" alt="user" />
-                </div>
-                {/* Text description */}
-                <div className="flex flex-col text-sm leading-tight">
-                  <span className="text-slate-800 font-bold">Joined Our Community</span>
-                  <span className="text-slate-600 font-medium"><strong className="text-[#04704f] font-bold">150k</strong> Creators</span>
-                </div>
-              </div>
             </div>
 
           </div>

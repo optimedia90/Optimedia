@@ -7,54 +7,12 @@ import {
 } from "lucide-react";
 
 import AboutImg from "./AboutImg.png";
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 
 export default function AboutSection({ pageTitle = false }) {
   const Heading = pageTitle ? "h1" : "h2";
-  const [count, setCount] = useState(0);
-  const [startCount, setStartCount] = useState(false);
   const [pointer, setPointer] = useState({ x: 0, y: 0 });
-  const sectionRef = useRef(null);
   const imageAreaRef = useRef(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setStartCount(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.3 }
-    );
-
-    if (sectionRef.current) observer.observe(sectionRef.current);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!startCount) return;
-
-    const end = 24;
-    const duration = 2000;
-    let startTimestamp = null;
-    let frameId;
-
-    const animate = (timestamp) => {
-      if (!startTimestamp) startTimestamp = timestamp;
-      const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-      setCount(Math.floor(progress * end));
-
-      if (progress < 1) {
-        frameId = requestAnimationFrame(animate);
-      } else {
-        setCount(end);
-      }
-    };
-
-    frameId = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(frameId);
-  }, [startCount]);
 
   const handleImageMouseMove = (event) => {
     if (!imageAreaRef.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -73,7 +31,7 @@ export default function AboutSection({ pageTitle = false }) {
   });
 
   return (
-    <section ref={sectionRef} className="py-24 bg-[#f0fdf4] overflow-hidden">
+    <section className="py-24 bg-[#f0fdf4] overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-20 items-center">
           {/* Image with cursor-responsive floating decorative icons */}
@@ -118,8 +76,8 @@ export default function AboutSection({ pageTitle = false }) {
                 <BarChart3 className="text-[#04704f]" />
               </div>
               <div>
-                <p className="text-gray-600 text-sm">Profile Views</p>
-                <p className="text-3xl font-bold text-[#111827]">43m+</p>
+                <p className="text-gray-600 text-sm">Based in Rajasthan</p>
+                <p className="text-3xl font-bold text-[#111827]">Churu</p>
               </div>
             </div>
           </div>
@@ -127,40 +85,28 @@ export default function AboutSection({ pageTitle = false }) {
           {/* About copy */}
           <div>
             <span className="text-[#04704f] font-semibold uppercase tracking-wide">
-              Best Digital Marketing
+              About OptiMedia Solutions
             </span>
 
             <Heading className="mt-4 text-5xl lg:text-5xl font-extrabold leading-tight text-[#091A46]">
-              We Want To Give You
-              The Best Service
+              How We Help Local Businesses
             </Heading>
 
             <p className="mt-8 text-lg leading-9 text-gray-600">
-              We are 100+ professional software engineers with
-              more than 10 years of experience in delivering
-              superior products. Believe it because you've seen
-              it. Here are real numbers that showcase our
-              expertise and commitment.
+              We start with what your customers need. For a local shop, that might mean appearing in nearby searches. For an online store, it could mean better product photos and a simpler path to checkout.
             </p>
 
             <div className="mt-12 grid md:grid-cols-2 gap-10">
               <div>
-                <p className="text-8xl font-extrabold text-[#04704f]">
-                  {count}
-                </p>
-                <h3 className="text-4xl font-bold text-[#091A46] leading-tight">
-                  Year
-                  <br />
-                  Experience
-                </h3>
+                <h3 className="text-4xl font-bold text-[#091A46] leading-tight">Our Services</h3>
               </div>
 
               <div className="space-y-6">
                 {[
-                  "Product Engineering",
-                  "Digital Services",
-                  "IT Consultancy",
-                  "Digital Marketing",
+                  "Website Development",
+                  "Local SEO",
+                  "Social Media Marketing",
+                  "Product Photography",
                 ].map((item, index) => (
                   <div key={index} className="flex items-center gap-4">
                     <div className="w-8 h-8 rounded-full bg-[#FFE3DB] flex items-center justify-center">
