@@ -22,3 +22,20 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local credentials and database exports
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.sql
+*.sql.gz
+*.sql.zip
+*.dump
+*.bak
+backups/
+!/schema.sql
+!migrations/**/*.sql

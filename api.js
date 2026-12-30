@@ -1,3 +1,4 @@
+import { securityHeaders, apiHeaders } from './securityHeaders.js'
 import { validPhone } from './src/contactFields.js'
 import compression from 'compression'
 import { instagramFeed } from './instagramFeed.js'
@@ -43,18 +44,10 @@ export function createApp(database,mailer,env) {
   const admin=env.ADMIN_EMAIL?.trim().toLowerCase()
   const app=express()
   app.disable('x-powered-by')
-  app.use((req,res,next)=>{
-    res.set({'X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin','X-Frame-Options':'SAMEORIGIN','Permissions-Policy':'camera=(), microphone=(), geolocation=()'})
-    next()
-  })
+  app.use(securityHeaders)
   const api=express.Router()
   app.use('/api',api)
-  api.use((req,res,next)=>{
-    res.set('X-Robots-Tag','noindex').set('Cache-Control','private, no-store')
-    if (req.get('X-Optimedia')!=='1' || req.get('Sec-Fetch-Site')==='cross-site') fail(403)
-    if (req.method==='POST' && !req.is('application/json')) fail(415)
-    next()
-  })
+  api.use(apiHeaders)
   const feed = instagramFeed(env.INSTAGRAM_ACCESS_TOKEN?.trim())
   api.get('/instagram', async (req,res) => res.json(await feed()))
   api.use('/admin/save',express.json({limit:'128kb'}))
@@ -233,5 +226,11 @@ export function createApp(database,mailer,env) {
   const files=express.static(dist,{dotfiles:'ignore',index:false,redirect:false})
   app.use((req,res,next)=>/\.(?:png|webp|jpeg|jpg|svg|ico|woff2?|css|js|gif|mp4)$/i.test(req.path)?files(req,res,next):next())
   seoRoutes(app,dist,database,env)
+  app.use((err,req,res,next)=>{
+    if (res.headersSent) return next(err)
+    const status = [400,403,404,413,416].includes(err.status) ? err.status : 500
+    res.set('Cache-Control','no-store').status(status).type('text/plain')
+      .send(status === 500 ? 'Service temporarily unavailable' : 'Request unsuccessful')
+  })
   return app
 }

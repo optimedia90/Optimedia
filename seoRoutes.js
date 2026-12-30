@@ -72,7 +72,7 @@ export function seoRoutes(app,dist,database,env) {
     const {title,url,tags}=metadata(site,path,origin)
     const status=offline?503:url||internal?200:404
     const indexable=live(req) && url && !offline
-    res.set('Cache-Control','no-cache')
+    res.set('Cache-Control',internal || offline ? 'private, no-store' : 'no-cache')
     if (offline) res.set('Retry-After','60')
     let markup='<title>'+escape(title)+'</title>'
     if (path==='/') markup+=await heroPreload()
