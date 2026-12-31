@@ -9,3 +9,5 @@ Deploy the frontend and Express server from the same optimedia-admin-dashboard c
 * Invoices → Open → Download PDF uses the saved version. The existing print option remains available.
 * Set PORTAL_NOTIFICATIONS=true in Hostinger and restart only when ready to send real transactional mail. Requires existing SMTP and ADMIN_EMAIL. Project and invoice changes notify the customer, uploads and ticket messages notify the other side. Delivery is best effort, without retries. Test with a controlled address. Private notes and attachments are excluded from email.
 * Run npm test, then verify with a test customer and administrator on the target host before inviting customers.
+
+Portal notifications include an HTML version and a plain text fallback. Buttons open the relevant section after sign-in. Set SITE_URL to your HTTPS origin when moving off the temporary domain. Only the bundled brand logo is embedded.

@@ -1,3 +1,4 @@
+import { portalEmail } from './portalEmail.js'
 import { randomUUID } from 'node:crypto'
 import validator from 'validator'
 
@@ -24,10 +25,7 @@ export function projectDetails(doc) {
 
 export function notifyPortal({env,mailer}, to, section) {
   if (env.PORTAL_NOTIFICATIONS !== 'true' || !mailer || !to) return
-  Promise.resolve().then(() => mailer.sendMail({
-    from:env.SMTP_USER, to, subject:'OptiMedia Solutions | '+section+' update',
-    text:'There is an update in '+section+'. Sign in to your OptiMedia account to review it.'
-  })).catch(() => console.warn('Portal email delivery failed for '+section))
+  Promise.resolve().then(() => mailer.sendMail(portalEmail(env,to,section))).catch(() => console.warn('Portal email delivery failed for '+section))
 }
 
 export function recordUpdate(kind, doc, previous) {

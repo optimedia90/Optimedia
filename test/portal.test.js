@@ -57,3 +57,23 @@ test('portal rejects stale sessions, foreign records and mislabeled uploads',asy
   assert.equal(await post('ticket',{actor,message:'Hello',id:'xyz'}),404)
   assert.equal(await post('upload',{actor,name:'image.png',content:'SGVsbG8='}),400)
 })
+
+test('branded email links use the intended account and a trusted site origin', async()=>{
+  const {portalEmail}=await import('../portalEmail.js')
+  const env={ADMIN_EMAIL:'admin@example.com',SITE_URL:'https://example.com/'}
+  for(const [section,tab] of Object.entries({Projects:'projects',Invoices:'invoices','Project files':'files',Support:'support'})){
+    for(const to of ['customer@example.com',env.ADMIN_EMAIL]){
+      const staff=to===env.ADMIN_EMAIL
+      const url='https://example.com/'+(staff?'admin':'dashboard')+'?section='+tab
+      const mail=portalEmail(env,to,section)
+      assert.equal(mail.subject,'OptiMedia Solutions | '+section+' update')
+      assert.ok(mail.text.includes(url))
+      assert.ok(mail.html.includes('href="'+url+'"'))
+      assert.ok(mail.html.includes(staff?'View Admin Panel':'View Dashboard'))
+      assert.ok(!mail.html.includes(to))
+      assert.match(mail.html,/<img src=/)
+    }
+  }
+  const fallback=portalEmail({...env,SITE_URL:'javascript:invalid'},env.ADMIN_EMAIL,'Support')
+  assert.ok(!fallback.html.includes('javascript:'))
+})

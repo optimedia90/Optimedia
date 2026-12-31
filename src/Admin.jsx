@@ -781,7 +781,10 @@ function ActivityHistory(){
   </>}</section>
 }
 export default function Admin() {
-  const [kind, set] = useState('overview'),
+  const [kind, set] = useState(()=>{
+    const tab = new URLSearchParams(location.search).get('section')
+    return ['projects','invoices','files','support'].includes(tab) ? tab : 'overview'
+  }),
     [filter, select] = useState(''),
     [data, show] = useState(null),
     [modal, open] = useState(null),

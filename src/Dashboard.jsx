@@ -82,7 +82,10 @@ function Invoice({ invoice }) {
 export default function Dashboard() {
   const [account, update] = useState(null)
   const [state, setState] = useState('loading')
-  const [tab, select] = useState('Projects')
+  const [tab, select] = useState(()=>{
+    const tab = new URLSearchParams(location.search).get('section')
+    return tabs.find(([name])=>name.toLowerCase()===tab)?.[0] || 'Projects'
+  })
   const [leaving, leave] = useState(false)
   const [error, warn] = useState('')
   function expired() { update(null); setState('login') }

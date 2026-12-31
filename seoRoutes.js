@@ -2,7 +2,7 @@ import {readFile, readdir} from 'node:fs/promises'
 import {metadata, publicPages} from './src/seo.js'
 
 const preview='https://snow-otter-596488.hostingersite.com'
-function siteOrigin(value) {
+export function siteOrigin(value) {
   try {
     const u=new URL(value)
     if (u.protocol==='https:' && !u.username && !u.password && u.pathname==='/' && !u.search && !u.hash)
