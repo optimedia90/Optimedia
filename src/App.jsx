@@ -4,6 +4,7 @@ import {OptOut} from "./OptOut";
 import {Content,compose} from "./Content";
 import {api} from "./api";
 import {useLocation} from "react-router-dom";
+const Dashboard=lazy(()=>import('./Dashboard'));
 const Admin=lazy(()=>import("./Admin"));
 import { Navigate, Routes, Route } from "react-router-dom";
 
@@ -26,7 +27,7 @@ function App() {
   const [defaults]=useState(()=>compose([]))
   useEffect(()=>{
     let current=true
-    if (!/^\/admin/i.test(pathname)) api("site").then(d=>{if(current)set(compose(d.items))}).catch(()=>{})
+    if (!/^\/(admin|dashboard)/i.test(pathname)) api("site").then(d=>{if(current)set(compose(d.items))}).catch(()=>{})
     return ()=>{current=false}
   },[pathname])
   useEffect(()=>{
@@ -34,6 +35,7 @@ function App() {
     if (site || !document.head.dataset.origin) updateHead(site || defaults,pathname)
   },[site,defaults,pathname])
   if(pathname.match(/^\/admin\/?$/i)) return <Suspense fallback={<p>Loading dashboard…</p>}><Admin/></Suspense>
+  if(/^\/dashboard\/?$/i.test(pathname)) return <Suspense fallback={<p role="status">Loading dashboard…</p>}><Dashboard/></Suspense>
   if(pathname==='/unsubscribe') return <OptOut/>
   return (
     <Content.Provider value={site || defaults}>

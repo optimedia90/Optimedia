@@ -1,3 +1,4 @@
+import { customerRoutes } from './customer.js'
 import { securityHeaders, apiHeaders } from './securityHeaders.js'
 import { validPhone } from './src/contactFields.js'
 import compression from 'compression'
@@ -176,6 +177,7 @@ export function createApp(database,mailer,env) {
     await query(req.db,'DELETE FROM om_sessions WHERE digest=?',[digest(cookie(req,sessionName))])
     res.clearCookie(sessionName,cookieOptions).json({ok:true})
   })
+  customerRoutes(api)
   publicRoutes(api)
   api.use('/admin',(req,res,next)=>{ if (!req.user?.admin) fail(403); next() })
   adminRoutes(api,{address,mailer,env,limit})

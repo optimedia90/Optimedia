@@ -29,7 +29,7 @@ export function publicPages(site) {
 
 export function metadata(site, path, origin) {
   const entry = publicPages(site).get(path)
-  const privateTitle = path==='/admin'?'Admin':path==='/unsubscribe'?'Unsubscribe':'Page not found'
+  const privateTitle = path==='/dashboard'?'Customer dashboard':path==='/admin'?'Admin':path==='/unsubscribe'?'Unsubscribe':'Page not found'
   if (!entry) return {title:privateTitle+' | '+brand, tags:[]}
   const url = origin+path
   const image = /^https:\/\//i.test(entry.image || '') ? entry.image : origin+'/optimedia_logo.jpeg'

@@ -70,7 +70,8 @@ export default function CustomerLogin() {
       } else {
         const data=await api("verify",{email,code});
         setUser(data.user);
-        if (location.pathname.startsWith("/admin")) location.reload();
+        if (/^\/(admin|dashboard)\/?$/i.test(location.pathname)) location.reload();
+        else if (!data.user.admin) location.assign("/dashboard");
         setEmail("");
         setCode("");
         setNotice("");
@@ -116,6 +117,7 @@ export default function CustomerLogin() {
         : user ? <>
           <p className="flex items-center gap-2 text-sm text-emerald-800"><MailCheck size={18}/> Signed in as</p>
           <p className="mt-2 mb-6 break-all font-semibold text-slate-900">{user.email}</p>
+          <a href="/dashboard" className="block text-center text-emerald-800 font-semibold mb-5">Open dashboard</a>
           {user.admin && <a href="/admin" className="block text-center text-emerald-800 font-semibold mb-5">Open admin panel</a>}
           <button className={primary} disabled={busy} onClick={() => run("logout")}>{busy ? "Signing out…" : "Sign out"}</button>
         </> : <form onSubmit={e => { e.preventDefault(); run(sent ? "verify" : "send"); }}>

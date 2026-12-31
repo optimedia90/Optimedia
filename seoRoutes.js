@@ -63,7 +63,7 @@ export function seoRoutes(app,dist,database,env) {
     if (path.startsWith('//') || path.includes('\\')) return res.status(404).set('X-Robots-Tag','noindex').end()
     if (['/contect','/index.html'].includes(path)) return res.redirect(301,(path==='/contect'?'/contact':'/')+query)
     if (req.path!==path) return res.redirect(301,path+query)
-    const internal=['/admin','/unsubscribe'].includes(path)
+    const internal=['/admin','/dashboard','/unsubscribe'].includes(path)
     let site={seo:[],blog:[],services:[]},offline=false
     if (!internal && (path==='/' || /^\/(blog|services)\//.test(path))) {
       try { site=await content() }
