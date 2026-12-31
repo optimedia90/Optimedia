@@ -27,8 +27,8 @@ export function customerRoutes(api) {
         account.revision = row.revision
       } else if (data.email === email) {
         const { title, status, due, number, client, issued, amount, description } = data
-        if (row.kind === 'projects') account.projects.push({ id: row.ref, title, status, due })
-        if (row.kind === 'invoices') account.invoices.push({ number, client, email, status, due, issued, amount, description })
+        if (row.kind === 'projects') account.projects.push({ id: row.ref, title, status, due, progress:data.progress, milestones:data.milestones })
+        if (row.kind === 'invoices') account.invoices.push({ number, client, email, status, due, issued, amount, description, paidAt:data.paidAt })
       }
     }
     res.json(account)

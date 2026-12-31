@@ -25,6 +25,8 @@ export const fields = {
     email: 'email*',
     status: ['Planned', 'In progress', 'On hold', 'Complete'],
     due: 'date',
+    progress: 'text',
+    milestones: 'long',
     notes: 'long',
   },
   invoices: {
@@ -65,3 +67,4 @@ export const fields = {
   templates: { title: 'text*', subject: 'text*', body: 'long*' },
   campaigns: { subject: 'text*', body: 'long*' },
 }
+

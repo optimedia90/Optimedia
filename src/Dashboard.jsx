@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { FolderOpen, FileText, UserRound, Download, LogOut, ArrowUpRight } from 'lucide-react'
+import Portal, { Timeline, Payments } from './Portal'
+import { Files, MessageCircle, Wallet, FolderOpen, FileText, UserRound, Download, LogOut, ArrowUpRight } from 'lucide-react'
 import CustomerLogin from './CustomerLogin'
 import { api } from './api'
 import { validPhone } from './contactFields'
@@ -9,7 +10,7 @@ const date = value => value ? new Date(value + 'T00:00:00').toLocaleDateString('
   {day:'numeric',month:'short',year:'numeric'}) : 'Not set'
 const primary = 'inline-flex items-center justify-center gap-2 rounded-xl bg-[#031660] px-5 py-3 text-sm font-semibold text-white hover:bg-blue-900 disabled:opacity-60'
 const card = 'rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-sm'
-const tabs = [['Projects', FolderOpen], ['Invoices', FileText], ['Profile', UserRound]]
+const tabs = [['Projects', FolderOpen], ['Invoices', FileText], ['Payments', Wallet], ['Files', Files], ['Support', MessageCircle], ['Profile', UserRound]]
 
 function Badge({ status }) {
   const color = ['Paid','Complete'].includes(status) ? 'bg-emerald-50 text-emerald-800'
@@ -149,7 +150,7 @@ export default function Dashboard() {
               <div key={label}><dt className="text-sm text-blue-100">{label}</dt><dd className="mt-1 text-2xl font-bold">{value}</dd></div>)}
           </dl>
         </section>
-        <nav aria-label="Account sections" className="my-6 flex gap-2">
+        <nav aria-label="Account sections" className="my-6 grid grid-cols-3 gap-2 sm:flex sm:flex-wrap">
           {tabs.map(([name,Icon])=><button key={name} aria-pressed={tab===name} onClick={()=>select(name)}
             className={'flex flex-1 flex-col items-center justify-center gap-2 rounded-xl px-2 py-3 text-sm font-semibold sm:flex-none sm:flex-row sm:px-5 '+(tab===name?'bg-emerald-800 text-white':'bg-white text-slate-700')}>
             <Icon size={17}/>{name}</button>)}
@@ -159,9 +160,12 @@ export default function Dashboard() {
           <article key={project.id} className={card}><Badge status={project.status}/>
             <h3 className="my-3 text-xl font-bold">{project.title}</h3>
             <p className="text-sm text-slate-600">Due date · {date(project.due)}</p>
+            <Timeline project={project}/>
           </article>)}</div> : <p className={card}>No projects are linked to this email yet.</p>)}
         {tab==='Invoices' && (invoices.length ? <div className="space-y-4">{invoices.map(row=><Invoice invoice={row} key={row.number}/>)}</div>
           : <p className={card}>No invoices are linked to this email yet.</p>)}
+        {tab==='Payments' && <Payments invoices={invoices}/>}
+        {['Files','Support'].includes(tab) && <Portal key={tab} section={tab.toLowerCase()} email={account.email} projects={projects}/>}
         {tab==='Profile' && <Profile account={account} update={update} expired={expired}/>}
         <footer className="mt-8 flex flex-wrap gap-6 text-sm font-bold text-emerald-800">
           <a href="/contact#contact-form" className="flex items-center gap-1">Contact support <ArrowUpRight size={16}/></a>

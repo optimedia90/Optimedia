@@ -52,12 +52,13 @@ export function createApp(database,mailer,env) {
   const feed = instagramFeed(env.INSTAGRAM_ACCESS_TOKEN?.trim())
   api.get('/instagram', async (req,res) => res.json(await feed()))
   api.use('/admin/save',express.json({limit:'128kb'}))
-  api.use(express.json({limit:'24kb'}))
+  const json = express.json({limit:'24kb'})
+  api.use((req,res,next)=>req.path==='/portal/upload' ? next() : json(req,res,next))
   api.use(async(req,res,next)=>{
     const db=await database()
     req.db=db
     if (req.method==='POST') {
-      if (!req.body || Array.isArray(req.body)) fail(400)
+      if (req.path!=='/portal/upload' && (!req.body || Array.isArray(req.body))) fail(400)
       await limit(db,'write:'+req.ip,100,60)
       if (randomInt(30)===0) {
         for (const table of ['om_sessions','om_codes','om_limits','om_contact_dedup','om_newsletter_codes'])
@@ -177,6 +178,10 @@ export function createApp(database,mailer,env) {
     await query(req.db,'DELETE FROM om_sessions WHERE digest=?',[digest(cookie(req,sessionName))])
     res.clearCookie(sessionName,cookieOptions).json({ok:true})
   })
+  api.post('/portal/upload',(req,res,next)=>{
+    if (!req.user?.email) fail(401)
+    next()
+  },express.json({limit:'1400kb'}))
   customerRoutes(api)
   publicRoutes(api)
   api.use('/admin',(req,res,next)=>{ if (!req.user?.admin) fail(403); next() })

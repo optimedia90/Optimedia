@@ -1,3 +1,4 @@
+import { portalRoutes, notifyPortal, projectDetails, recordUpdate } from './portal.js'
 import { instagramLink } from './src/instagram.js'
 import { randomBytes } from 'node:crypto'
 import validator from 'validator'
@@ -70,6 +71,7 @@ function clean(kind, raw, address) {
     }
     result[key] = v
   }
+  if (kind === 'projects') projectDetails(result)
   if (kind === 'invoices') check(!result.due || result.due >= result.issued)
   return result
 }
@@ -96,6 +98,8 @@ export function publicRoutes(api) {
   })
 }
 export function adminRoutes(api, { address, mailer, env, limit }) {
+  const settings = {mailer,env,limit}
+  portalRoutes(api,settings,transaction)
   api.get('/admin/workspace', async (req, res) => {
     const db = req.db
     const [leads, customers, subscribers, items, delivery] = await Promise.all([
@@ -110,7 +114,7 @@ export function adminRoutes(api, { address, mailer, env, limit }) {
       ),
       rows(
         db,
-        'SELECT kind,ref,payload,revision,updated_at FROM om_workspace ORDER BY updated_at DESC',
+        'SELECT kind,ref,payload,revision,updated_at FROM om_workspace WHERE kind NOT IN (\'binary\',\'file\',\'ticket\') ORDER BY updated_at DESC',
       ),
       rows(
         db,
@@ -139,13 +143,19 @@ export function adminRoutes(api, { address, mailer, env, limit }) {
     if (['banner', 'seo'].includes(kind)) check(ref === 'home' && !remove)
     if (remove) check(publicKinds.includes(kind))
     const doc = remove ? { removed: true } : clean(kind, data, address)
-    await transaction(req.db, async (db) => {
+    const changed = await transaction(req.db, async (db) => {
       const [existing] = await rows(
         db,
         'SELECT revision,payload FROM om_workspace WHERE kind=? AND ref=? FOR UPDATE',
         [kind, ref],
       )
       check((existing?.revision ?? 0) === revision, 409)
+      const previous = existing ? JSON.parse(existing.payload) : null
+      if (kind === 'projects' && previous && previous.email !== doc.email) {
+        const files = await rows(db,"SELECT ref FROM om_workspace WHERE kind='file' AND JSON_UNQUOTE(JSON_EXTRACT(payload,'$.project'))=?",[ref])
+        check(!files.length,409)
+      }
+      const notify = recordUpdate(kind,doc,previous)
       if (kind === 'leads') {
         check(
           /^\d+$/.test(ref) &&
@@ -196,7 +206,9 @@ export function adminRoutes(api, { address, mailer, env, limit }) {
           'INSERT INTO om_workspace(kind,ref,payload) VALUES (?,?,?)',
           [kind, ref, JSON.stringify(doc)],
         )
+      return notify
     })
+    if (changed) notifyPortal(settings,doc.email,kind==='projects'?'Projects':'Invoices')
     res.json({ ok: true })
   })
   // Explicit, bounded batches. Never automatically retry an uncertain SMTP delivery.
@@ -284,3 +296,4 @@ export function adminRoutes(api, { address, mailer, env, limit }) {
     res.json({ ok: true })
   })
 }
+

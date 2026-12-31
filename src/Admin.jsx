@@ -1,3 +1,4 @@
+import Portal, { Payments } from './Portal'
 import { instagramLink } from './instagram.js'
 import { useState, useEffect, useRef } from 'react'
 import {
@@ -38,6 +39,9 @@ const nav = {
   customers: Users,
   projects: Briefcase,
   invoices: Receipt,
+  payments: Receipt,
+  files: Download,
+  support: MessageCircle,
   banner: Globe,
   subscribers: Mail,
   activity: Clock,
@@ -45,6 +49,8 @@ const nav = {
   templates: FileText,
 }
 const labels = {
+  progress: 'Progress (0–99%, Complete sets 100%, Planned sets 0%)',
+  milestones: 'Customer timeline · One per line, e.g. 2027-01-15 Design or [x] 2027-01-10 Brief',
   permalink: 'Instagram post or reel URL',
   overview: 'Overview',
   activity: 'Activity History',
@@ -587,11 +593,12 @@ function Editor({
             const props = {
               value: form[k],
               name: k,
-              disabled: locked,
+              disabled: locked || (k==='progress' && ['Complete','Planned'].includes(form.status)),
               required: t.includes('*'),
               maxLength:
                 type === 'long' ? 15000 : ['image', 'url'].includes(type) ? 2048 : 254,
-              onChange: (e) => change({ ...form, [k]: e.target.value }),
+              onChange: (e) => change({ ...form, [k]: e.target.value,
+                ...(kind==='projects' && k==='status' ? {progress:e.target.value==='Complete'?'100':e.target.value==='Planned'||form.progress==='100'?'0':form.progress} : {}) }),
             }
             return (
               <label key={k}>
@@ -619,7 +626,7 @@ function Editor({
                     }
                     step={k === 'amount' ? '0.01' : undefined}
                     pattern={
-                      type === 'slug' ? '[a-z0-9]+(-[a-z0-9]+)*' : undefined
+                      k === 'progress' ? (form.status==='Complete'?'100|[0-9]{1,2}':'[0-9]|[1-9][0-9]') : type === 'slug' ? '[a-z0-9]+(-[a-z0-9]+)*' : undefined
                     }
                     placeholder={
                       type === 'slug' ? 'lowercase-words-with-hyphens' : ''
@@ -730,10 +737,14 @@ function Editor({
               </button>
             )}
             {kind === 'invoices' && r.ref && (
+              <><button type="button" onClick={async()=>{
+                try { await (await import('./invoicePdf')).downloadInvoice(r) }
+                catch {warn('Could not create the PDF.')}
+              }}>Download PDF</button>
               <button type="button" onClick={() => window.print()}>
                 <Printer />
                 Print saved invoice
-              </button>
+              </button></>
             )}
             {site && r.ref && !['banner', 'seo'].includes(kind) && (
               <button
@@ -939,6 +950,8 @@ export default function Admin() {
           </div>
         )}
         {data ? (
+          ['files','support'].includes(kind) ? <Portal key={kind+seq.current} staff section={kind} projects={data.projects}/> :
+          kind==='payments' ? <Payments invoices={data.invoices}/> :
           kind === 'activity' ? <ActivityHistory key={seq.current}/> : kind === 'overview' ? (
             <Overview {...{ data, go, edit }} />
           ) : (
@@ -962,3 +975,4 @@ export default function Admin() {
     </div>
   )
 }
+
