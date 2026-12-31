@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -11,7 +12,7 @@ export default function ProjectCard({ project }) {
       {/* Image */}
 
       <div className="overflow-hidden rounded-[30px]">
-        <img
+        <img loading="lazy" decoding="async"
           src={project.image}
           alt={project.title}
           className="h-[520px] w-full object-cover transition duration-700 group-hover:scale-110"
@@ -28,7 +29,7 @@ export default function ProjectCard({ project }) {
 
         <div className="bg-white rounded-3xl p-6 shadow-2xl transition duration-300 group-hover:-translate-y-3">
 
-          <span className="text-emerald-600 font-semibold">
+          <span className="text-[#04704f] font-semibold">
             {project.category}
           </span>
 
@@ -36,9 +37,13 @@ export default function ProjectCard({ project }) {
             {project.title}
           </h3>
 
-          <button className="mt-6 flex h-12 w-12 items-center justify-center rounded-full bg-[#050865] text-white transition duration-300 hover:bg-[#059669]">
+          <Link
+            to={`/contact?service=${encodeURIComponent(project.category)}#contact-form`}
+            aria-label={`Enquire about a project like ${project.title}`}
+            title="Discuss a similar project"
+            className="mt-6 flex h-12 w-12 items-center justify-center rounded-full bg-[#050865] text-white transition duration-300 hover:bg-[#059669]">
             <ArrowUpRight size={22} />
-          </button>
+          </Link>
 
         </div>
 

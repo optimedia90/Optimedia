@@ -36,23 +36,23 @@ const socialRenderers = {
 
 // ---- Skill chip color tokens (subtle tinted squares, no brand logos) ----
 const skillTokens = {
-  HTML: { bg: "#FDE9E4", fg: "#DD5C3C" },
+  HTML: { bg: "#FDE9E4", fg: "#A33720" },
   CSS: { bg: "#E3EEFD", fg: "#2E63C9" },
-  JavaScript: { bg: "#FDF3D6", fg: "#B78A0B" },
-  React: { bg: "#E4F6FB", fg: "#1AA6C9" },
-  "Tailwind CSS": { bg: "#E1F5F0", fg: "#0E9F82" },
+  JavaScript: { bg: "#FDF3D6", fg: "#805C00" },
+  React: { bg: "#E4F6FB", fg: "#08657D" },
+  "Tailwind CSS": { bg: "#E1F5F0", fg: "#076954" },
   "Premiere Pro": { bg: "#E9E4FB", fg: "#5B3FD1" },
   "After Effects": { bg: "#E9E4FB", fg: "#7A3FD1" },
   "DaVinci Resolve": { bg: "#E4E9FB", fg: "#3F55D1" },
-  SEO: { bg: "#E1F5F0", fg: "#0E9F82" },
-  "Google Ads": { bg: "#FDE9E4", fg: "#DD5C3C" },
+  SEO: { bg: "#E1F5F0", fg: "#076954" },
+  "Google Ads": { bg: "#FDE9E4", fg: "#A33720" },
   "Social Ads": { bg: "#E3EEFD", fg: "#2E63C9" },
-  Cinematography: { bg: "#FDF3D6", fg: "#B78A0B" },
-  Lighting: { bg: "#FDE9E4", fg: "#DD5C3C" },
+  Cinematography: { bg: "#FDF3D6", fg: "#805C00" },
+  Lighting: { bg: "#FDE9E4", fg: "#A33720" },
   "Color Grading": { bg: "#E9E4FB", fg: "#5B3FD1" },
   Photoshop: { bg: "#E4E9FB", fg: "#3F55D1" },
-  Illustrator: { bg: "#FDF0E4", fg: "#D1793F" },
-  Figma: { bg: "#FDE9F3", fg: "#D13F97" },
+  Illustrator: { bg: "#FDF0E4", fg: "#934816" },
+  Figma: { bg: "#FDE9F3", fg: "#A12472" },
 };
 
 const roleIcon = {
@@ -65,48 +65,7 @@ const roleIcon = {
 
 // ---- Team data ----
 // Note: added a 5th member (Graphic Designer) since you asked for 5 cards but only listed 4 roles.
-const teamMembers = [
-  {
-    id: 1,
-    name: "Aarav Sharma",
-    role: "Web Developer",
-    image: "https://images.unsplash.com/photo-1568602471122-7832951cc4c5?auto=format&fit=crop&q=80&w=500",
-    skills: ["HTML", "CSS", "JavaScript", "React"],
-    socials: ["facebook", "linkedin", "instagram", "dribbble"],
-  },
-  {
-    id: 2,
-    name: "Priya Verma",
-    role: "Video Editor",
-    image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=500",
-    skills: ["Premiere Pro", "After Effects", "DaVinci Resolve"],
-    socials: ["facebook", "linkedin", "instagram", "dribbble"],
-  },
-  {
-    id: 3,
-    name: "Rohan Mehta",
-    role: "Digital Marketing Expert",
-    image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=500",
-    skills: ["SEO", "Google Ads", "Social Ads"],
-    socials: ["facebook", "linkedin", "instagram", "dribbble"],
-  },
-  {
-    id: 4,
-    name: "Kabir Singh",
-    role: "Videographer & Editor",
-    image: "https://images.unsplash.com/photo-1601412436009-d964bd02edbc?auto=format&fit=crop&q=80&w=500",
-    skills: ["Cinematography", "Lighting", "Premiere Pro"],
-    socials: ["facebook", "linkedin", "instagram", "dribbble"],
-  },
-  {
-    id: 5,
-    name: "Ananya Joshi",
-    role: "Graphic Designer",
-    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=500",
-    skills: ["Photoshop", "Illustrator", "Figma"],
-    socials: ["facebook", "linkedin", "instagram", "dribbble"],
-  },
-];
+import {useSite} from "./Content";
 
 // Responsive visible-card count: 1 on mobile, 2 on tablets, 3 on desktop
 function useVisibleCount() {
@@ -130,8 +89,9 @@ function useVisibleCount() {
 export default function TeamSection() {
   const [startIndex, setStartIndex] = useState(0);
   const [direction, setDirection] = useState(1);
+  const {team:teamMembers}=useSite();
   const total = teamMembers.length;
-  const visibleCount = useVisibleCount();
+  const visibleCount = Math.min(total,useVisibleCount());
 
   const handleNext = () => {
     setDirection(1);
@@ -155,6 +115,7 @@ export default function TeamSection() {
   };
 
   // Always compute exactly visibleCount cards, wrapping around the array
+  if (!total) return null;
   const visibleMembers = Array.from({ length: visibleCount }, (_, i) => teamMembers[(startIndex + i) % total]);
 
   return (
@@ -176,14 +137,14 @@ export default function TeamSection() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 w-full">
         {/* Header */}
         <div className="text-center flex flex-col items-center mb-16 relative">
-          <span className="text-[#059669] font-extrabold text-sm uppercase tracking-[0.2em] mb-2 flex items-center gap-1.5">
+          <span className="text-[#04704f] font-extrabold text-sm uppercase tracking-[0.2em] mb-2 flex items-center gap-1.5">
             <span>✱</span> Our Team
           </span>
           <h2 className="text-4xl sm:text-5xl font-extrabold text-[#001147] tracking-tight">
             Meet The Experts
           </h2>
           <div className="w-12 h-[3px] bg-[#059669] rounded-full mt-4" />
-          <p className="text-gray-400 text-sm sm:text-base max-w-xl mt-5 leading-relaxed">
+          <p className="text-gray-600 text-sm sm:text-base max-w-xl mt-5 leading-relaxed">
             A passionate team of professionals committed to delivering innovative
             solutions and driving your business forward.
           </p>
@@ -232,13 +193,13 @@ export default function TeamSection() {
                       <div className="relative mb-5">
                         <div className="absolute inset-x-6 bottom-0 h-16 sm:h-20 bg-[#EAF7EF] rounded-t-full -z-0" />
                         <div className="relative w-32 h-32 sm:w-40 sm:h-40 lg:w-44 lg:h-44 rounded-full overflow-hidden bg-white p-1.5 border border-emerald-100 shadow-sm">
-                          <img
+                          <img loading="lazy" decoding="async"
                             src={member.image}
                             alt={member.name}
                             className="w-full h-full object-cover rounded-full"
                           />
                         </div>
-                        <div className="absolute bottom-1 right-1 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#059669] text-white flex items-center justify-center shadow-md border-2 border-white">
+                        <div className="absolute bottom-1 right-1 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#04704f] text-white flex items-center justify-center shadow-md border-2 border-white">
                           <RoleIcon size={14} className="sm:hidden" />
                           <RoleIcon size={16} className="hidden sm:block" />
                         </div>
@@ -247,12 +208,12 @@ export default function TeamSection() {
                       <h3 className="text-lg sm:text-xl font-extrabold text-[#001147] tracking-tight">
                         {member.name}
                       </h3>
-                      <p className="text-[#059669] text-xs font-bold tracking-wide mt-1">
+                      <p className="text-[#04704f] text-xs font-bold tracking-wide mt-1">
                         {member.role}
                       </p>
                       <div className="w-10 h-[2px] bg-slate-100 rounded-full mt-4 mb-4" />
 
-                      <p className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.15em] mb-2.5">
+                      <p className="text-[10px] font-bold text-slate-600 uppercase tracking-[0.15em] mb-2.5">
                         Skills
                       </p>
                       <div className="flex flex-wrap items-center justify-center gap-2 mb-5">
@@ -277,7 +238,7 @@ export default function TeamSection() {
                           return (
                             <div
                               key={platform}
-                              className="w-8 h-8 rounded-xl bg-[#F4FBF7] border border-slate-100 flex items-center justify-center text-[#001147]/80 transition-transform hover:scale-105 hover:text-[#059669] cursor-pointer"
+                              className="w-8 h-8 rounded-xl bg-[#F4FBF7] border border-slate-100 flex items-center justify-center text-[#001147]/80 transition-transform hover:scale-105 hover:text-[#04704f] cursor-pointer"
                             >
                               <Icon />
                             </div>
@@ -293,7 +254,7 @@ export default function TeamSection() {
         </div>
 
         {/* Dots indicator */}
-        <div className="flex items-center justify-center gap-2 mt-10">
+        <div className="flex flex-wrap items-center justify-center gap-1 mt-10">
           {teamMembers.map((member, i) => (
             <button
               key={member.id}
@@ -302,10 +263,14 @@ export default function TeamSection() {
                 setStartIndex(i);
               }}
               aria-label={`Go to ${member.name}`}
-              className={`h-2 rounded-full transition-all duration-300 ${
-                i === startIndex ? "w-6 bg-[#059669]" : "w-2 bg-slate-200 hover:bg-slate-300"
-              }`}
-            />
+              type="button"
+              aria-pressed={i === startIndex}
+              className="group grid h-8 w-8 shrink-0 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-800"
+            >
+              <span aria-hidden="true" className={`h-2 rounded-full transition-all duration-300 ${
+                i === startIndex ? "w-6 bg-[#047857]" : "w-2 bg-slate-500 group-hover:bg-slate-700"
+              }`} />
+            </button>
           ))}
         </div>
       </div>

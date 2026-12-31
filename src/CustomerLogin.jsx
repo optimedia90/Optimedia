@@ -17,11 +17,28 @@ export default function CustomerLogin() {
   const [seconds, setSeconds] = useState(0);
   const [notice, setNotice] = useState("");
 
+  const checkId = useRef(0);
+  function refreshSession() {
+    const id = ++checkId.current;
+    api("me").then(data => {
+      if (id !== checkId.current) return;
+      setUser(data.user);
+      setEnabled(data.loginEnabled);
+    }).catch(() => {
+      if (id === checkId.current) setEnabled(false);
+    });
+  }
+
   useEffect(() => {
-    let live=true;
-    api("me").then(data=>{if(live){setUser(data.user);setEnabled(data.loginEnabled)}})
-      .catch(()=>{if(live)setEnabled(false)});
-    return ()=>{live=false};
+    refreshSession();
+    const recheck = () => {
+      if (!dialog.current?.open) refreshSession();
+    };
+    window.addEventListener("focus", recheck);
+    return () => {
+      ++checkId.current;
+      window.removeEventListener("focus", recheck);
+    };
   }, []);
 
   useEffect(() => {
@@ -34,6 +51,7 @@ export default function CustomerLogin() {
     if (busy || (!enabled && action !== "logout")) return;
     setError("");
     setNotice("");
+    ++checkId.current;
     setBusy(true);
     try {
       if (action === "logout") {
@@ -52,6 +70,8 @@ export default function CustomerLogin() {
       } else {
         const data=await api("verify",{email,code});
         setUser(data.user);
+        if (/^\/(admin|dashboard)\/?$/i.test(location.pathname)) location.reload();
+        else if (!data.user.admin) location.assign("/dashboard");
         setEmail("");
         setCode("");
         setNotice("");
@@ -69,10 +89,16 @@ export default function CustomerLogin() {
 
   return <>
     <button type="button" aria-haspopup="dialog" aria-label={user ? "My account" : "Customer login"}
-      onClick={() => dialog.current.showModal()}
+      onClick={() => {
+        if (!busy && !sent) {
+          setEnabled(null);
+          refreshSession();
+        }
+        dialog.current.showModal();
+      }}
       className="inline-flex items-center gap-1.5 rounded-full border border-[#050865]/30 px-3 py-2.5 text-sm font-semibold text-[#050865] hover:bg-white lg:px-4">
       <UserRound size={17} aria-hidden="true" />
-      <span className="max-[370px]:sr-only">{user ? "Account" : <><span className="hidden lg:inline">Customer </span>Login</>}</span>
+      <span className="max-[370px]:sr-only">{enabled === null ? "Account…" : user ? "Account" : <><span className="hidden lg:inline">Customer </span>Login</>}</span>
     </button>
     <dialog ref={dialog} aria-labelledby="customer-title" onClose={() => { setCode(""); setError(""); }}
       className="fixed inset-0 m-auto w-[min(92vw,430px)] max-h-[90dvh] overflow-auto rounded-3xl bg-white p-0 text-slate-700 shadow-2xl backdrop:bg-slate-950/50 backdrop:backdrop-blur-sm">
@@ -91,6 +117,7 @@ export default function CustomerLogin() {
         : user ? <>
           <p className="flex items-center gap-2 text-sm text-emerald-800"><MailCheck size={18}/> Signed in as</p>
           <p className="mt-2 mb-6 break-all font-semibold text-slate-900">{user.email}</p>
+          <a href="/dashboard" className="block text-center text-emerald-800 font-semibold mb-5">Open dashboard</a>
           {user.admin && <a href="/admin" className="block text-center text-emerald-800 font-semibold mb-5">Open admin panel</a>}
           <button className={primary} disabled={busy} onClick={() => run("logout")}>{busy ? "Signing out…" : "Sign out"}</button>
         </> : <form onSubmit={e => { e.preventDefault(); run(sent ? "verify" : "send"); }}>

@@ -75,43 +75,25 @@ export const smartIdeas = [
   {
     id: 1,
     image: SmartIdea1,
-    title: "Money & Financial",
-    description:
-      "We are 100+ professional software engineers with 10 years of experience.",
-    features: [
-      "Data Analytics",
-      "ICO Management",
-      "Site Program",
-      "Visual Designing",
-    ],
+    title: "Local SEO",
+    description: "Help nearby customers find your business when they search online.",
+    features: ["Keyword Research","Local Listings","On-page SEO","Search Reports"],
   },
 
   {
     id: 2,
     image: SmartIdea4,
-    title: "Creative Solution",
-    description:
-      "We are 100+ professional software engineers with 10 years of experience.",
-    features: [
-      "Data Analytics",
-      "ICO Management",
-      "Site Program",
-      "Visual Designing",
-    ],
+    title: "Creative Design",
+    description: "Give your products a consistent look across your website and social media.",
+    features: ["Brand Identity","Product Photography","Video Editing","Social Media Posts"],
   },
 
   {
     id: 3,
     image: SmartIdea3,
-    title: "Leading Digitals",
-    description:
-      "We are 100+ professional software engineers with 10 years of experience.",
-    features: [
-      "Data Analytics",
-      "ICO Management",
-      "Site Program",
-      "Visual Designing",
-    ],
+    title: "Web Development",
+    description: "Make it easy for visitors to browse products and contact your team.",
+    features: ["Mobile Design","Product Pages","Contact Forms","Online Stores"],
   },
 ];
 
@@ -124,23 +106,23 @@ export const digitalCampaignStats = [
   {
     id: 1,
     type: "stat-card",
-    title: "Abandoned Cart Rate",
-    value: "65%",
-    description: "Recovered Via Automation",
+    title: "Website Traffic",
+    value: "Visits",
+    description: "Where visitors come from",
   },
   {
     id: 2,
     type: "stat-card",
-    title: "Email Open Rates",
-    value: "95%",
-    description: "With Targeted Flows",
+    title: "Lead Generation",
+    value: "Leads",
+    description: "Calls and form enquiries",
   },
   {
     id: 3,
     type: "stat-card",
-    title: "Average Ad ROI",
-    value: "30X",
-    description: "Using Scale Strategies",
+    title: "Online Purchases",
+    value: "Sales",
+    description: "Orders from each campaign",
   }
 ];
 

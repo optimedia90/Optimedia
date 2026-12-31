@@ -33,7 +33,7 @@ export default function FloatingActions() {
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 
   return (
-    <div className="fixed bottom-5 right-5 z-[9999] flex flex-col items-center gap-3 sm:bottom-7 sm:right-7">
+    <div className="fixed bottom-5 right-5 z-30 flex flex-col items-center gap-3 sm:bottom-7 sm:right-7">
       <a
         href={whatsappUrl}
         target="_blank"

@@ -14,7 +14,7 @@ export const pricingSlides = [
     price: 450,
     period: "year",
     features: ["Social Media Strategy", "Content Creation", "Performance Analytics"],
-    ctaLabel: "LEARN MORE",
+    ctaLabel: "Get a Social Media Quote",
     image: socialMediaImg, // replace with: socialMediaImg
   },
   {

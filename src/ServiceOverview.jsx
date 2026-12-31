@@ -98,7 +98,7 @@ const iconMap = {
             </div>
 
             <Link
-              to="/contact"
+              to={`/contact?service=${encodeURIComponent(service.title)}#contact-form`}
               className="mt-10 inline-flex rounded-full bg-[#050865] px-8 py-4 font-semibold text-white transition hover:bg-[#008751]"
             >
               Get Free Consultation

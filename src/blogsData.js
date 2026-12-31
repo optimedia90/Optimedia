@@ -6,9 +6,9 @@ export const blogPostsData = [
   {
     id: 1,
     slug: "how-to-bring-fold-to-your-startup-company",
-    title: "How To Bring Fold To Your Startup Company With Smart Digital Strategy",
+    title: "How to Choose Your Startup’s First Marketing Channel",
     description:
-      "Most startups don't fail because the product is bad — they fail because nobody hears about it. Here's how to fix that.",
+      "Learn how to choose a marketing channel, test your message and use customer feedback on a small budget.",
     image:
       "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&q=80&w=1200",
     date: "31",
@@ -25,7 +25,7 @@ export const blogPostsData = [
   {
     id: 2,
     slug: "everything-about-build-apartment",
-    title: "You Should Know Everything About Marketing a New Residential Project",
+    title: "How to Market a New Residential Project",
     description:
       "Selling apartments before they're built takes more than a good brochure — it takes a marketing system buyers can trust.",
     image:

@@ -2,10 +2,11 @@ import CustomerLogin from "./CustomerLogin";
 import React, { useEffect, useState } from "react";
 import { ChevronDown, ArrowRight, Menu, X } from "lucide-react";
 import { NavLink, Link, useLocation } from "react-router-dom";
-import { services } from "./MainServices";
+import {useSite} from "./Content";
 import SidebarBg from "./mobileHeroBgForServices.png";
 
 export default function Navbar() {
+ const {services}=useSite();
   const location = useLocation();
   const [isOpen, setIsOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
@@ -49,7 +50,7 @@ export default function Navbar() {
   />
   <span className="flex flex-col leading-tight">
     <span className="text-[#001147] text-base sm:text-lg font-black tracking-tight uppercase">Optimedia</span>
-    <span className="text-[#008751] text-[10px] sm:text-xs font-bold tracking-[0.25em] uppercase">Solutions</span>
+    <span className="text-[#04704f] text-[10px] sm:text-xs font-bold tracking-[0.25em] uppercase">Solutions</span>
   </span>
 </Link>
 
@@ -60,7 +61,7 @@ export default function Navbar() {
   className={({ isActive }) =>
     `transition ${
       isActive
-        ? "text-[#008751] font-semibold"
+        ? "text-[#04704f] font-semibold"
         : "hover:text-[#050865]"
     }`
   }
@@ -72,7 +73,7 @@ export default function Navbar() {
   to="/about"
   className={({ isActive }) =>
     isActive
-      ? "text-[#008751] font-semibold"
+      ? "text-[#04704f] font-semibold"
       : "hover:text-[#050865]"
   }
 >
@@ -110,7 +111,7 @@ export default function Navbar() {
   onClick={() => {
     setServicesOpen(false);
   }}
-  className="block rounded-xl px-4 py-3 text-slate-700 hover:bg-[#f0fdf4] hover:text-[#008751]"
+  className="block rounded-xl px-4 py-3 text-slate-700 hover:bg-[#f0fdf4] hover:text-[#04704f]"
 >
   {service.title}
 </NavLink>
@@ -125,7 +126,7 @@ export default function Navbar() {
   to="/blog"
   className={({ isActive }) =>
     isActive
-      ? "text-[#008751] font-semibold"
+      ? "text-[#04704f] font-semibold"
       : "hover:text-[#050865] transition"
   }
 >
@@ -133,10 +134,10 @@ export default function Navbar() {
 </NavLink>
 
             <NavLink
-  to="/contect"
+  to="/contact"
   className={({ isActive }) =>
     isActive
-      ? "text-[#008751] font-semibold"
+      ? "text-[#04704f] font-semibold"
       : "hover:text-[#050865]"
   }
 >
@@ -148,7 +149,7 @@ export default function Navbar() {
          <div className="flex items-center gap-3 max-lg:ml-auto max-lg:mr-2">
   <CustomerLogin />
   <Link
-    to="/contect#contact-form"
+    to="/contact#contact-form"
     className="hidden lg:flex items-center gap-2 rounded-full bg-[#050865] px-6 py-3 text-white transition hover:bg-[#059669]"
   >
     Get Quote
@@ -231,7 +232,7 @@ export default function Navbar() {
       <NavLink
         to="/"
         onClick={() => setIsOpen(false)}
-        className={({ isActive }) => `group flex items-center rounded-xl px-4 py-3.5 text-[15px] transition-all duration-200 ${isActive ? "bg-white text-[#050865] font-semibold shadow-sm ring-1 ring-[#050865]/5" : "text-slate-700 hover:bg-white/80 hover:text-[#008751]"}`}
+        className={({ isActive }) => `group flex items-center rounded-xl px-4 py-3.5 text-[15px] transition-all duration-200 ${isActive ? "bg-white text-[#050865] font-semibold shadow-sm ring-1 ring-[#050865]/5" : "text-slate-700 hover:bg-white/80 hover:text-[#04704f]"}`}
       >
         Home
       </NavLink>
@@ -239,7 +240,7 @@ export default function Navbar() {
       <NavLink
         to="/about"
         onClick={() => setIsOpen(false)}
-        className={({ isActive }) => `group flex items-center rounded-xl px-4 py-3.5 text-[15px] transition-all duration-200 ${isActive ? "bg-white text-[#050865] font-semibold shadow-sm ring-1 ring-[#050865]/5" : "text-slate-700 hover:bg-white/80 hover:text-[#008751]"}`}
+        className={({ isActive }) => `group flex items-center rounded-xl px-4 py-3.5 text-[15px] transition-all duration-200 ${isActive ? "bg-white text-[#050865] font-semibold shadow-sm ring-1 ring-[#050865]/5" : "text-slate-700 hover:bg-white/80 hover:text-[#04704f]"}`}
       >
         About Us
       </NavLink>
@@ -278,7 +279,7 @@ export default function Navbar() {
             setMobileServicesOpen(false);
             setServicesOpen(false);
           }}
-          className={({ isActive }) => `block rounded-lg px-4 py-3 text-sm transition-all duration-200 ${isActive ? "bg-emerald-50 font-semibold text-[#008751]" : "text-slate-600 hover:bg-white hover:text-[#008751]"}`}
+          className={({ isActive }) => `block rounded-lg px-4 py-3 text-sm transition-all duration-200 ${isActive ? "bg-emerald-50 font-semibold text-[#04704f]" : "text-slate-600 hover:bg-white hover:text-[#04704f]"}`}
         >
           {service.title}
         </NavLink>
@@ -292,15 +293,15 @@ export default function Navbar() {
       <NavLink
         to="/blog"
         onClick={() => setIsOpen(false)}
-        className={({ isActive }) => `block rounded-xl px-4 py-3.5 text-[15px] transition-all duration-200 ${isActive ? "bg-white text-[#050865] font-semibold shadow-sm ring-1 ring-[#050865]/5" : "text-slate-700 hover:bg-white/80 hover:text-[#008751]"}`}
+        className={({ isActive }) => `block rounded-xl px-4 py-3.5 text-[15px] transition-all duration-200 ${isActive ? "bg-white text-[#050865] font-semibold shadow-sm ring-1 ring-[#050865]/5" : "text-slate-700 hover:bg-white/80 hover:text-[#04704f]"}`}
       >
         Blog
       </NavLink>
 
       <NavLink
-        to="/contect"
+        to="/contact"
         onClick={() => setIsOpen(false)}
-        className={({ isActive }) => `block rounded-xl px-4 py-3.5 text-[15px] transition-all duration-200 ${isActive ? "bg-white text-[#050865] font-semibold shadow-sm ring-1 ring-[#050865]/5" : "text-slate-700 hover:bg-white/80 hover:text-[#008751]"}`}
+        className={({ isActive }) => `block rounded-xl px-4 py-3.5 text-[15px] transition-all duration-200 ${isActive ? "bg-white text-[#050865] font-semibold shadow-sm ring-1 ring-[#050865]/5" : "text-slate-700 hover:bg-white/80 hover:text-[#04704f]"}`}
       >
         Contact Us
       </NavLink>
@@ -311,7 +312,7 @@ export default function Navbar() {
 
     <div className="absolute bottom-0 left-0 right-0 border-t border-white/80 bg-white/75 p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] backdrop-blur-xl">
       <Link
-        to="/contect#contact-form"
+        to="/contact#contact-form"
         onClick={() => setIsOpen(false)}
         className="group flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#050865] to-[#111a83] px-6 py-4 font-semibold text-white shadow-[0_10px_25px_rgba(5,8,101,0.22)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_rgba(5,8,101,0.28)] active:scale-[0.98]"
       >

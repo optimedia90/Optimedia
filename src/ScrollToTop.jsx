@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 export default function ScrollToTop() {
-  const { pathname, hash, search } = useLocation();
+  const { pathname, hash, search, key } = useLocation();
 
   useEffect(() => {
     // Case 1: Agar URL me hash anchor hai (e.g., #contact-form)
@@ -58,7 +58,7 @@ export default function ScrollToTop() {
       window.scrollTo(0, 0);
     }
     
-  }, [pathname, hash, search]); // Suno jab path, query params, ya hash badle
+  }, [pathname, hash, search, key]); // Suno jab path, query params, ya hash badle
 
   return null;
 }

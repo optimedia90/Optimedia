@@ -7,13 +7,15 @@ import { Navigation, Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 
-import { services } from "./servicesData";
+import {useSite} from "./Content";
 
 export default function ServicesSection() {
+ const {featured:services}=useSite();
   const swiperRef = useRef(null);
 
   return (
     <section className="relative pt-10 pb-20 bg-[#f0fdf4] from-[#fbf4ed]/60 via-white to-white overflow-hidden">
+      <h2 className="sr-only">Our services</h2>
       {/* Background Decor */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-orange-100/20 blur-3xl -z-10" />
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-slate-100/50 blur-3xl -z-10" />
@@ -26,16 +28,16 @@ export default function ServicesSection() {
           <button
             onClick={() => swiperRef.current?.slidePrev()}
             className="absolute left-0 top-1/2 -translate-x-5 md:-translate-x-7 -translate-y-1/2 z-30 w-11 h-11 md:w-16 md:h-16 rounded-full bg-[#292c7d] text-white flex items-center justify-center hover:bg-[#059669] active:scale-95 duration-300 shadow-xl cursor-pointer"
-            aria-label="Previous slide"
+            aria-label="Previous service"
           >
             <ArrowLeft className="w-5 h-5 md:w-6 md:h-6" />
           </button>
 
           {/* Right Arrow (Desktop + Mobile Responsive Interface unified) */}
           <button
-            onClick={() => swiperRef.current?.slidePrev()}
+            onClick={() => swiperRef.current?.slideNext()}
             className="absolute right-0 top-1/2 translate-x-5 md:translate-x-7 -translate-y-1/2 z-30 w-11 h-11 md:w-16 md:h-16 rounded-full bg-[#292c7d] text-white flex items-center justify-center hover:bg-[#059669] active:scale-95 duration-300 shadow-xl cursor-pointer"
-            aria-label="Next slide"
+            aria-label="Next service"
           >
             <ArrowRight className="w-5 h-5 md:w-6 md:h-6" />
           </button>
@@ -75,6 +77,9 @@ export default function ServicesSection() {
                     <div className="h-36 flex items-center justify-center mb-8 w-full">
                       <img
                         src={item.image}
+                        loading="lazy"
+                        decoding="async"
+                        fetchPriority="low"
                         alt={item.title}
                         className="h-42 max-w-[85%] object-contain transition-transform duration-300 group-hover:scale-105"
                       />
@@ -86,7 +91,7 @@ export default function ServicesSection() {
                     </h3>
 
                     {/* Description body string */}
-                    <p className="mt-4 text-slate-400 font-medium text-sm sm:text-base leading-relaxed max-w-[260px] mx-auto">
+                    <p className="mt-4 text-slate-600 font-medium text-sm sm:text-base leading-relaxed max-w-[260px] mx-auto">
                       {item.description}
                     </p>
                   </div>

@@ -11,7 +11,7 @@ import FeatureImgBackground from "./Project3.webp";
 export default function WhyChooseUsSection() {
   
   const renderIcon = (id) => {
-    const props = { size: 22, className: "text-[#059669]" }; // Match icon with dark navy
+    const props = { size: 22, className: "text-[#04704f]" }; // Match icon with dark navy
     if (id === 1) return <Code2 {...props} />;
     if (id === 2) return <PenTool {...props} />;
     return <UserCheck {...props} />;
@@ -46,17 +46,17 @@ export default function WhyChooseUsSection() {
             className="lg:col-span-6 flex flex-col items-start space-y-6 order-2 lg:order-1"
           >
             {/* Emerald Green Badge (#008751) */}
-            <span className="text-[#008751] font-extrabold text-sm uppercase tracking-[0.2em] flex items-center gap-1.5">
+            <span className="text-[#04704f] font-extrabold text-sm uppercase tracking-[0.2em] flex items-center gap-1.5">
               <span>✱</span> Why Choose Us
             </span>
 
             {/* EXACT IMAGE TEXT COLOR: Deep Midnight Navy Blue (#001147) */}
             <h2 className="text-3xl sm:text-4.5xl lg:text-5xl font-extrabold text-[#001147] tracking-tight leading-[1.15]">
-              Right Reason Choose <br />Our Digital Expertise
+              Why Choose <br />OptiMedia Solutions?
             </h2>
 
-            <p className="text-gray-500 text-sm sm:text-base leading-relaxed max-w-xl font-normal">
-              We combine advanced consumer insights, data analytics, and high-impact creatives to build customer acquisition channels. Our focus is simple: less guesswork, more conversions, and transparent scaling for your brand.
+            <p className="text-gray-600 text-sm sm:text-base leading-relaxed max-w-xl font-normal">
+              Our designers, developers and marketers work together so customers see the same offer in your ads, on your website and across social media.
             </p>
 
             {/* Features List */}
@@ -69,10 +69,10 @@ export default function WhyChooseUsSection() {
                   
                   <div className="space-y-1">
                     {/* Hover text changes to Deep Navy instead of Orange */}
-                    <h3 className="text-lg font-bold text-[#001147] tracking-tight transition-colors duration-300 group-hover:text-[#008751]">
+                    <h3 className="text-lg font-bold text-[#001147] tracking-tight transition-colors duration-300 group-hover:text-[#04704f]">
                       {feature.title}
                     </h3>
-                    <p className="text-gray-400 text-sm leading-relaxed max-w-md font-medium">
+                    <p className="text-gray-600 text-sm leading-relaxed max-w-md font-medium">
                       {feature.description}
                     </p>
                   </div>
@@ -86,7 +86,7 @@ export default function WhyChooseUsSection() {
     to="/about"
     className="group flex w-full items-center justify-center gap-3 rounded-full bg-[#001147] px-8 py-4 text-sm font-extrabold uppercase tracking-wider text-white shadow-lg shadow-blue-950/10 transition-all duration-300 ease-out hover:bg-[#008751] sm:w-auto"
   >
-    <span>Learn More</span>
+    <span>Why OptiMedia?</span>
 
     <ArrowRight
       size={16}
@@ -102,7 +102,7 @@ export default function WhyChooseUsSection() {
               {[...Array(25)].map((_, i) => <div key={i} className="w-1.5 h-1.5 rounded-full bg-slate-400" />)}
             </div>
 
-            <div className="text-[#008751] absolute left-[5%] top-1/2 -translate-y-1/2 opacity-80 hidden sm:block pointer-events-none z-20">
+            <div className="text-[#04704f] absolute left-[5%] top-1/2 -translate-y-1/2 opacity-80 hidden sm:block pointer-events-none z-20">
               <svg width="60" height="90" viewBox="0 0 60 90" fill="none" className="animate-[pulse_3s_infinite]">
                 <path d="M10 80 C 40 70, 15 20, 50 10" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" fill="none" />
                 <path d="M43 18 L 50 10 L 41 6" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" fill="none" />
@@ -113,14 +113,14 @@ export default function WhyChooseUsSection() {
               initial={{ opacity: 0, x: 40 }} whileInView={{ opacity: 1, x: 0 }}
               className="absolute right-0 top-0 w-[55%] sm:w-[52%] aspect-[4/5] rounded-[30px] overflow-hidden shadow-[0_15px_45px_rgba(0,11,71,0.05)] border border-white/80 z-10"
             >
-              <img src={FeatureImgBackground} alt="Workspace" className="w-full h-full object-cover" />
+              <img loading="lazy" decoding="async" src={FeatureImgBackground} alt="Workspace" className="w-full h-full object-cover" />
             </motion.div>
 
             <motion.div 
               initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }}
               className="absolute left-6 sm:left-12 bottom-0 w-[58%] sm:w-[54%] aspect-[4/5] rounded-[30px] overflow-hidden shadow-[0_20px_50px_rgba(0,11,71,0.06)] border-4 border-white z-20"
             >
-              <img src={FeatureImgForeground} alt="Expert" className="w-full h-full object-cover" />
+              <img loading="lazy" decoding="async" src={FeatureImgForeground} alt="Expert" className="w-full h-full object-cover" />
             </motion.div>
           </div>
 

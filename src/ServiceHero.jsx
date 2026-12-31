@@ -9,7 +9,7 @@ export default function ServiceHero({ service }) {
   const title = service?.title || "SEO Services";
   const shortDescription = service?.shortDescription || "We help businesses improve search engine rankings, attract the right audience, and convert traffic into real results with data-driven SEO strategies.";
   const heroImage = service?.heroImage;
-  const isWebsiteService = service?.slug === "website-development";
+  const isWebsiteService = service?.slug === "website-development" && !heroImage;
 
   // Bottom bottom strip metrics data array
   const bottomFeatures = [
@@ -114,7 +114,7 @@ export default function ServiceHero({ service }) {
             {/* Dual Call to Action Buttons */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
               <Link
-                to="/contact"
+                to={`/contact?service=${encodeURIComponent(service.title)}#contact-form`}
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-[#050865] px-7 py-4 font-bold text-white hover:bg-[#008751] transition-all duration-300 shadow-lg shadow-[#050865]/10 group"
               >
                 Get Free Consultation
@@ -122,7 +122,7 @@ export default function ServiceHero({ service }) {
               </Link>
               
               <Link
-                to="/process"
+                to="#process"
                 className="inline-flex items-center justify-center gap-2 rounded-full bg-white border border-gray-200 px-7 py-4 font-bold text-[#050865] hover:bg-gray-50 hover:border-gray-300 transition-all duration-300 group"
               >
                 View Our Process
@@ -134,7 +134,7 @@ export default function ServiceHero({ service }) {
           </motion.div>
 
           {/* Right Side: Showcase Illustration Platform */}
-        {isWebsiteService ? (
+        {!heroImage ? (
   <div className="hidden lg:block lg:col-span-6" />
 ) : (
   <motion.div

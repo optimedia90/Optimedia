@@ -19,7 +19,7 @@ const icons = [
 
 export default function ServiceProcess({ service }) {
   return (
-    <section className="relative overflow-hidden bg-white py-24">
+    <section id="process" className="relative scroll-mt-24 overflow-hidden bg-white py-24">
 
       {/* Background */}
 

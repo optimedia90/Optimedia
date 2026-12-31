@@ -34,8 +34,8 @@ function TypewriterText({ text, speed = 38, delay = 0, className = "" }) {
 
 export default function SmartIdeasSection() {
   const [typedTitle, setTypedTitle] = useState("");
-  const fullTitle = "Generate Smart Ideas For Your Business";
-  const firstLine = "Generate Smart Ideas";
+  const fullTitle = "Digital Services for Your Business";
+  const firstLine = "Digital Services";
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -98,7 +98,7 @@ export default function SmartIdeasSection() {
           variants={fadeInUpVariants}
           className="text-center max-w-3xl mx-auto mb-20 flex flex-col items-center"
         >
-          <span className="text-[#059669] font-extrabold text-sm uppercase tracking-[0.25em] px-4 py-1.5 bg-[#FF5C35]/5 rounded-full mb-4 inline-block">
+          <span className="text-[#04704f] font-extrabold text-sm uppercase tracking-[0.25em] px-4 py-1.5 bg-[#FF5C35]/5 rounded-full mb-4 inline-block">
             Smart Business
           </span>
 
@@ -115,8 +115,8 @@ export default function SmartIdeasSection() {
             />
           </h2>
 
-          <p className="text-gray-500 text-lg leading-relaxed max-w-xl">
-            Empowering modern teams with unified production insights, agile workflows, and hyper-scalable digital conversion systems.
+          <p className="text-gray-600 text-lg leading-relaxed max-w-xl">
+            Choose the services that fit your goals, from reaching nearby customers to launching an online store.
           </p>
         </motion.div>
 
@@ -156,7 +156,7 @@ export default function SmartIdeasSection() {
                   <TypewriterText text={card.title} speed={42} delay={350 + smartIdeas.findIndex((item) => item.id === card.id) * 450} />
                 </h3>
 
-                <p className="text-gray-500 text-base leading-relaxed mb-6 min-h-[4.5em]">
+                <p className="text-gray-600 text-base leading-relaxed mb-6 min-h-[4.5em]">
                   <TypewriterText text={card.description} speed={16} delay={800 + smartIdeas.findIndex((item) => item.id === card.id) * 450} />
                 </p>
 
@@ -174,7 +174,7 @@ export default function SmartIdeasSection() {
                 </ul>
               </div>
 
-              <Link to="/services">
+              <Link to="/services" aria-label={`Explore services for ${card.title}`}>
                 <div className="pt-2 flex justify-start">
                   <div className="group flex h-14 w-14 items-center justify-center rounded-full bg-[#050865] text-white shadow-md transition-all duration-300 ease-out hover:shadow-lg hover:shadow-[#FF5C35]/20">
                     <ArrowRight

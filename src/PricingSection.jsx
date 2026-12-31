@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { Link } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Check, ArrowRight, Star, Award, Crown, ChevronLeft, ChevronRight } from "lucide-react";
 import { pricingSlides } from "./pricingSlidesData";
 import DesktopBgImage from "./pricingBgImg.png";
@@ -11,11 +11,12 @@ const AUTOPLAY_DELAY = 6000;
 const tierIcon = { star: Star, award: Award, crown: Crown };
 
 const contactLink = (serviceName) =>
-  `/contect?service=${encodeURIComponent(serviceName)}#contact-form`;
+  `/contact?service=${encodeURIComponent(serviceName)}#contact-form`;
 
 const PricingSection = () => {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [direction, setDirection] = useState(1);
+  const [direction, setDirection] = useState(0);
+  const reduceMotion = useReducedMotion();
   const [isHovered, setIsHovered] = useState(false);
   const total = pricingSlides.length;
   const autoplayRef = useRef(null);
@@ -101,67 +102,69 @@ const PricingSection = () => {
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
         >
-          <AnimatePresence mode="popLayout" custom={direction} initial={false}>
-            <motion.div
-              key={slide.id}
-              custom={direction}
-              initial={{ opacity: 0, x: 80 * direction }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -80 * direction }}
-              transition={{ duration: 0.4, ease: "easeInOut" }}
-              drag={isHovered ? false : "x"}
-              dragConstraints={{ left: 0, right: 0 }}
-              dragElastic={0.1}
-              onDragEnd={handleDragEnd}
-              className={`relative w-full h-auto flex flex-col justify-center bg-white text-gray-900 rounded-[1.75rem] sm:rounded-[2.5rem] p-5 sm:p-8 lg:p-10 shadow-2xl ${
-                isHovered ? "cursor-default" : "cursor-grab active:cursor-grabbing"
-              }`}
-            >
-              {slide.type === "single" ? (
-                <SinglePlanSlide slide={slide} />
-              ) : (
-                <TieredPlanSlide slide={slide} />
-              )}
+          <motion.div
+            key={slide.id}
+            initial={reduceMotion || !direction ? false : { x: 24 * direction }}
+            animate={{ x: 0 }}
+            transition={{ duration: 0.25, ease: "easeOut" }}
+            drag={isHovered ? false : "x"}
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={0.1}
+            onDragEnd={handleDragEnd}
+            className={`relative w-full h-auto flex flex-col justify-center bg-white text-gray-900 rounded-[1.75rem] sm:rounded-[2.5rem] p-5 sm:p-8 lg:p-10 shadow-2xl ${
+              isHovered ? "cursor-default" : "cursor-grab active:cursor-grabbing"
+            }`}
+          >
+            {slide.type === "single" ? (
+              <SinglePlanSlide slide={slide} />
+            ) : (
+              <TieredPlanSlide slide={slide} />
+            )}
 
-              {/* Responsive Bottom Controls Row (Dynamic alignment for Mobile/Desktop) */}
-              <div className="mt-8 lg:mt-4 flex items-center justify-between border-t border-gray-100 pt-4 md:border-0 md:pt-0">
-                {/* Mobile Arrows (Visible only on screen < 768px for accessibility) */}
-                <div className="flex md:hidden items-center gap-2">
-                  <button 
-                    onClick={() => handleManualGo(activeIndex - 1, -1)}
-                    className="p-2 rounded-full border border-gray-200 active:bg-gray-50 text-[#0b194f]"
-                  >
-                    <ChevronLeft className="w-5 h-5" />
-                  </button>
-                  <button 
-                    onClick={() => handleManualGo(activeIndex + 1, 1)}
-                    className="p-2 rounded-full border border-gray-200 active:bg-gray-50 text-[#0b194f]"
-                  >
-                    <ChevronRight className="w-5 h-5" />
-                  </button>
-                </div>
-
-                {/* Dots indicator */}
-                <div className="md:absolute md:bottom-6 md:right-8 lg:right-12 flex items-center gap-1.5 z-20 ml-auto md:ml-0">
-                  {pricingSlides.map((s, i) => (
-                    <button
-                      key={s.id}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        if (i !== activeIndex) {
-                          handleManualGo(i, i > activeIndex ? 1 : -1);
-                        }
-                      }}
-                      aria-label={`Go to ${s.title} plan`}
-                      className={`h-1.5 rounded-full transition-all duration-300 ${
-                        i === activeIndex ? "w-6 bg-[#0b194f]" : "w-2 bg-gray-200 hover:bg-gray-300"
-                      }`}
-                    />
-                  ))}
-                </div>
+            {/* Responsive Bottom Controls Row (Dynamic alignment for Mobile/Desktop) */}
+            <div className="mt-8 lg:mt-4 flex items-center justify-between border-t border-gray-100 pt-4 md:border-0 md:pt-0">
+              {/* Mobile Arrows (Visible only on screen < 768px for accessibility) */}
+              <div className="flex md:hidden items-center gap-2">
+                <button
+                  aria-label="Previous plan"
+                  onClick={() => handleManualGo(activeIndex - 1, -1)}
+                  className="p-2 rounded-full border border-gray-200 active:bg-gray-50 text-[#0b194f]"
+                >
+                  <ChevronLeft className="w-5 h-5" />
+                </button>
+                <button
+                  aria-label="Next plan"
+                  onClick={() => handleManualGo(activeIndex + 1, 1)}
+                  className="p-2 rounded-full border border-gray-200 active:bg-gray-50 text-[#0b194f]"
+                >
+                  <ChevronRight className="w-5 h-5" />
+                </button>
               </div>
-            </motion.div>
-          </AnimatePresence>
+
+              {/* Dots indicator */}
+              <div className="md:absolute md:bottom-6 md:right-8 lg:right-12 flex flex-wrap items-center gap-1 z-20 ml-auto md:ml-0">
+                {pricingSlides.map((s, i) => (
+                  <button
+                    key={s.id}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      if (i !== activeIndex) {
+                        handleManualGo(i, i > activeIndex ? 1 : -1);
+                      }
+                    }}
+                    aria-label={`Go to ${s.title} plan`}
+                    type="button"
+                    aria-pressed={i === activeIndex}
+                    className="group grid h-8 w-8 shrink-0 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-800"
+                  >
+                    <span aria-hidden="true" className={`h-2 rounded-full transition-all duration-300 ${
+                      i === activeIndex ? "w-6 bg-[#0b194f]" : "w-2 bg-slate-500 group-hover:bg-slate-700"
+                    }`} />
+                  </button>
+                ))}
+              </div>
+            </div>
+          </motion.div>
         </div>
 
         {/* Right Arrow Button */}
@@ -188,19 +191,19 @@ function SinglePlanSlide({ slide }) {
             {slide.title}
           </h3>
           <div className="w-10 h-[3px] bg-emerald-500 rounded-full" />
-          <p className="text-gray-500 text-xs sm:text-sm lg:text-base leading-relaxed max-w-xl">
+          <p className="text-gray-600 text-xs sm:text-sm lg:text-base leading-relaxed max-w-xl">
             {slide.description}
           </p>
         </div>
 
         <div className="space-y-1">
-          <span className="text-emerald-600 text-[10px] sm:text-xs font-bold uppercase tracking-widest block">
+          <span className="text-[#04704f] text-[10px] sm:text-xs font-bold uppercase tracking-widest block">
             {slide.planLabel}
           </span>
           <div className="flex items-baseline text-[#0b194f]">
             <span className="text-xl sm:text-2xl font-bold">$</span>
             <span className="text-4xl sm:text-5xl font-black tracking-tight">{slide.price}</span>
-            <span className="text-gray-400 font-medium text-xs sm:text-sm ml-1.5">
+            <span className="text-gray-600 font-medium text-xs sm:text-sm ml-1.5">
               /{slide.period}
             </span>
           </div>
@@ -210,7 +213,7 @@ function SinglePlanSlide({ slide }) {
           <Link
             to={contactLink(slide.title)}
             onPointerDown={(e) => e.stopPropagation()}
-            className="bg-[#0b194f] text-white font-bold text-xs sm:text-sm px-6 py-2 rounded-full flex items-center justify-center gap-2 group shadow-lg hover:bg-emerald-600 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 w-45 h-15 sm:w-auto shrink-0"
+            className="bg-[#0b194f] text-white font-bold text-xs sm:text-sm px-6 py-2 rounded-full flex items-center justify-center gap-2 group shadow-lg hover:bg-[#04704f] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 w-45 h-15 sm:w-auto shrink-0"
           >
             {slide.ctaLabel}
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -238,7 +241,7 @@ function SinglePlanSlide({ slide }) {
 // ---------------- Slide 2: three-tier plan ----------------
 function TieredPlanSlide({ slide }) {
   const iconTone = {
-    star: "bg-gray-100 text-gray-400",
+    star: "bg-gray-100 text-gray-600",
     award: "bg-amber-100 text-amber-500",
     crown: "bg-indigo-50 text-indigo-400",
   };
@@ -251,7 +254,7 @@ function TieredPlanSlide({ slide }) {
             {slide.title}
           </h3>
           <div className="w-10 h-[3px] bg-emerald-500 rounded-full" />
-          <p className="text-gray-500 text-xs sm:text-sm leading-relaxed max-w-xl">
+          <p className="text-gray-600 text-xs sm:text-sm leading-relaxed max-w-xl">
             {slide.description}
           </p>
         </div>
@@ -272,7 +275,7 @@ function TieredPlanSlide({ slide }) {
                 }`}
               >
                 {tier.badge && (
-                  <span className="absolute -top-2.5 bg-emerald-600 text-white text-[9px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wide">
+                  <span className="absolute -top-2.5 bg-[#04704f] text-white text-[9px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wide">
                     {tier.badge}
                   </span>
                 )}
@@ -281,8 +284,8 @@ function TieredPlanSlide({ slide }) {
                   <Icon className="w-4 h-4" fill="currentColor" />
                 </div>
 
-                <h4 className="text-sm font-extrabold text-emerald-600">{tier.name}</h4>
-                <p className="text-[10px] text-gray-500 mt-0.5 mb-2 leading-tight">{tier.tagline}</p>
+                <h4 className="text-sm font-extrabold text-[#04704f]">{tier.name}</h4>
+                <p className="text-[10px] text-gray-600 mt-0.5 mb-2 leading-tight">{tier.tagline}</p>
 
                 <div className="text-[#0b194f] font-black text-xl mb-2">
                   {tier.priceLabel ? tier.priceLabel : `$${tier.price}`}
@@ -291,7 +294,7 @@ function TieredPlanSlide({ slide }) {
                 <div className="flex flex-col gap-1 w-full mb-3">
                   {tier.features.map((f, i) => (
                     <div key={i} className="flex items-start gap-1.5 text-left">
-                      <Check className="w-3 h-3 text-emerald-600 shrink-0 mt-0.5" strokeWidth={3} />
+                      <Check className="w-3 h-3 text-[#04704f] shrink-0 mt-0.5" strokeWidth={3} />
                       <span className="text-[10px] font-semibold text-gray-600 leading-tight">{f}</span>
                     </div>
                   ))}
@@ -302,8 +305,8 @@ function TieredPlanSlide({ slide }) {
                   onPointerDown={(e) => e.stopPropagation()}
                   className={`mt-auto w-full text-[11px] font-bold py-2 rounded-full text-center transition-colors ${
                     tier.highlighted
-                      ? "bg-emerald-600 text-white hover:bg-emerald-700"
-                      : "border border-emerald-500 text-emerald-600 hover:bg-emerald-50"
+                      ? "bg-[#04704f] text-white hover:bg-emerald-700"
+                      : "border border-emerald-500 text-[#04704f] hover:bg-emerald-50"
                   }`}
                 >
                   {tier.ctaLabel}
@@ -330,7 +333,7 @@ function IllustrationColumn({ image, alt }) {
         transition={{ duration: 4, ease: "easeInOut", repeat: Infinity }}
       >
         {image ? (
-          <img
+          <img loading="lazy" decoding="async"
             src={image}
             alt={alt}
             className="w-full h-auto object-contain max-h-[200px] sm:max-h-[260px] lg:max-h-[320px] pointer-events-none select-none"

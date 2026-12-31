@@ -2,9 +2,11 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 // Importing the blog data from the single-source blogsData file
-import { blogPostsData } from "./blogsData";
+import {useSite} from "./Content";
 
-export default function BlogSection() {
+export default function BlogSection({ pageTitle = false } : { pageTitle?: boolean }) {
+  const Heading = pageTitle ? "h1" : "h2";
+ const {blog:blogPostsData}=useSite();
   const fadeInUp = {
     hidden: { opacity: 0, y: 30 },
     visible: {
@@ -38,12 +40,12 @@ export default function BlogSection() {
           variants={fadeInUp}
           className="text-center flex flex-col items-center mb-16"
         >
-          <span className="text-[#059669] font-extrabold text-xs uppercase tracking-[0.2em] mb-2 flex items-center gap-1.5">
+          <span className="text-[#04704f] font-extrabold text-xs uppercase tracking-[0.2em] mb-2 flex items-center gap-1.5">
             <span>✱</span> Our Blog
           </span>
-          <h2 className="text-4xl sm:text-5xl font-extrabold text-[#001147] tracking-tight">
+          <Heading className="text-4xl sm:text-5xl font-extrabold text-[#001147] tracking-tight">
             Recently On Our Blog
-          </h2>
+          </Heading>
           <div className="w-12 h-[3px] bg-[#059669] rounded-full mt-4" />
         </motion.div>
 
@@ -63,7 +65,7 @@ export default function BlogSection() {
               <Link to={`/blog/${post.slug}`} className="flex flex-col cursor-pointer">
                 {/* Image & Date Badge Wrapper */}
                 <div className="relative w-full h-[260px] sm:h-[280px] rounded-[28px] overflow-hidden shadow-[0_15px_40px_rgba(0,17,71,0.02)] mb-6">
-                  <img 
+                  <img loading="lazy" decoding="async" 
                     src={post.image} 
                     alt={post.title} 
                     className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -74,7 +76,7 @@ export default function BlogSection() {
                     <div className="bg-[#111111] text-white font-black text-center px-4 pt-2 pb-1 text-sm tracking-tight leading-none min-w-[56px]">
                       {post.date}
                     </div>
-                    <div className="bg-[#059669] text-white text-center font-bold px-3 py-1.5 text-[10px] uppercase tracking-wider leading-none">
+                    <div className="bg-[#04704f] text-white text-center font-bold px-3 py-1.5 text-[10px] uppercase tracking-wider leading-none">
                       {post.monthYear}
                     </div>
                   </div>
@@ -82,17 +84,17 @@ export default function BlogSection() {
 
                 {/* Text Meta Content Stack */}
                 <div className="flex flex-col items-start px-2 space-y-3 flex-1">
-                  <h3 className="text-xl sm:text-2xl font-extrabold text-[#001147] tracking-tight leading-[1.3] group-hover:text-[#059669] transition-colors duration-300 line-clamp-2">
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-[#001147] tracking-tight leading-[1.3] group-hover:text-[#04704f] transition-colors duration-300 line-clamp-2">
                     {post.title}
                   </h3>
                   
-                  <p className="text-gray-500/90 text-[14px] leading-relaxed font-normal line-clamp-2">
+                  <p className="text-gray-600 text-[14px] leading-relaxed font-normal line-clamp-2">
                     {post.description}
                   </p>
 
                   {/* Styled Link Trigger Hook */}
                   <div className="pt-2">
-                    <span className="text-[#001147] text-xs font-black uppercase tracking-widest relative pb-1 after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1.5px] after:bg-[#001147] after:transform after:scale-x-100 group-hover:after:bg-[#059669] group-hover:text-[#059669] after:transition-all after:duration-300">
+                    <span className="text-[#001147] text-xs font-black uppercase tracking-widest relative pb-1 after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1.5px] after:bg-[#001147] after:transform after:scale-x-100 group-hover:after:bg-[#059669] group-hover:text-[#04704f] after:transition-all after:duration-300">
                       Read More
                     </span>
                   </div>
